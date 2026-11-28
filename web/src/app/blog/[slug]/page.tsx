@@ -8,6 +8,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PreviewBanner from "@/components/PreviewBanner";
 import RichText from "@/components/RichText";
+import SideRails from "@/components/SideRails";
 import PageNav from "@/components/PageNav";
 import ShareBar from "@/components/ShareBar";
 import AdSlot from "@/components/AdSlot";
@@ -94,6 +95,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PreviewBanner status={post.status} editHref={`/admin/content/${post.id}`} />
       <Nav />
+      <SideRails kind="blog" slug={post.slug}>
       <article className="bl-article">
         <nav className="bl-crumbs" aria-label="Breadcrumb">
           <ol>
@@ -148,6 +150,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>COMMENTS</div>
         <CommentSection target={{ contentId: post.id }} comments={engagement.comments} signedIn={Boolean(authUser)} currentPath={currentPath} requireSignIn={commentSettings.requireSignIn} />
       </article>
+      </SideRails>
       <PageNav kind="blog" slug={post.slug} />
 
       {related.length > 0 && (

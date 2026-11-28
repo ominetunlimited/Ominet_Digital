@@ -29,6 +29,7 @@ import LikeButton from "@/components/LikeButton";
 import CommentSection from "@/components/CommentSection";
 import ReviewSection from "@/components/ReviewSection";
 import ReadMoreExcerpt from "@/components/ReadMoreExcerpt";
+import SideRails from "@/components/SideRails";
 import PageNav from "@/components/PageNav";
 import RelatedSection from "@/components/RelatedSection";
 import { getArticleExtras, EDITORIAL_LABELS } from "@/lib/article-extras";
@@ -119,6 +120,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <circle cx="150" cy="150" r="149" fill="none" stroke="var(--color-accent)" strokeWidth="1" opacity="0.16" />
       </svg>
 
+      <SideRails kind="article" slug={article.slug}>
       <article style={css("max-width:720px;margin:0 auto;padding:var(--space-8) var(--space-6);")}>
         <div style={css("display:flex;gap:var(--space-3);align-items:center;font-size:12px;opacity:0.6;margin-bottom:var(--space-4);")}>
           {extras?.editorialLabel && <span className="tag tag-neutral" style={css("background:var(--om-navy);color:#fff;")}>{EDITORIAL_LABELS[extras.editorialLabel] ?? extras.editorialLabel}</span>}
@@ -245,6 +247,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </>
         )}
       </article>
+      </SideRails>
 
       <div className="hr" />
       <PageNav kind="article" slug={article.slug} />

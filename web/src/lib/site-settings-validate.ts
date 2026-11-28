@@ -21,7 +21,14 @@ export type SiteSettings = {
   comments: { requireSignIn: boolean };
   legal: { privacyHtml: string };
   pages: PagesSettings;
+  rails: RailsSettings;
 };
+
+// Desktop side panels on reading pages. Each side is an ordered list; the admin can switch items off and reorder them.
+export const RAIL_WIDGETS = ["ad", "latest", "trending", "archive", "categories"] as const;
+export type RailWidgetType = (typeof RAIL_WIDGETS)[number];
+export type RailWidget = { type: RailWidgetType; enabled: boolean; count: number };
+export type RailsSettings = { enabled: boolean; left: RailWidget[]; right: RailWidget[]; onBlog: boolean; onArticles: boolean };
 
 export type SectionName = keyof SiteSettings;
 export const SECTION_KEYS: Record<SectionName, string> = {
@@ -36,6 +43,7 @@ export const SECTION_KEYS: Record<SectionName, string> = {
   comments: "site_comments",
   legal: "site_legal",
   pages: "site_pages",
+  rails: "site_rails",
 };
 
 const DESCRIPTION = "Ominet Digital is a Nigerian digital company working across publishing, media production, design, technology and professional services. We develop digital products, produce creative work and provide practical services for individuals, businesses and organisations.";
@@ -97,6 +105,14 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   legal: { privacyHtml: "" },
   // Every page is on until an admin switches it off (Admin → Pages).
   pages: DEFAULT_PAGES,
+  // On for reading pages. Ad items stay empty until an ad placement is activated in Admin, Advertising.
+  rails: {
+    enabled: true,
+    onBlog: true,
+    onArticles: true,
+    left: [{ type: "ad", enabled: true, count: 1 }, { type: "archive", enabled: true, count: 8 }, { type: "categories", enabled: true, count: 8 }],
+    right: [{ type: "latest", enabled: true, count: 5 }, { type: "trending", enabled: true, count: 5 }, { type: "ad", enabled: true, count: 1 }],
+  },
 };
 
 export const PLATFORM_HOSTS: Record<SocialPlatform, string[]> = {
@@ -242,6 +258,27 @@ export function validateLegal(input: unknown): Result<SiteSettings["legal"]> {
   return { ok: true, value: { privacyHtml: sanitizeRichHtml(str(o.privacyHtml, 80000)) } };
 }
 
+function cleanWidgets(input: unknown): RailWidget[] {
+  if (!Array.isArray(input)) return [];
+  const seen = new Set<string>();
+  const out: RailWidget[] = [];
+  for (const w of input.slice(0, 8)) {
+    const o = (w ?? {}) as Record<string, unknown>;
+    const type = RAIL_WIDGETS.find((t) => t === o.type);
+    // One of each kind per side, so a panel cannot be repeated by accident.
+    if (!type || seen.has(type)) continue;
+    seen.add(type);
+    const n = Math.round(Number(o.count));
+    out.push({ type, enabled: Boolean(o.enabled), count: Number.isFinite(n) ? Math.min(10, Math.max(1, n)) : 5 });
+  }
+  return out;
+}
+
+export function validateRails(input: unknown): Result<SiteSettings["rails"]> {
+  const o = (input ?? {}) as Record<string, unknown>;
+  return { ok: true, value: { enabled: Boolean(o.enabled), onBlog: Boolean(o.onBlog), onArticles: Boolean(o.onArticles), left: cleanWidgets(o.left), right: cleanWidgets(o.right) } };
+}
+
 /** Rows from the table -> full settings, falling back to defaults for anything missing or malformed. */
 export function mergeSettings(rows: { key: string; value: unknown }[]): SiteSettings {
   const by = new Map(rows.map((r) => [r.key, r.value]));
@@ -263,5 +300,6 @@ export function mergeSettings(rows: { key: string; value: unknown }[]): SiteSett
     comments: pick("comments", validateComments),
     legal: pick("legal", validateLegal),
     pages: pick("pages", validatePages),
+    rails: pick("rails", validateRails),
   };
 }

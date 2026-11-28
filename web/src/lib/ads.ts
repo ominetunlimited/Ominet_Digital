@@ -23,6 +23,9 @@ export const PLACEMENT_WHERE: Record<string, string> = {
   article_inline: "Inside every article, after the text",
   book_page: "On each book page, below the details",
   media_page: "On the Media page",
+  blog_inline: "Inside every blog post, after the text",
+  rail_left: "Left side panel on blog posts and articles (wide screens only)",
+  rail_right: "Right side panel on blog posts and articles (wide screens only)",
 };
 
 function anon() {
