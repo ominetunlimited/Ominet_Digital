@@ -10,6 +10,7 @@ import ShareBar from "@/components/ShareBar";
 import { getShortUrl } from "@/lib/short-links";
 import TrackedLink from "@/components/TrackedLink";
 import BookingForm from "@/components/BookingForm";
+import PageNav from "@/components/PageNav";
 import RelatedSection from "@/components/RelatedSection";
 import { css } from "@/lib/css";
 import { getService } from "@/lib/data";
@@ -192,6 +193,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       )}
 
       <div className="hr" />
+      <PageNav kind="service" slug={service.slug} />
       <RelatedSection type="service" id={service.id} />
 
       <Footer />

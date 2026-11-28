@@ -8,6 +8,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PreviewBanner from "@/components/PreviewBanner";
 import RichText from "@/components/RichText";
+import PageNav from "@/components/PageNav";
 import ShareBar from "@/components/ShareBar";
 import AdSlot from "@/components/AdSlot";
 import { getShortUrl } from "@/lib/short-links";
@@ -147,6 +148,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>COMMENTS</div>
         <CommentSection target={{ contentId: post.id }} comments={engagement.comments} signedIn={Boolean(authUser)} currentPath={currentPath} requireSignIn={commentSettings.requireSignIn} />
       </article>
+      <PageNav kind="blog" slug={post.slug} />
 
       {related.length > 0 && (
         <section aria-labelledby="bl-rel" style={css("max-width:1200px;margin:0 auto;padding:0 var(--space-6) var(--space-8);")}>
