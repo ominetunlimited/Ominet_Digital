@@ -29,6 +29,7 @@ import LikeButton from "@/components/LikeButton";
 import CommentSection from "@/components/CommentSection";
 import ReviewSection from "@/components/ReviewSection";
 import ReadMoreExcerpt from "@/components/ReadMoreExcerpt";
+import PageNav from "@/components/PageNav";
 import RelatedSection from "@/components/RelatedSection";
 import { getArticleExtras, EDITORIAL_LABELS } from "@/lib/article-extras";
 import { withHeadingAnchors } from "@/lib/rich-text";
@@ -246,6 +247,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       </article>
 
       <div className="hr" />
+      <PageNav kind="article" slug={article.slug} />
       <RelatedSection type="content" id={article.id} />
 
       <section style={css("padding:var(--space-8) var(--space-6);display:flex;justify-content:space-between;align-items:center;gap:var(--space-6);flex-wrap:wrap;")}>

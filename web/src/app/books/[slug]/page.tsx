@@ -22,6 +22,7 @@ import { getCurrentUser, hasBookEntitlement } from "@/lib/entitlements";
 import { getBookDelivery } from "@/lib/books/delivery";
 import BookAccess from "@/components/BookAccess";
 import AdSlot from "@/components/AdSlot";
+import PageNav from "@/components/PageNav";
 import RelatedSection from "@/components/RelatedSection";
 import { truncate } from "@/lib/text";
 import { getEngagement, getReviewSummary } from "@/lib/engagement";
@@ -202,6 +203,7 @@ export default async function BookDetailPage({ params }: { params: Promise<{ slu
       </section>
 
       <div className="hr" />
+      <PageNav kind="book" slug={book.slug} />
       <RelatedSection type="book" id={book.id} />
 
       <Footer />
