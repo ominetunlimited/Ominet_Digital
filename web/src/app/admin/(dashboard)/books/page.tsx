@@ -3,15 +3,16 @@ import { css } from "@/lib/css";
 import { createClient } from "@/lib/supabase/server";
 import RowActions from "@/components/admin/RowActions";
 import { getViewCounts } from "@/lib/admin/view-counts";
+import { sortDraftsFirst } from "@/lib/admin/list-order";
 
 export const metadata = { title: "Books — Admin", robots: { index: false, follow: false } };
 
 export default async function AdminBooksListPage() {
   const supabase = await createClient();
   const { data } = supabase
-    ? await supabase.from("books").select("id,slug,title,kind,year,status,featured").order("created_at", { ascending: false })
+    ? await supabase.from("books").select("id,slug,title,kind,year,status,featured,created_at").order("created_at", { ascending: false })
     : { data: [] };
-  const items = data ?? [];
+  const items = sortDraftsFirst(data ?? []);
   const views = supabase ? await getViewCounts(supabase, items.map((r) => (r.slug ? `/books/${r.slug}` : ""))) : {};
 
   return (
