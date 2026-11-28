@@ -3,13 +3,14 @@ import { css } from "@/lib/css";
 import { createClient } from "@/lib/supabase/server";
 import { LABELS } from "@/lib/portfolio-labels";
 import RowActions from "@/components/admin/RowActions";
+import { groupByStatus } from "@/lib/admin/list-order";
 
 export const metadata = { title: "Work — Admin", robots: { index: false, follow: false } };
 
 export default async function AdminPortfolioPage() {
   const supabase = await createClient();
   const { data } = supabase ? await supabase.from("portfolio_items").select("id,slug,title,label,status,featured,display_order,updated_at").order("display_order").order("updated_at", { ascending: false }) : { data: [] };
-  const items = data ?? [];
+  const items = groupByStatus(data ?? []);
   return (
     <div>
       <div style={css("display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-6);")}>

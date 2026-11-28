@@ -2,6 +2,7 @@ import Link from "next/link";
 import { css } from "@/lib/css";
 import { createClient } from "@/lib/supabase/server";
 import { getViewCounts } from "@/lib/admin/view-counts";
+import { groupByStatus } from "@/lib/admin/list-order";
 import ServiceListRow from "@/components/admin/ServiceListRow";
 
 export const metadata = { title: "Services — Admin", robots: { index: false, follow: false } };
@@ -11,7 +12,7 @@ export default async function AdminServicesPage() {
   const { data } = supabase
     ? await supabase.from("services").select("id,slug,title,status,featured,display_order,price_cents,currency,pricing_mode").order("display_order", { ascending: true })
     : { data: [] };
-  const services = data ?? [];
+  const services = groupByStatus(data ?? []);
   const views = supabase ? await getViewCounts(supabase, services.map((s) => (s.slug ? `/services/${s.slug}` : ""))) : {};
 
   return (
