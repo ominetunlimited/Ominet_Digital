@@ -8,14 +8,15 @@ import AdSenseUnit from "@/components/AdSenseUnit";
  * A slot is either AdSense or "direct": structured ads (image, headline, link)
  * that the site itself renders and labels. Raw HTML is never injected.
  */
-export default async function AdSlot({ slotKey }: { slotKey: string }) {
+export default async function AdSlot({ slotKey, compact = false }: { slotKey: string; compact?: boolean }) {
+  const pad = compact ? "padding:var(--space-2) 0;" : "padding:var(--space-4) var(--space-6);";
   const slot = await getSlot(slotKey);
   if (!slot) return null;
 
   if (slot.provider === "adsense") {
     if (!slot.adClient || !slot.adSlot) return null;
     return (
-      <div style={css("padding:var(--space-4) var(--space-6);")}>
+      <div style={css(pad)}>
         <AdSenseUnit adClient={slot.adClient} adSlot={slot.adSlot} />
       </div>
     );
@@ -24,7 +25,7 @@ export default async function AdSlot({ slotKey }: { slotKey: string }) {
   const ad = await pickAd(slotKey);
   if (!ad) return null;
   return (
-    <div style={css("padding:var(--space-4) var(--space-6);")}>
+    <div style={css(pad)}>
       <TrackedAd adId={ad.id} ad={ad} />
     </div>
   );
