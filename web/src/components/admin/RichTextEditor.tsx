@@ -6,7 +6,7 @@ import StarterKit from "@tiptap/starter-kit";
 import TextAlign from "@tiptap/extension-text-align";
 import { Placeholder } from "@tiptap/extensions";
 import Image from "@tiptap/extension-image";
-import { uploadMedia } from "@/lib/admin/media-actions";
+import { uploadMedia, importRemoteImage } from "@/lib/admin/media-actions";
 import { compressImage } from "@/lib/compressImage";
 import { css } from "@/lib/css";
 import { sanitizeRichHtml, toRichHtml } from "@/lib/rich-text";
@@ -76,20 +76,79 @@ export default function RichTextEditor({ value, onChange, placeholder, minHeight
     }
   }
 
+  const [importMsg, setImportMsg] = useState("");
+
+  /**
+   * After text is pasted, any picture that still points somewhere else (a web page, Word's embedded data, Google Docs)
+   * is copied into the media library and the link swapped for the library copy. Pictures that cannot be copied are
+   * removed and reported, so the post never depends on someone else's server.
+   */
+  async function localiseImages() {
+    const ed = editorRef.current;
+    if (!ed) return;
+    const ours = (src: string) => src.startsWith("/") || (!!process.env.NEXT_PUBLIC_SUPABASE_URL && src.startsWith(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/`));
+    const todo = new Set<string>();
+    ed.state.doc.descendants((n) => { if (n.type.name === "image" && typeof n.attrs.src === "string" && !ours(n.attrs.src)) todo.add(n.attrs.src); });
+    if (todo.size === 0) return;
+    setImgBusy(true);
+    setImgError("");
+    let failed = 0;
+    let done = 0;
+    for (const src of todo) {
+      setImportMsg(`Importing picture ${done + 1} of ${todo.size}…`);
+      let url: string | null = null;
+      try {
+        if (src.startsWith("data:image/")) {
+          const blob = await (await fetch(src)).blob();
+          const file = await compressImage(new File([blob], "pasted-image", { type: blob.type }));
+          const fd = new FormData();
+          fd.set("file", file);
+          const r = await uploadMedia(fd);
+          if (r.ok && r.url) url = r.url;
+        } else if (/^https?:\/\//i.test(src)) {
+          const r = await importRemoteImage(src);
+          if (r.ok && r.url) url = r.url;
+        }
+      } catch { /* counted below */ }
+      done++;
+      const live = editorRef.current;
+      if (!live) return;
+      live.commands.command(({ tr, state }) => {
+        const hits: number[] = [];
+        state.doc.descendants((n, pos) => { if (n.type.name === "image" && n.attrs.src === src) hits.push(pos); });
+        for (const pos of hits.reverse()) {
+          const node = state.doc.nodeAt(pos);
+          if (!node) continue;
+          if (url) tr.setNodeMarkup(pos, undefined, { ...node.attrs, src: url });
+          else tr.delete(pos, pos + node.nodeSize);
+        }
+        return true;
+      });
+      if (!url) failed++;
+    }
+    setImportMsg("");
+    setImgBusy(false);
+    if (failed) setImgError(`${failed} pasted picture${failed === 1 ? "" : "s"} could not be copied (the other site blocked it, or it was not a normal picture) and ${failed === 1 ? "was" : "were"} removed. Add ${failed === 1 ? "it" : "them"} with the Picture button.`);
+  }
+
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
       StarterKit.configure({ heading: { levels: [1, 2, 3] }, code: false, codeBlock: false, link: { openOnClick: false, autolink: true, protocols: ["mailto", "tel"] } }),
       TextAlign.configure({ types: ["heading", "paragraph"] }),
       Placeholder.configure({ placeholder: placeholder ?? "" }),
-      Image.configure({ inline: true, allowBase64: false }),
+      Image.configure({ inline: true, allowBase64: true }),
     ],
     content: toRichHtml(value),
     editorProps: {
       attributes: { role: "textbox", "aria-multiline": "true", "aria-label": "Content", class: "rte-body rte-editable", "data-placeholder": placeholder ?? "" },
       handlePaste: (_v, event) => {
         const f = Array.from(event.clipboardData?.files ?? []).find((x) => x.type.startsWith("image/"));
-        if (!f) return false;
+        if (!f) {
+          // Text copied from a web page or document: let it paste, then copy any pictures it carries into the library.
+          if (event.clipboardData?.getData("text/html")?.includes("<img")) setTimeout(() => void localiseImages(), 60);
+          return false;
+        }
         void insertImageFile(f);
         return true;
       },
@@ -159,12 +218,13 @@ export default function RichTextEditor({ value, onChange, placeholder, minHeight
         <Btn title="Bullet list" active={editor.isActive("bulletList")} disabled={source} onClick={() => editor.chain().focus().toggleBulletList().run()}>&bull; List</Btn>
         <Btn title="Blockquote" active={editor.isActive("blockquote")} disabled={source} onClick={() => editor.chain().focus().toggleBlockquote().run()}>&ldquo; Quote</Btn>
         <Btn title="Insert or edit link" active={editor.isActive("link")} disabled={source} onClick={() => setLink(editor)}>Link</Btn>
-        <Btn title="Insert a picture at the cursor (you can also paste or drop one into the text)" disabled={source || imgBusy} onClick={() => fileRef.current?.click()}>{imgBusy ? "Uploading…" : "Picture"}</Btn>
+        <Btn title="Insert a picture at the cursor (you can also paste or drop one into the text)" disabled={source || imgBusy} onClick={() => fileRef.current?.click()}>{imgBusy ? (importMsg || "Uploading…") : "Picture"}</Btn>
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void insertImageFile(f); e.target.value = ""; }} />
         <Btn title="Remove link" disabled={source || !editor.isActive("link")} onClick={() => editor.chain().focus().extendMarkRange("link").unsetLink().run()}>Unlink</Btn>
         <Btn title="Align left" active={editor.isActive({ textAlign: "left" })} disabled={source} onClick={() => align("left")}>&#8676;</Btn>
         <Btn title="Align centre" active={editor.isActive({ textAlign: "center" })} disabled={source} onClick={() => align("center")}>&#8596;</Btn>
         <Btn title="Align right" active={editor.isActive({ textAlign: "right" })} disabled={source} onClick={() => align("right")}>&#8677;</Btn>
+        <Btn title="Justify" active={editor.isActive({ textAlign: "justify" })} disabled={source} onClick={() => align("justify")}>&#8801;</Btn>
         <Btn title="Horizontal separator" disabled={source} onClick={() => editor.chain().focus().setHorizontalRule().run()}>&mdash;</Btn>
         <Btn title="Undo" disabled={source || !editor.can().undo()} onClick={() => editor.chain().focus().undo().run()}>Undo</Btn>
         <Btn title="Redo" disabled={source || !editor.can().redo()} onClick={() => editor.chain().focus().redo().run()}>Redo</Btn>

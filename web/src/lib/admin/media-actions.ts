@@ -4,6 +4,9 @@ import { revalidatePath } from "next/cache";
 import { requireStaff } from "@/lib/auth/guard";
 import { validateDestination } from "@/lib/ad-validate";
 
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
+
 export type ActionResult = { ok: true; url?: string } | { ok: false; error: string };
 
 export async function uploadMedia(formData: FormData): Promise<ActionResult> {
@@ -120,4 +123,75 @@ export async function deleteMedia(id: string, storagePath: string): Promise<Acti
 
   revalidatePath("/admin/media");
   return { ok: true };
+}
+
+
+// ---- Importing pictures that arrive inside pasted text -------------------------------------------------------------
+
+function isPrivateAddress(ip: string): boolean {
+  const v4 = ip.startsWith("::ffff:") ? ip.slice(7) : ip;
+  if (isIP(v4) === 4) {
+    const [a, b] = v4.split(".").map(Number);
+    return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || a >= 224;
+  }
+  const l = ip.toLowerCase();
+  if (l.startsWith("::ffff:")) return true; // IPv4 hidden inside IPv6: refuse rather than parse
+  return l === "::1" || l === "::" || l.startsWith("fc") || l.startsWith("fd") || l.startsWith("fe8") || l.startsWith("fe9") || l.startsWith("fea") || l.startsWith("feb");
+}
+
+async function assertPublicHttp(raw: string): Promise<URL> {
+  const u = new URL(raw);
+  if (u.protocol !== "https:" && u.protocol !== "http:") throw new Error("Only web addresses can be imported.");
+  if (u.username || u.password) throw new Error("That address is not allowed.");
+  if (u.port && u.port !== "80" && u.port !== "443") throw new Error("That address is not allowed.");
+  const host = u.hostname.replace(/^\[|\]$/g, "");
+  const addrs = isIP(host) ? [{ address: host }] : await lookup(host, { all: true });
+  if (addrs.length === 0 || addrs.some((a) => isPrivateAddress(a.address))) throw new Error("That address is not allowed.");
+  return u;
+}
+
+const IMAGE_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif", "image/avif": "avif" };
+const MAX_IMPORT_BYTES = 10 * 1024 * 1024;
+
+/**
+ * Copies a picture from a web address into the media library, for text pasted from a web page or document.
+ * Staff only. Refuses private or internal addresses, follows at most three redirects (each checked again), accepts only
+ * JPEG, PNG, WebP, GIF or AVIF up to 10 MB (no SVG), and records the source address on the asset so its origin is on file.
+ * Only import pictures you have the right to use.
+ */
+export async function importRemoteImage(src: string): Promise<ActionResult> {
+  const auth = await requireStaff();
+  if (!auth.ok) return { ok: false, error: auth.error };
+  try {
+    let url = await assertPublicHttp(String(src).slice(0, 2000));
+    let res: Response | null = null;
+    for (let hop = 0; hop < 4; hop++) {
+      res = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(12000), headers: { accept: "image/*", "user-agent": "OminetDigital-ImageImport/1.0" } });
+      if (res.status >= 300 && res.status < 400 && res.headers.get("location")) {
+        if (hop === 3) return { ok: false, error: "Too many redirects." };
+        url = await assertPublicHttp(new URL(res.headers.get("location")!, url).toString());
+        continue;
+      }
+      break;
+    }
+    if (!res || !res.ok || !res.body) return { ok: false, error: `The picture could not be fetched (${res?.status ?? "no answer"}).` };
+    const type = (res.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+    const ext = IMAGE_TYPES[type];
+    if (!ext) return { ok: false, error: "That address is not a JPEG, PNG, WebP, GIF or AVIF picture." };
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) {
+      size += chunk.byteLength;
+      if (size > MAX_IMPORT_BYTES) return { ok: false, error: "The picture is larger than 10 MB." };
+      chunks.push(chunk);
+    }
+    const name = decodeURIComponent(url.pathname.split("/").pop() || "pasted-image").replace(/\.[a-z0-9]+$/i, "").slice(0, 80) || "pasted-image";
+    const fd = new FormData();
+    fd.set("file", new File([Buffer.concat(chunks)], `${name}.${ext}`, { type }));
+    const saved = await uploadMedia(fd);
+    if (saved.ok && saved.url) await auth.supabase.from("media_assets").update({ attribution_url: url.toString().slice(0, 500) }).eq("url", saved.url);
+    return saved;
+  } catch (e) {
+    return { ok: false, error: e instanceof Error && e.message.length < 80 ? e.message : "The picture could not be fetched." };
+  }
 }
