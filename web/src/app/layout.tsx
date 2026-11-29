@@ -49,7 +49,7 @@ try {
 `;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { social, identity, contact, pages, ecosystem } = await getSiteSettings();
+  const { social, identity, contact, pages, ecosystem, mobileCta } = await getSiteSettings();
   const workCount = await countPublishedPortfolio();
   return (
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
@@ -70,7 +70,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteSettingsProvider value={{ social: social.filter((s) => s.enabled && s.url), siteName: identity.siteName, whatsapp: contact.whatsapp, logoUrl: identity.logoUrl, pages, products: { profile: ecosystem.profileVisible, cortexa: ecosystem.cortexaVisible, work: workCount > 0 } }}>
           {children}
           <NewsletterFloat />
-          <MobileCta />
+          <MobileCta enabled={mobileCta.enabled} label={mobileCta.label} url={mobileCta.url} />
         </SiteSettingsProvider>
       </body>
     </html>
