@@ -14,6 +14,7 @@ import {
   validateIdentity,
   validateLegal,
   validateRails,
+  validateMobileCta,
   validateSeo,
   validateSocial,
   type SectionName,
@@ -34,6 +35,7 @@ const VALIDATORS = {
   legal: validateLegal,
   pages: validatePages,
   rails: validateRails,
+  mobileCta: validateMobileCta,
 } as const;
 
 /**

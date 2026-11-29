@@ -12,13 +12,13 @@ const SHOW_ON = (p: string) => p === "/" || p === "/services" || p.startsWith("/
  * A slim call to action fixed to the bottom of the screen on phones only. It waits until the visitor has scrolled,
  * sits under the cookie banner, can be dismissed (remembered for the browser session), and moves the newsletter tab up while it is visible.
  */
-export default function MobileCta() {
+export default function MobileCta({ enabled, label, url }: { enabled: boolean; label: string; url: string }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [dismissed, setDismissed] = useState(() => {
     try { return typeof window !== "undefined" && sessionStorage.getItem(KEY) === "1"; } catch { return false; }
   });
-  const visible = scrolled && !dismissed && SHOW_ON(pathname);
+  const visible = enabled && scrolled && !dismissed && SHOW_ON(pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 400);
@@ -35,8 +35,8 @@ export default function MobileCta() {
 
   if (!visible) return null;
   return (
-    <div className="omd-mcta" role="region" aria-label="Start a project">
-      <Link href="/discuss-a-project" className="omd-mcta-go">Start a project</Link>
+    <div className="omd-mcta" role="region" aria-label={label}>
+      <Link href={url} className="omd-mcta-go">{label}</Link>
       <button type="button" className="omd-mcta-x" aria-label="Dismiss" onClick={() => { setDismissed(true); try { sessionStorage.setItem(KEY, "1"); } catch { /* ignore */ } }}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>

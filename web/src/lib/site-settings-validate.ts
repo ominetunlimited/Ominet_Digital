@@ -22,6 +22,7 @@ export type SiteSettings = {
   legal: { privacyHtml: string };
   pages: PagesSettings;
   rails: RailsSettings;
+  mobileCta: MobileCtaSettings;
 };
 
 // Desktop side panels on reading pages. Each side is an ordered list; the admin can switch items off and reorder them.
@@ -33,6 +34,7 @@ export const PROMO_KINDS = ["book", "affiliate", "advert", "offer"] as const;
 export type PromoKind = (typeof PROMO_KINDS)[number];
 export type PromoSide = "left" | "right" | "both";
 export type PromoCard = { id: string; kind: PromoKind; title: string; text: string; imageUrl: string; url: string; cta: string; side: PromoSide; enabled: boolean; startsOn: string; endsOn: string };
+export type MobileCtaSettings = { enabled: boolean; label: string; url: string };
 export type RailsSettings = { enabled: boolean; left: RailWidget[]; right: RailWidget[]; onBlog: boolean; onArticles: boolean; promos: PromoCard[] };
 
 export type SectionName = keyof SiteSettings;
@@ -49,6 +51,7 @@ export const SECTION_KEYS: Record<SectionName, string> = {
   legal: "site_legal",
   pages: "site_pages",
   rails: "site_rails",
+  mobileCta: "site_mobile_cta",
 };
 
 const DESCRIPTION = "Ominet Digital is a Nigerian digital company working across publishing, media production, design, technology and professional services. We develop digital products, produce creative work and provide practical services for individuals, businesses and organisations.";
@@ -124,6 +127,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     right: [{ type: "latest", enabled: true, count: 5 }, { type: "trending", enabled: true, count: 5 }, { type: "ad", enabled: true, count: 1 }],
     promos: [],
   },
+  mobileCta: { enabled: true, label: "Start a project", url: "/discuss-a-project" },
 };
 
 export const PLATFORM_HOSTS: Record<SocialPlatform, string[]> = {
@@ -329,6 +333,14 @@ function cleanPromos(input: unknown): Result<PromoCard[]> {
   return { ok: true, value: out };
 }
 
+export function validateMobileCta(input: unknown): Result<SiteSettings["mobileCta"]> {
+  const o = (input ?? {}) as Record<string, unknown>;
+  const label = str(o.label, 30) || "Start a project";
+  const dest = validateDestination(str(o.url, 500) || "/discuss-a-project");
+  if (!dest.ok) return { ok: false, error: `Button link: ${dest.error}` };
+  return { ok: true, value: { enabled: Boolean(o.enabled), label, url: dest.url } };
+}
+
 export function validateRails(input: unknown): Result<SiteSettings["rails"]> {
   const o = (input ?? {}) as Record<string, unknown>;
   const promos = cleanPromos(o.promos);
@@ -358,5 +370,6 @@ export function mergeSettings(rows: { key: string; value: unknown }[]): SiteSett
     legal: pick("legal", validateLegal),
     pages: pick("pages", validatePages),
     rails: pick("rails", validateRails),
+    mobileCta: pick("mobileCta", validateMobileCta),
   };
 }

@@ -48,6 +48,7 @@ export default function SiteSettingsForm({ initial }: { initial: SiteSettings })
   const [ecosystem, setEcosystem] = useState(initial.ecosystem);
   const [comments, setComments] = useState(initial.comments);
   const [legal, setLegal] = useState(initial.legal);
+  const [mobileCta, setMobileCta] = useState(initial.mobileCta);
 
   return (
     <div style={css("max-width:720px;")}>
@@ -123,6 +124,12 @@ export default function SiteSettingsForm({ initial }: { initial: SiteSettings })
         <div style={css("font-family:var(--font-heading);font-size:18px;")}>Side panels</div>
         <div style={css("font-size:13px;opacity:0.75;")}>Books, affiliate items, adverts, latest posts and more beside blog posts and articles now have their own page: <Link href="/admin/side-panels">Admin &rarr; Side panels</Link>.</div>
       </div>
+
+      <Section title="Mobile call-to-action bar" hint="A slim button fixed to the bottom of phone screens (700 px and narrower) after a visitor scrolls on the home, services, about and work pages. Visitors can dismiss it. Never shown on desktop." section="mobileCta" data={mobileCta}>
+        <label className="radio"><input type="checkbox" checked={mobileCta.enabled} onChange={(e) => setMobileCta({ ...mobileCta, enabled: e.target.checked })} style={{ position: "static", width: "auto", height: "auto", opacity: 1 }} /> Show the bar</label>
+        <Field label="Button text"><input className="input" value={mobileCta.label} maxLength={30} onChange={(e) => setMobileCta({ ...mobileCta, label: e.target.value })} /></Field>
+        <Field label="Where it goes" hint="A page on this site such as /discuss-a-project, or a full https:// address."><input className="input" value={mobileCta.url} onChange={(e) => setMobileCta({ ...mobileCta, url: e.target.value })} /></Field>
+      </Section>
 
       <Section title="Comments" hint="Whether a reader needs an account to comment on an article or book." section="comments" data={comments}>
         <label className="radio">
