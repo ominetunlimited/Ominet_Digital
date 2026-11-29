@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">Ominet Digital favicon</title>
+  <defs><linearGradient id="oA" gradientUnits="userSpaceOnUse" x1="601" y1="0" x2="965" y2="0"><stop offset="0" stop-color="#05E1F7"/><stop offset="1" stop-color="#0B8CD0"/></linearGradient><linearGradient id="oB" gradientUnits="userSpaceOnUse" x1="965" y1="0" x2="1329" y2="0"><stop offset="0" stop-color="#E23A7E"/><stop offset="0.5" stop-color="#EE6B5E"/><stop offset="1" stop-color="#F8CB5C"/></linearGradient><linearGradient id="oH1" gradientUnits="userSpaceOnUse" x1="753" y1="0" x2="1084" y2="0"><stop offset="0" stop-color="#8E0FEF"/><stop offset="1" stop-color="#D24CF7"/></linearGradient><linearGradient id="oH2" gradientUnits="userSpaceOnUse" x1="0" y1="732" x2="0" y2="1056"><stop offset="0" stop-color="#E23A7E"/><stop offset="1" stop-color="#F5A04F"/></linearGradient><linearGradient id="oH3" gradientUnits="userSpaceOnUse" x1="965" y1="0" x2="1090" y2="0"><stop offset="0" stop-color="#EE6B5E"/><stop offset="1" stop-color="#F5A04F"/></linearGradient><linearGradient id="oH4" gradientUnits="userSpaceOnUse" x1="753" y1="0" x2="1052" y2="0"><stop offset="0" stop-color="#05E1F7"/><stop offset="1" stop-color="#0B8CD0"/></linearGradient></defs>
+  <rect id="background" width="64" height="64" rx="14" fill="#170F42"/>
+  <g id="symbol-placement" transform="translate(-37.48,-26.07) scale(0.072)">
+  <g id="symbol"><polygon points="601,455 965,664 880,714 688,603 688,967 601,917" fill="url(#oA)"/>
+<polygon points="1329,455 965,664 1050,714 1243,603 1243,967 1329,917" fill="url(#oB)"/>
+<polygon points="753,787 965,664 1081,732 1084,832 965,764 838,836 838,985 753,935" fill="url(#oH1)"/>
+<polygon points="1081,732 1179,785 1179,1006 1089,1056 1087,958 1084,832" fill="url(#oH2)"/>
+<polygon points="965,1027 1087,958 1090,1056 1052,1078" fill="url(#oH3)"/>
+<polygon points="753,935 838,985 965,1059 1052,1078 965,1158 753,1033" fill="url(#oH4)"/></g>
+  </g>
+</svg>
