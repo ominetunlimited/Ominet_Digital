@@ -121,11 +121,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div style={css("position:relative;aspect-ratio:16/9;border-radius:var(--radius-md);overflow:hidden;margin-bottom:var(--space-6);")}>
           {post.featuredImageUrl ? <Image src={post.featuredImageUrl} alt={post.featuredImageAlt ?? ""} fill priority sizes="(max-width: 760px) 100vw, 720px" style={{ objectFit: "cover" }} /> : <PlaceholderImage kind="article" title={post.title} />}
         </div>
-        {post.imageCredit && <p style={css("font-size:12px;opacity:0.6;margin:calc(var(--space-4) * -1) 0 var(--space-5);")}>Image: {post.imageCredit}</p>}
+        {post.imageCredit && <p style={css("font-size:12px;opacity:0.7;margin:calc(var(--space-4) * -1) 0 var(--space-5);")}>Image: {post.imageCredit}</p>}
         {post.disclosure && <p role="note" style={css("font-size:14px;line-height:1.6;padding:var(--space-3);border-left:3px solid var(--om-cyan);background:var(--color-surface);margin:0 0 var(--space-5);")}><strong>Disclosure.</strong> {post.disclosure}</p>}
         <RichText html={post.body} className="bl-body" />
         {(post.categories.length > 1 || post.subcategories.length > 0) && (
-          <p style={css("font-size:13px;opacity:0.65;margin:var(--space-5) 0 0;")}>
+          <p style={css("font-size:13px;opacity:0.72;margin:var(--space-5) 0 0;")}>
             Filed under: {[...post.categories.filter((c) => !c.primary), ...post.subcategories].map((c, i) => <span key={c.id}>{i > 0 ? ", " : ""}<Link href={`/blog/category/${c.slug}`}>{c.name}</Link></span>)}
           </p>
         )}
@@ -137,7 +137,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         )}
         <div className="bl-author">
           <div>
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.55;")}>WRITTEN BY</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;")}>WRITTEN BY</div>
             <div style={css("font-family:var(--font-heading);font-size:18px;")}>{post.authorName}</div>
             {post.authorBio && <p style={css("font-size:14px;line-height:1.6;opacity:0.78;margin:var(--space-1) 0 0;")}>{post.authorBio}</p>}
           </div>
@@ -147,7 +147,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         <LikeButton target={{ contentId: post.id }} initialCount={engagement.likeCount} initialLiked={engagement.likedByMe} currentPath={currentPath} />
         <div className="hr" style={css("margin:var(--space-6) 0;")} />
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>COMMENTS</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>COMMENTS</div>
         <CommentSection target={{ contentId: post.id }} comments={engagement.comments} signedIn={Boolean(authUser)} currentPath={currentPath} requireSignIn={commentSettings.requireSignIn} />
       </article>
       </SideRails>

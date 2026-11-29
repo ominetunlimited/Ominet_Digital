@@ -42,7 +42,7 @@ export default async function BooksPage() {
       </svg>
 
       <section style={css("padding:var(--space-8) var(--space-6) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>BOOKS</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>BOOKS</div>
         <h1 style={css("font-family:var(--font-heading);font-size:56px;margin:0;")}>Books</h1>
         <p style={css("margin:var(--space-3) 0 0;")}><a className="btn btn-secondary" href={AMAZON_AUTHOR_URL} target="_blank" rel="noopener noreferrer">Visit my Amazon author page</a></p>
       </section>
@@ -55,7 +55,7 @@ export default async function BooksPage() {
               <BookCover url={featured.coverImageUrl} label="Book cover" sizes="(max-width: 700px) 90vw, 320px" />
             </div>
             <div style={css("flex:2 1 380px;display:flex;flex-direction:column;justify-content:center;")}>
-              <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>FEATURED</div>
+              <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>FEATURED</div>
               <h2 style={css("font-family:var(--font-heading);font-size:36px;margin:0 0 var(--space-2);")}>{featured.title}</h2>
               <p style={css("font-size:16px;line-height:1.7;opacity:0.75;max-width:52ch;margin:0 0 var(--space-4);")}>{truncate(featured.excerpt)}</p>
               <Link href={`/books/${featured.slug}`}><button type="button" className="btn btn-primary">View book</button></Link>
@@ -68,7 +68,7 @@ export default async function BooksPage() {
         <>
           <div className="hr" />
           <section style={css("padding:var(--space-6);")}>
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-4);")}>UPCOMING</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>UPCOMING</div>
             <div className="bk-grid">
               {upcomingBooks.map((b) => (
                 <BookCard key={b.slug} href={`/books/${b.slug}`} upcoming title={b.title} author={b.author} kind={b.kind} year={b.year} coverUrl={b.coverImageUrl} formats={b.formats} />
@@ -81,7 +81,7 @@ export default async function BooksPage() {
       <div className="hr" />
 
       <section style={css("padding:var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-4);")}>PUBLISHED</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>PUBLISHED</div>
         {published.length === 0 ? (
           <EmptyState title="No books published yet." body="Nothing here yet. Please check back soon." />
         ) : (

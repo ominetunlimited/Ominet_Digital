@@ -84,7 +84,7 @@ export default function ContentFilePanel({
 
   return (
     <div style={css("margin-bottom:var(--space-6);")}>
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>DOWNLOADABLE FILE</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>DOWNLOADABLE FILE</div>
       <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-3);")}>
         Optional. Attach a PDF or DOCX (up to 25 MB) so readers can download the piece instead of — or alongside — reading it on the page.
         The file is stored privately and is never reachable by a public link. Readers get it through a link that expires after 60 seconds,
@@ -103,7 +103,7 @@ export default function ContentFilePanel({
           </div>
         </div>
       ) : (
-        <div style={css("font-size:13px;opacity:0.6;margin-bottom:var(--space-3);")}>
+        <div style={css("font-size:13px;opacity:0.7;margin-bottom:var(--space-3);")}>
           No file attached yet.{contentId ? "" : " You can choose one now — the article is saved as a private draft so the file can be attached to it."}
         </div>
       )}

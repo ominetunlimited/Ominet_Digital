@@ -45,7 +45,7 @@ export default async function StorePage() {
       </svg>
 
       <section style={css("padding:var(--space-8) var(--space-6) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>STORE</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>STORE</div>
         <h1 style={css("font-family:var(--font-heading);font-size:56px;margin:0;")}>Store</h1>
         <p style={css("font-size:16px;opacity:0.7;max-width:56ch;margin:var(--space-3) 0 0;")}>Ebooks, digital publications and resources. Some items check out here; others link to an external platform.</p>
       </section>
@@ -72,9 +72,9 @@ export default async function StorePage() {
                       )}
                     </div>
                     <div style={css("font-family:var(--font-heading);font-size:17px;margin-bottom:var(--space-1);")}>{p.title}</div>
-                    <div style={css("font-size:13px;opacity:0.55;margin-bottom:var(--space-2);")}>{formatPrice(p.priceCents, p.currency)}</div>
+                    <div style={css("font-size:13px;opacity:0.68;margin-bottom:var(--space-2);")}>{formatPrice(p.priceCents, p.currency)}</div>
                     {p.access === "affiliate" && p.affiliateDisclosure && (
-                      <div style={css("font-size:11px;opacity:0.5;margin-bottom:var(--space-2);")}>{p.affiliateDisclosure}</div>
+                      <div style={css("font-size:11px;opacity:0.68;margin-bottom:var(--space-2);")}>{p.affiliateDisclosure}</div>
                     )}
                     {isExternal && p.externalUrl ? (
                       <a href={p.externalUrl} target="_blank" rel="noopener noreferrer sponsored" className={`btn btn-${variant} btn-block`}>{cta}{BUY_ICON}</a>
@@ -96,7 +96,7 @@ export default async function StorePage() {
       <div className="hr" />
 
       <section style={css("padding:var(--space-8) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>MORE FROM OMINET DIGITAL</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>MORE FROM OMINET DIGITAL</div>
         <p style={css("font-size:16px;line-height:1.6;opacity:0.75;max-width:60ch;margin:0 0 var(--space-4);")}>Looking for something specific? Browse our published <Link href="/books">books</Link>, read the latest posts on the <Link href="/blog">blog</Link>, explore long-form <Link href="/articles">articles and research</Link>, or see the <Link href="/services">professional services</Link> we offer. Questions about an item? <Link href="/contact">Get in touch</Link>.</p>
       </section>
 

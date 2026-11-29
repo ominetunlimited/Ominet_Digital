@@ -41,7 +41,7 @@ export default function SocialComposer({ items }: { items: ContentItem[] }) {
   }
 
   if (items.length === 0) {
-    return <p style={css("font-size:14px;opacity:0.6;")}>Publish something in Content first.</p>;
+    return <p style={css("font-size:14px;opacity:0.7;")}>Publish something in Content first.</p>;
   }
 
   const url = item ? `${SITE_URL}/articles/${item.slug}` : "";
@@ -63,7 +63,7 @@ export default function SocialComposer({ items }: { items: ContentItem[] }) {
         <input className="input" readOnly value={url} />
       </div>
 
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>SHARE (opens a pre-filled post on each platform — no account is directly connected yet)</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>SHARE (opens a pre-filled post on each platform — no account is directly connected yet)</div>
       <div style={css("display:grid;gap:var(--space-2);")}>
         {PLATFORMS.map((platform) => {
           const Icon = PLATFORM_ICONS[platform];
@@ -85,7 +85,7 @@ export default function SocialComposer({ items }: { items: ContentItem[] }) {
             >
               Open share window
             </a>
-            {savedPlatform === platform && <span style={css("font-size:12px;opacity:0.6;")}>Logged</span>}
+            {savedPlatform === platform && <span style={css("font-size:12px;opacity:0.7;")}>Logged</span>}
           </div>
           );
         })}

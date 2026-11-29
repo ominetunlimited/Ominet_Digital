@@ -32,7 +32,7 @@ export default function BlogCategoryRow({ initial, parents = [], mergeTargets = 
       </div>
       <div className="field" style={css("width:80px;")}><label>Order</label><input className="input" type="number" value={v.order} onChange={(e) => set("order", Number(e.target.value))} /></div>
       <label style={css("display:flex;gap:6px;align-items:center;font-size:13px;min-height:44px;")}><input type="checkbox" checked={v.enabled} onChange={(e) => set("enabled", e.target.checked)} /> Active</label>
-      {postCount !== undefined && <span style={css("font-size:12px;opacity:0.6;min-height:44px;display:flex;align-items:center;")}>{postCount} post{postCount === 1 ? "" : "s"}</span>}
+      {postCount !== undefined && <span style={css("font-size:12px;opacity:0.7;min-height:44px;display:flex;align-items:center;")}>{postCount} post{postCount === 1 ? "" : "s"}</span>}
       <button type="button" className="btn btn-primary" disabled={act.busy} onClick={async () => { const r = await act.run(() => saveBlogCategory(v)); if (r?.ok) { if (!initial) setV(blank); router.refresh(); } }}>{act.busy ? "Saving…" : initial ? "Save" : "Add"}</button>
       {initial?.id && <button type="button" className="btn btn-ghost" style={css("color:var(--om-coral);")} disabled={del.busy} onClick={async () => { if (!confirm(`Delete "${v.name}"? This only works for a category no post uses.`)) return; const r = await del.run(() => deleteBlogCategory(initial.id!)); if (r?.ok) router.refresh(); }}>Delete</button>}
       <details style={css("flex-basis:100%;")}>

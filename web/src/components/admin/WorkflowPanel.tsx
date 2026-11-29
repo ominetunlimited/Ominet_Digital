@@ -22,7 +22,7 @@ export type EventItem = { id: string; kind: string; fromStage: string | null; to
 
 const LOCKED: Stage[] = ["booking_confirmed", "in_progress", "awaiting_review", "completed", "cancelled", "archived"];
 const label = (t: string) => css("display:block;font-size:12px;font-weight:600;margin-bottom:3px;" + (t ? "" : ""));
-const sec = css("font-size:11px;opacity:0.5;letter-spacing:0.08em;margin:0 0 6px;");
+const sec = css("font-size:11px;opacity:0.68;letter-spacing:0.08em;margin:0 0 6px;");
 const major = (cents: number) => (cents / 100).toFixed(2);
 
 function blank(latest: QuotationItem | undefined, details: Record<string, unknown>): QuotationInput {
@@ -94,7 +94,7 @@ export default function WorkflowPanel({ bookingId, stage, bookingRef, details, q
     <div style={css("display:grid;gap:var(--space-4);border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-4);background:var(--color-bg);")} aria-label="Quotation and booking workflow">
       <div>
         <div style={sec}>WORKFLOW STAGE</div>
-        <div style={css("font-size:15px;font-weight:700;margin-bottom:var(--space-2);")}>{STAGE_LABEL[stage]}{bookingRef ? <span style={css("font-weight:400;opacity:0.6;")}> · {bookingRef}</span> : null}</div>
+        <div style={css("font-size:15px;font-weight:700;margin-bottom:var(--space-2);")}>{STAGE_LABEL[stage]}{bookingRef ? <span style={css("font-weight:400;opacity:0.7;")}> · {bookingRef}</span> : null}</div>
         {options.length > 0 && (
           <div style={css("display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center;")}>
             <select className="input" aria-label="Move to stage" style={css("width:auto;min-width:220px;")} value={next} onChange={(e) => setNext(e.target.value as Stage)}>
@@ -108,7 +108,7 @@ export default function WorkflowPanel({ bookingId, stage, bookingRef, details, q
             <button type="button" className="btn btn-secondary" disabled={!next || anyBusy} onClick={doStage}>{stageAct.busy ? "Moving…" : "Move"}</button>
           </div>
         )}
-        <p style={css("font-size:12px;opacity:0.55;margin:var(--space-2) 0 0;")}>Sending a quotation and confirming a booking are done with their own buttons below, so nothing is marked confirmed by accident.</p>
+        <p style={css("font-size:12px;opacity:0.68;margin:var(--space-2) 0 0;")}>Sending a quotation and confirming a booking are done with their own buttons below, so nothing is marked confirmed by accident.</p>
       </div>
 
       {quotations.length > 0 && (
@@ -120,7 +120,7 @@ export default function WorkflowPanel({ bookingId, stage, bookingRef, details, q
                 <strong>{q.reference} v{q.version}</strong>
                 <span style={css("text-transform:uppercase;font-size:11px;letter-spacing:0.06em;")}>{q.status}</span>
                 <span>{total(q)}</span>
-                {q.sentAt && <span style={css("opacity:0.6;")}>sent {new Date(q.sentAt).toLocaleDateString()}</span>}
+                {q.sentAt && <span style={css("opacity:0.7;")}>sent {new Date(q.sentAt).toLocaleDateString()}</span>}
                 {q.status === "sent" && (
                   <span style={css("display:flex;gap:6px;margin-left:auto;")}>
                     <button type="button" className="btn btn-secondary" style={css("font-size:11px;padding:3px 8px;")} disabled={anyBusy} onClick={async () => { const r = await respAct.run(() => recordQuotationResponse(q.id, "accepted")); if (r?.ok) setFlash(r.message ?? ""); }}>Client accepted</button>
@@ -158,7 +158,7 @@ export default function WorkflowPanel({ bookingId, stage, bookingRef, details, q
                 {payments.map((x) => {
                   const rc = documents.find((d) => d.kind === "receipt" && d.paymentId === x.id && d.status !== "void");
                   return (
-                    <div key={x.id} style={css("display:flex;gap:var(--space-3);flex-wrap:wrap;align-items:center;font-size:12px;padding:6px 0;border-top:1px solid var(--color-divider);" + (x.status === "voided" ? "opacity:0.5;text-decoration:line-through;" : ""))}>
+                    <div key={x.id} style={css("display:flex;gap:var(--space-3);flex-wrap:wrap;align-items:center;font-size:12px;padding:6px 0;border-top:1px solid var(--color-divider);" + (x.status === "voided" ? "opacity:0.68;text-decoration:line-through;" : ""))}>
                       <span>{x.paidOn}</span><strong>{formatMoney(x.amountCents, x.currency)}</strong><span>{x.kind}</span><span style={css("opacity:0.7;")}>{[x.method, x.reference].filter(Boolean).join(" · ")}</span>
                       {x.status === "recorded" && (
                         <span style={css("margin-left:auto;display:flex;gap:6px;")}>
@@ -181,7 +181,7 @@ export default function WorkflowPanel({ bookingId, stage, bookingRef, details, q
                     <button type="button" className="btn btn-primary" disabled={anyBusy || !pay.amount} onClick={async () => { const r = await payAct.run(() => recordPayment(bookingId, pay)); if (r?.ok) { setFlash(r.message ?? "Recorded."); setPay({ ...pay, amount: "", reference: "", note: "" }); } }}>{payAct.busy ? "Recording…" : "Record payment"}</button>
                   </div>
                 )}
-                <p style={css("font-size:12px;opacity:0.55;margin:var(--space-2) 0 0;")}>Only record money that has actually arrived. A draft receipt is created for each recorded payment.</p>
+                <p style={css("font-size:12px;opacity:0.68;margin:var(--space-2) 0 0;")}>Only record money that has actually arrived. A draft receipt is created for each recorded payment.</p>
               </>
             );
           })()}
@@ -260,7 +260,7 @@ export default function WorkflowPanel({ bookingId, stage, bookingRef, details, q
       )}
 
       {err && <div role="alert" style={css("font-size:13px;color:var(--om-coral);")}>{err}</div>}
-      {flash && !err && <div role="status" style={css("font-size:13px;color:var(--om-azure);")}>{flash}</div>}
+      {flash && !err && <div role="status" style={css("font-size:13px;color:var(--om-link);")}>{flash}</div>}
 
       {events.length > 0 && (
         <div>

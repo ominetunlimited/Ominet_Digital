@@ -32,7 +32,7 @@ export default async function AdminOverviewPage() {
         </p>
       )}
 
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-2);")}>QUICK ACTIONS</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-2);")}>QUICK ACTIONS</div>
       <div style={css("display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-6);")}>
         {QUICK_ADD.map((a) => (
           <Link key={a.href} href={a.href} className="btn btn-secondary" style={css("font-size:13px;")}>
@@ -52,9 +52,9 @@ export default async function AdminOverviewPage() {
 
       <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--space-8);align-items:start;")}>
         <div>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>RECENT CONTENT</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>RECENT CONTENT</div>
           {data.recentContent.length === 0 ? (
-            <p style={css("font-size:13px;opacity:0.6;")}>Nothing published yet. <Link href="/admin/content/new">Create your first item &rarr;</Link></p>
+            <p style={css("font-size:13px;opacity:0.7;")}>Nothing published yet. <Link href="/admin/content/new">Create your first item &rarr;</Link></p>
           ) : (
             <table className="table table-responsive" style={css("width:100%;")}>
               <thead><tr><th>Title</th><th>Type</th><th>Access</th><th>Status</th></tr></thead>
@@ -74,9 +74,9 @@ export default async function AdminOverviewPage() {
 
         <div style={css("display:grid;gap:var(--space-6);")}>
           <div>
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>RECENT ACTIVITY</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>RECENT ACTIVITY</div>
             {data.recentActivity.length === 0 ? (
-              <p style={css("font-size:13px;opacity:0.6;")}>Nothing logged yet.</p>
+              <p style={css("font-size:13px;opacity:0.7;")}>Nothing logged yet.</p>
             ) : (
               <div style={css("display:grid;gap:var(--space-2);")}>
                 {data.recentActivity.map((a, i) => (
@@ -90,7 +90,7 @@ export default async function AdminOverviewPage() {
           </div>
 
           <div>
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>SITE HEALTH</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>SITE HEALTH</div>
             <Link href="/admin/settings" className="card" style={css("text-decoration:none;color:inherit;gap:var(--space-2);")}>
               <div style={css("display:flex;align-items:center;gap:var(--space-2);")}>
                 <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: "50%", background: DOT[data.integrations.worst], flexShrink: 0 }} />
@@ -100,7 +100,7 @@ export default async function AdminOverviewPage() {
                   {data.integrations.off > 0 ? `, ${data.integrations.off} not set up` : ""}
                 </span>
               </div>
-              <div style={css("font-size:12px;opacity:0.6;")}>Manage connected services &rarr;</div>
+              <div style={css("font-size:12px;opacity:0.7;")}>Manage connected services &rarr;</div>
             </Link>
           </div>
         </div>

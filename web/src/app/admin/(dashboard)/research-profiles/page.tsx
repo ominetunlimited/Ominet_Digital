@@ -17,7 +17,7 @@ export default async function ResearchProfilesPage() {
   return (
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Research profiles</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-6);max-width:60ch;")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-6);max-width:60ch;")}>
         Your Google Scholar, ResearchGate, Academia.edu and ORCID pages. Each link is checked to be a real profile on that platform, and you choose where it appears.
       </p>
       {missingTable ? (

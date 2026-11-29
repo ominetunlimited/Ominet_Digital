@@ -38,7 +38,7 @@ export default function PagesManager({ initial }: { initial: PagesSettings }) {
                   <input type="checkbox" role="switch" checked={on} onChange={(e) => toggle(p.key, e.target.checked)} style={{ position: "static", width: 20, height: 20, opacity: 1, accentColor: "var(--om-azure)" }} />
                   <span style={css("flex:1;")}>
                     <span style={css("font-weight:600;")}>{p.label}</span>{" "}
-                    <span style={css("font-size:12px;opacity:0.55;")}>{p.path}{p.note ? ` · ${p.note}` : ""}</span>
+                    <span style={css("font-size:12px;opacity:0.68;")}>{p.path}{p.note ? ` · ${p.note}` : ""}</span>
                   </span>
                   <span style={css(`font-size:12px;font-weight:600;color:${on ? "var(--om-azure)" : "var(--om-coral)"};`)}>{on ? "Live" : "Off"}</span>
                 </label>
@@ -50,7 +50,7 @@ export default function PagesManager({ initial }: { initial: PagesSettings }) {
 
       <section>
         <h2 style={css("font-family:var(--font-heading);font-size:18px;margin:0 0 var(--space-2);")}>New tabs</h2>
-        <p style={css("font-size:13px;opacity:0.65;margin:0 0 var(--space-3);max-width:60ch;")}>
+        <p style={css("font-size:13px;opacity:0.72;margin:0 0 var(--space-3);max-width:60ch;")}>
           Add a tab to the menu and footer for anything you start offering later: a page on this site (for example <code>/podcast</code>) or an outside address that starts with https://.
         </p>
         <div style={css("display:grid;gap:var(--space-2);")}>

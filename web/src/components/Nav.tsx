@@ -14,7 +14,7 @@ const LOGO = "/images/ominet-digital-logo.svg";
 function Wordmark({ size = 20 }: { size?: number }) {
   return (
     <span style={{ display: "inline-flex", flexDirection: "column", lineHeight: 1, letterSpacing: "0.22em" }}>
-      <span style={{ fontFamily: "var(--font-heading)", fontSize: size, color: "#fff" }}>OMINET</span>
+      <span style={{ fontFamily: "var(--font-heading)", fontSize: size, color: "#fff" }}>OMINET </span>
       <span style={{ fontSize: size * 0.42, letterSpacing: "0.5em", marginTop: 4, color: "#c9c2e6" }}>DIGITAL</span>
     </span>
   );
@@ -114,7 +114,7 @@ export default function Nav() {
         .omd-mobile-menu .hr{background:rgba(255,255,255,0.15);}
       `}</style>
       <nav className="nav omd-bar" style={{ padding: "0 var(--space-6)", borderBottom: "none", background: "var(--om-navy)", color: "#f1eefb" }}>
-        <Link href="/" className="nav-brand" aria-label="Ominet Digital, home" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: 12, padding: "10px 0" }}>
+        <Link href="/" className="nav-brand"  style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: 12, padding: "10px 0" }}>
           <Image src={logoUrl || LOGO} alt="" width={46} height={45} priority style={{ display: "block", height: 45, width: "auto" }} />
           <Wordmark size={24} />
         </Link>
@@ -184,7 +184,7 @@ export default function Nav() {
               if (list.length === 0) return null;
               return (
                 <div key={title as string}>
-                  {title && <div style={{ fontSize: 11, fontFamily: "var(--font-body)", letterSpacing: "0.1em", opacity: 0.5, marginBottom: "var(--space-2)" }}>{title as string}</div>}
+                  {title && <div style={{ fontSize: 11, fontFamily: "var(--font-body)", letterSpacing: "0.1em", opacity:0.68, marginBottom: "var(--space-2)" }}>{title as string}</div>}
                   <div style={{ display: "grid", gap: "var(--space-3)" }}>
                     {list.map((l) => (
                       <Link key={l.href + l.label} href={l.href} onClick={() => setMenuOpen(false)} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l.label}</Link>

@@ -100,18 +100,18 @@ function SearchPageInner() {
 
       {hasQuery && !loading && total > 0 && (
         <section style={css("padding:var(--space-6);")}>
-          <div style={css("font-size:13px;opacity:0.6;margin-bottom:var(--space-4);")}>{total} result{total === 1 ? "" : "s"} for &ldquo;{query}&rdquo;</div>
+          <div style={css("font-size:13px;opacity:0.7;margin-bottom:var(--space-4);")}>{total} result{total === 1 ? "" : "s"} for &ldquo;{query}&rdquo;</div>
           <div style={css("display:grid;gap:var(--space-4);")}>
             {shownArticles.map((a) => (
               <a key={a.slug} href={`/articles/${a.slug}`} style={css("display:flex;gap:var(--space-4);flex-wrap:wrap;")}>
                 <span className="tag tag-neutral" style={css("flex-shrink:0;")}>{a.category}</span>
-                <div><div style={css("font-family:var(--font-heading);font-size:18px;")}>{a.title}</div><div style={css("font-size:13px;opacity:0.6;")}>{a.date}</div></div>
+                <div><div style={css("font-family:var(--font-heading);font-size:18px;")}>{a.title}</div><div style={css("font-size:13px;opacity:0.7;")}>{a.date}</div></div>
               </a>
             ))}
             {shownBooks.map((b) => (
               <a key={b.slug} href={`/books/${b.slug}`} style={css("display:flex;gap:var(--space-4);flex-wrap:wrap;")}>
                 <span className="tag tag-neutral" style={css("flex-shrink:0;")}>BOOK</span>
-                <div><div style={css("font-family:var(--font-heading);font-size:18px;")}>{b.title}</div><div style={css("font-size:13px;opacity:0.6;")}>{b.kind} &middot; {b.year}</div></div>
+                <div><div style={css("font-family:var(--font-heading);font-size:18px;")}>{b.title}</div><div style={css("font-size:13px;opacity:0.7;")}>{b.kind} &middot; {b.year}</div></div>
               </a>
             ))}
           </div>
@@ -122,7 +122,7 @@ function SearchPageInner() {
           <div style={css("font-family:var(--font-heading);font-size:22px;margin-bottom:var(--space-2);")}>
             {noMatchForFilter ? `No ${filter.toLowerCase()} results for “${query}”` : `No results for “${query}”`}
           </div>
-          <p style={css("font-size:14px;opacity:0.6;")}>
+          <p style={css("font-size:14px;opacity:0.7;")}>
             {noMatchForFilter ? "Try All, or a different word." : "Try a different word, or browse Writing and Books directly."}
           </p>
         </section>

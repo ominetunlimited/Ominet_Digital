@@ -122,7 +122,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <SideRails kind="article" slug={article.slug}>
       <article style={css("max-width:720px;margin:0 auto;padding:var(--space-8) var(--space-6);")}>
-        <div style={css("display:flex;gap:var(--space-3);align-items:center;font-size:12px;opacity:0.6;margin-bottom:var(--space-4);")}>
+        <div style={css("display:flex;gap:var(--space-3);align-items:center;font-size:12px;opacity:0.7;margin-bottom:var(--space-4);")}>
           {extras?.editorialLabel && <span className="tag tag-neutral" style={css("background:var(--om-navy);color:#fff;")}>{EDITORIAL_LABELS[extras.editorialLabel] ?? extras.editorialLabel}</span>}
           <span className="tag tag-neutral">{article.category}</span>
           {article.subcategory && <span className="tag tag-outline">{article.subcategory}</span>}
@@ -132,11 +132,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
         <h1 style={css("font-family:var(--font-heading);font-size:44px;line-height:1.1;margin:0 0 var(--space-3);")}>{article.title}</h1>
         {article.dek && <p style={css("font-size:19px;line-height:1.5;opacity:0.75;margin:0 0 var(--space-4);")}>{article.dek}</p>}
-        <div style={css("font-size:13px;opacity:0.6;margin-bottom:var(--space-4);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;")}><span>By {article.author}{extras?.contributors ? ` · With ${extras.contributors}` : ""}{extras?.updatedAt && article.date && new Date(extras.updatedAt).getTime() - new Date(article.date).getTime() > 2 * 86400000 ? ` · Updated ${new Date(extras.updatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Lagos" })}` : ""}</span><ReadsBadge reads={readCount} /><ReadTracker kind="articles" slug={article.slug} /></div>
-        {extras?.abstract && <div style={css("font-size:16px;line-height:1.7;padding:var(--space-4);background:var(--color-surface);border-radius:var(--radius-md);margin-bottom:var(--space-5);")}><strong style={css("display:block;font-size:11px;letter-spacing:0.1em;opacity:0.6;margin-bottom:6px;")}>ABSTRACT</strong>{extras.abstract}</div>}
+        <div style={css("font-size:13px;opacity:0.7;margin-bottom:var(--space-4);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;")}><span>By {article.author}{extras?.contributors ? ` · With ${extras.contributors}` : ""}{extras?.updatedAt && article.date && new Date(extras.updatedAt).getTime() - new Date(article.date).getTime() > 2 * 86400000 ? ` · Updated ${new Date(extras.updatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Lagos" })}` : ""}</span><ReadsBadge reads={readCount} /><ReadTracker kind="articles" slug={article.slug} /></div>
+        {extras?.abstract && <div style={css("font-size:16px;line-height:1.7;padding:var(--space-4);background:var(--color-surface);border-radius:var(--radius-md);margin-bottom:var(--space-5);")}><strong style={css("display:block;font-size:11px;letter-spacing:0.1em;opacity:0.7;margin-bottom:6px;")}>ABSTRACT</strong>{extras.abstract}</div>}
         {toc.length > 0 && (
           <nav aria-label="Table of contents" style={css("margin-bottom:var(--space-6);font-size:14px;")}>
-            <strong style={css("display:block;font-size:11px;letter-spacing:0.1em;opacity:0.6;margin-bottom:6px;")}>CONTENTS</strong>
+            <strong style={css("display:block;font-size:11px;letter-spacing:0.1em;opacity:0.7;margin-bottom:6px;")}>CONTENTS</strong>
             <ol style={css("margin:0;padding-left:1.2em;display:grid;gap:4px;")}>
               {toc.map((t) => <li key={t.id} style={css(t.level === 3 ? "margin-left:1em;list-style:circle;" : "")}><a href={`#${t.id}`}>{t.text}</a></li>)}
             </ol>
@@ -151,7 +151,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           )}
         </div>
 
-        {extras?.imageCredit && <p style={css("font-size:12px;opacity:0.6;margin:calc(var(--space-4) * -1) 0 var(--space-5);")}>Image: {extras.imageCredit}</p>}
+        {extras?.imageCredit && <p style={css("font-size:12px;opacity:0.7;margin:calc(var(--space-4) * -1) 0 var(--space-5);")}>Image: {extras.imageCredit}</p>}
         {extras?.disclosure && <p role="note" style={css("font-size:14px;line-height:1.6;padding:var(--space-3);border-left:3px solid var(--om-cyan);background:var(--color-surface);margin:0 0 var(--space-5);")}><strong>Disclosure.</strong> {extras.disclosure}</p>}
 
         {article.videoUrl && (
@@ -230,7 +230,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               currentPath={currentPath}
             />
             <div className="hr" style={css("margin:var(--space-6) 0;")} />
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>RATINGS &amp; REVIEWS</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>RATINGS &amp; REVIEWS</div>
             <ReviewSection
               target={{ contentId: article.id }}
               average={reviewSummary.average}
@@ -242,7 +242,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               requireSignIn={commentSettings.requireSignIn}
             />
             <div className="hr" style={css("margin:var(--space-6) 0;")} />
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>COMMENTS</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>COMMENTS</div>
             <CommentSection target={{ contentId: article.id }} comments={engagement.comments} signedIn={Boolean(user)} currentPath={currentPath} requireSignIn={commentSettings.requireSignIn} />
           </>
         )}
@@ -255,7 +255,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <section style={css("padding:var(--space-8) var(--space-6);display:flex;justify-content:space-between;align-items:center;gap:var(--space-6);flex-wrap:wrap;")}>
         <div style={css("flex:1 1 260px;")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-2);")}>NEWSLETTER</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-2);")}>NEWSLETTER</div>
           <div style={css("font-family:var(--font-heading);font-size:24px;")}>New writing and book news, occasionally.</div>
         </div>
         <NewsletterForm />

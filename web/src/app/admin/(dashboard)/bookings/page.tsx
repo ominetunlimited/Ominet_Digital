@@ -135,7 +135,7 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
           Export CSV
         </a>
       </div>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-4);")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-4);")}>
         Enquiries and requests from the Services and Discuss a Project pages. Open Details to prepare and send a quotation, record the client\u2019s answer and confirm the booking. Customers need no account.
       </p>
 
@@ -171,7 +171,7 @@ export default async function AdminBookingsPage({ searchParams }: { searchParams
       </form>
 
       {items.length === 0 ? (
-        <p style={css("font-size:14px;opacity:0.6;")}>No bookings in this view.</p>
+        <p style={css("font-size:14px;opacity:0.7;")}>No bookings in this view.</p>
       ) : (
         <table className="table table-responsive" style={css("width:100%;")}>
           <thead>

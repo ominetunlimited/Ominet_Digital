@@ -21,7 +21,7 @@ export default async function WorkPage() {
     <div style={css("max-width:1440px;margin:0 auto;background:var(--color-bg);position:relative;overflow:clip;")}>
       <Nav />
       <section style={css("padding:var(--space-8) var(--space-6) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>WORK</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>WORK</div>
         <h1 style={css("font-family:var(--font-heading);font-size:56px;margin:0 0 var(--space-3);")}>Selected projects</h1>
         <p style={css("font-size:17px;line-height:1.6;opacity:0.8;max-width:60ch;margin:0;")}>Every project carries a label that says plainly whether it was made for a client, as a volunteer, for ourselves or as a simulated concept.</p>
       </section>
@@ -40,7 +40,7 @@ export default async function WorkPage() {
               <div style={css("position:relative;aspect-ratio:16/10;border-radius:var(--radius-md);overflow:hidden;background:var(--color-surface, rgba(128,128,128,0.12));")}>
                 {p.coverImageUrl && <Image src={p.coverImageUrl} alt="" fill sizes="(max-width: 700px) 90vw, 360px" style={{ objectFit: "cover" }} />}
               </div>
-              <div style={css("font-size:11px;letter-spacing:0.08em;opacity:0.55;margin:var(--space-3) 0 var(--space-1);")}>{(LABELS[p.label]?.name ?? "").toUpperCase()}{p.yearLabel ? ` · ${p.yearLabel}` : ""}</div>
+              <div style={css("font-size:11px;letter-spacing:0.08em;opacity:0.68;margin:var(--space-3) 0 var(--space-1);")}>{(LABELS[p.label]?.name ?? "").toUpperCase()}{p.yearLabel ? ` · ${p.yearLabel}` : ""}</div>
               <h2 style={css("font-family:var(--font-heading);font-size:22px;margin:0 0 var(--space-2);")}>{p.title}</h2>
               {p.summary && <p style={css("font-size:14px;line-height:1.55;opacity:0.75;margin:0;")}>{p.summary}</p>}
             </Link>

@@ -54,7 +54,7 @@ export default async function ServicesPage() {
       <Nav />
 
       <section style={css("padding:var(--space-8) var(--space-6) var(--space-6);max-width:1100px;")}>
-        <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-azure);font-weight:600;margin-bottom:var(--space-3);")}>CREATIVE SOLUTIONS. PROFESSIONAL EXCELLENCE.</div>
+        <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-link);font-weight:600;margin-bottom:var(--space-3);")}>CREATIVE SOLUTIONS. PROFESSIONAL EXCELLENCE.</div>
         <h1 style={css("font-family:var(--font-heading);font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0;")}>Ideas Deserve More Than Attention. They Deserve Excellent Execution.</h1>
         <p style={css("font-size:17px;line-height:1.7;opacity:0.75;max-width:64ch;margin:var(--space-4) 0 var(--space-5);")}>
           Ominet Digital brings writing, research, publishing, design and multimedia production together under one creative roof. We help individuals, authors, businesses and organisations turn ideas into carefully developed written works, professional publications and compelling visual experiences.
@@ -66,7 +66,7 @@ export default async function ServicesPage() {
           <a href="#service-directory" className="btn btn-primary">Explore Our Services</a>
           <Link href="/discuss-a-project" className="btn btn-secondary">Discuss a Project</Link>
         </div>
-        <p style={css("font-family:var(--font-heading);font-size:16px;margin:var(--space-5) 0 0;color:var(--om-azure);")}>One creative partner. Multiple professional solutions.</p>
+        <p style={css("font-family:var(--font-heading);font-size:16px;margin:var(--space-5) 0 0;color:var(--om-link);")}>One creative partner. Multiple professional solutions.</p>
       </section>
 
       <div className="hr" />
@@ -101,7 +101,7 @@ export default async function ServicesPage() {
       <div className="hr" />
 
       <section style={css("padding:var(--space-8) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.12em;opacity:0.55;margin-bottom:var(--space-4);")}>HOW IT WORKS</div>
+        <div style={css("font-size:11px;letter-spacing:0.12em;opacity:0.68;margin-bottom:var(--space-4);")}>HOW IT WORKS</div>
         <ol style={css("list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-6);")}>
           {[
             ["Tell us what you need", "Send a short brief, draft, reference or description of the project."],
@@ -112,7 +112,7 @@ export default async function ServicesPage() {
             ["Final delivery", "Approved files in the agreed formats."],
           ].map(([t, d], i) => (
             <li key={t} style={css("border-top:2px solid var(--om-cyan);padding-top:var(--space-3);")}>
-              <div style={css("font-family:var(--font-heading);font-size:13px;opacity:0.5;")}>{String(i + 1).padStart(2, "0")}</div>
+              <div style={css("font-family:var(--font-heading);font-size:13px;opacity:0.68;")}>{String(i + 1).padStart(2, "0")}</div>
               <div style={css("font-family:var(--font-heading);font-size:18px;margin:2px 0 6px;")}>{t}</div>
               <div style={css("font-size:14px;line-height:1.6;opacity:0.7;")}>{d}</div>
             </li>

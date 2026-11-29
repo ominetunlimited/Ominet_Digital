@@ -75,7 +75,7 @@ export default async function AdminReviewsPage({ searchParams }: { searchParams:
   return (
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Reviews</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-4);")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-4);")}>
         Star ratings and written reviews on books and articles. Every review is held as <strong>Pending</strong> until approved.
       </p>
 
@@ -90,7 +90,7 @@ export default async function AdminReviewsPage({ searchParams }: { searchParams:
       {loadError ? (
         <p style={css("font-size:14px;color:var(--om-coral);")}>Couldn&apos;t load reviews: {loadError.message}</p>
       ) : moderationRows.length === 0 ? (
-        <p style={css("font-size:14px;opacity:0.6;")}>No reviews in this view.</p>
+        <p style={css("font-size:14px;opacity:0.7;")}>No reviews in this view.</p>
       ) : (
         <table className="table table-responsive" style={css("width:100%;")}>
           <thead>

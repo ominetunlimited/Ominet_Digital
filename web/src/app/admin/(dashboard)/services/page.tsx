@@ -22,7 +22,7 @@ export default async function AdminServicesPage() {
         <Link href="/admin/services/new" className="btn btn-primary">New service</Link>
       </div>
       {services.length === 0 ? (
-        <p style={css("font-size:14px;opacity:0.6;")}>No services yet — services you add here appear on the public Services page automatically.</p>
+        <p style={css("font-size:14px;opacity:0.7;")}>No services yet — services you add here appear on the public Services page automatically.</p>
       ) : (
         <table className="table table-responsive" style={css("width:100%;")}>
           <thead>

@@ -88,7 +88,7 @@ function Row({ draft, advertisers, onChange, onRemoved }: { draft: Draft; advert
         </select>
       </div>
       {draft.id && (
-        <div style={css("font-size:12px;opacity:0.65;")}>
+        <div style={css("font-size:12px;opacity:0.72;")}>
           {draft.ads} ad(s) · last 30 days: {draft.impressions30d.toLocaleString("en-US")} impressions, {draft.clicks30d.toLocaleString("en-US")} clicks, CTR {ctr(draft.impressions30d, draft.clicks30d)}
         </div>
       )}
@@ -113,7 +113,7 @@ export default function CampaignsManager({ initial, advertisers }: { initial: Ca
   return (
     <div style={css("max-width:760px;display:grid;gap:var(--space-4);")}>
       {advertisers.length === 0 && <p style={css("font-size:14px;color:var(--om-coral);margin:0;")}>Add an advertiser first (Advertisers tab) — every campaign belongs to one.</p>}
-      {rows.length === 0 && advertisers.length > 0 && <p style={css("font-size:14px;opacity:0.6;margin:0;")}>No campaigns yet.</p>}
+      {rows.length === 0 && advertisers.length > 0 && <p style={css("font-size:14px;opacity:0.7;margin:0;")}>No campaigns yet.</p>}
       {rows.map((r) => (
         <Row key={r.key} draft={r} advertisers={advertisers} onChange={(d) => setRows((l) => l.map((x) => (x.key === r.key ? d : x)))} onRemoved={() => setRows((l) => l.filter((x) => x.key !== r.key))} />
       ))}

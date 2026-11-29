@@ -19,7 +19,7 @@ export default async function BlogCategoriesPage() {
   return (
     <div style={css("max-width:1000px;")}>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Blog categories and subcategories</h1>
-      <p style={css("font-size:13px;opacity:0.65;margin:0 0 var(--space-4);")}>Main categories appear in the blog navigation; subcategories sit one level beneath them. A category that has no published posts stays hidden from the public site unless you tick the “show even when empty” option. Untick “Active” to retire one without deleting it. Posts can belong to several categories. Delete works only for unused categories; use Merge to move posts first.</p>
+      <p style={css("font-size:13px;opacity:0.72;margin:0 0 var(--space-4);")}>Main categories appear in the blog navigation; subcategories sit one level beneath them. A category that has no published posts stays hidden from the public site unless you tick the “show even when empty” option. Untick “Active” to retire one without deleting it. Posts can belong to several categories. Delete works only for unused categories; use Merge to move posts first.</p>
       {mains.map((m) => (
         <div key={m.id}>
           <BlogCategoryRow initial={toInput(m)} parents={[]} mergeTargets={mainOpts} postCount={counts.get(m.id) ?? 0} />

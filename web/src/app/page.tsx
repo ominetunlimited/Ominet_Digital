@@ -97,7 +97,7 @@ export default async function Home() {
         <section style={css("padding:var(--space-8) var(--space-6);position:relative;overflow:hidden;")}>
           <Geo variant="facets" size={300} opacity={0.2} style={{ right: -60, top: -40 }} />
           <div style={css("display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-5);")}>
-            <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-azure);font-weight:600;")}>BOOKS AND PUBLISHING</div>
+            <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-link);font-weight:600;")}>BOOKS AND PUBLISHING</div>
             <div style={css("display:flex;gap:var(--space-3);flex-wrap:wrap;align-items:center;")}>
               <Link href="/books" className="btn btn-secondary">Browse all books</Link>
             </div>
@@ -134,7 +134,7 @@ export default async function Home() {
         <section style={css("padding:var(--space-8) var(--space-6);")}>
           <div style={css("display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-5);")}>
             <div>
-              <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-azure);font-weight:600;margin-bottom:var(--space-2);")}>WHAT WE DO</div>
+              <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-link);font-weight:600;margin-bottom:var(--space-2);")}>WHAT WE DO</div>
               <h2 style={css("font-family:var(--font-heading);font-size:clamp(28px,4vw,40px);margin:0;")}>One creative partner. Multiple professional solutions.</h2>
             </div>
             <Link href="/services" className="btn btn-secondary">All services</Link>
@@ -150,7 +150,7 @@ export default async function Home() {
       <div className="hr" />
 
       <section style={css("padding:var(--space-6) var(--space-6) var(--space-8);")}>
-        <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-azure);font-weight:600;margin-bottom:var(--space-4);")}>MAIN BUSINESS AREAS</div>
+        <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-link);font-weight:600;margin-bottom:var(--space-4);")}>MAIN BUSINESS AREAS</div>
         <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-5);")}>
           {[
             ["Publishing", "Books, manuscripts, formats and promotion.", "/books"],
@@ -173,7 +173,7 @@ export default async function Home() {
         <section style={css("padding:var(--space-8) var(--space-6);")}>
           <div style={css("display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-5);")}>
             <div>
-              <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-azure);font-weight:600;margin-bottom:var(--space-2);")}>FROM THE BLOG</div>
+              <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-link);font-weight:600;margin-bottom:var(--space-2);")}>FROM THE BLOG</div>
               <h2 style={css("font-family:var(--font-heading);font-size:clamp(26px,3.6vw,36px);margin:0;")}>Latest writing</h2>
             </div>
             <Link href="/blog" className="btn btn-secondary">All blog posts</Link>
@@ -188,7 +188,7 @@ export default async function Home() {
 
       {on("writing") && featuredArticles.length > 0 && (
         <section style={css("padding:var(--space-6) var(--space-6);")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>{featuredArticles.some((a) => a.featured) ? "FEATURED ARTICLES" : "LATEST ARTICLES"}</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>{featuredArticles.some((a) => a.featured) ? "FEATURED ARTICLES" : "LATEST ARTICLES"}</div>
           <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-6);")}>
             {featuredArticles.map((a) => (
               <ArticleCard key={a.slug} href={`/articles/${a.slug}`} title={a.title} excerpt={a.excerpt} category={a.category} subcategory={a.subcategory}
@@ -203,7 +203,7 @@ export default async function Home() {
 
       <section style={css("padding:var(--space-8) var(--space-6);position:relative;overflow:hidden;")}>
         <Geo variant="grid" size={280} color="var(--om-azure)" opacity={0.16} style={{ right: -40, top: 10 }} />
-        <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-azure);font-weight:600;margin-bottom:var(--space-2);")}>WHY OMINET DIGITAL</div>
+        <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-link);font-weight:600;margin-bottom:var(--space-2);")}>WHY OMINET DIGITAL</div>
         <h2 style={css("font-family:var(--font-heading);font-size:clamp(26px,3.6vw,36px);margin:0 0 var(--space-5);max-width:24ch;")}>Ideas, words, research and visual media in one considered process.</h2>
         <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-6);")}>
           {[
@@ -224,7 +224,7 @@ export default async function Home() {
       <div className="hr" />
 
       <section style={css("padding:var(--space-8) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-4);")}>PLATFORMS AND PRODUCTS</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>PLATFORMS AND PRODUCTS</div>
         <div className="eco-grid">
           {on("omini-nfawa") && <EcosystemCard id="omini-nfawa" index={0} kicker="WRITER · RESEARCHER · MEDIA & COMMUNICATIONS" title="Omini Nfawa" description="Books, essays, fiction, research, film and photography from the ecosystem's founder." href="/omini-nfawa" cta="Explore Omini Nfawa" />}
           {on("profile") && <EcosystemCard id="profile" index={1} kicker="PROFESSIONAL IDENTITY" title="PROFILE" description="A professional identity built from verified activity." href="/profile" cta="Explore Profile" />}
@@ -266,7 +266,7 @@ export default async function Home() {
 
       <section style={css("padding:var(--space-8) var(--space-6);display:flex;justify-content:space-between;align-items:center;gap:var(--space-6);flex-wrap:wrap;")}>
         <div style={css("flex:1 1 260px;")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-2);")}>NEWSLETTER</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-2);")}>NEWSLETTER</div>
           <div style={css("font-family:var(--font-heading);font-size:24px;")}>News from across the ecosystem, occasionally.</div>
         </div>
         <NewsletterForm />

@@ -12,7 +12,7 @@ export default function PartnersStrip({ apps }: { apps: PartnerApp[] }) {
   if (apps.length === 0) return null;
   return (
     <section style={css("padding:var(--space-6) var(--space-6);")}>
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-4);")}>PARTNERS &amp; SERVICES</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>PARTNERS &amp; SERVICES</div>
       <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4);")}>
         {apps.map((a) => (
           <a
@@ -39,7 +39,7 @@ export default function PartnersStrip({ apps }: { apps: PartnerApp[] }) {
             )}
             <div style={css("min-width:0;")}>
               <div style={css("font-family:var(--font-heading);font-size:16px;overflow-wrap:anywhere;")}>{a.title}</div>
-              {a.description && <p style={css("font-size:12px;opacity:0.65;margin:2px 0 0;")}>{a.description}</p>}
+              {a.description && <p style={css("font-size:12px;opacity:0.72;margin:2px 0 0;")}>{a.description}</p>}
             </div>
           </a>
         ))}

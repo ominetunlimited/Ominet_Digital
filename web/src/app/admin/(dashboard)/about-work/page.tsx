@@ -14,7 +14,7 @@ export default async function AboutWorkPage() {
   return (
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>About page &mdash; selected work</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-6);max-width:60ch;")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-6);max-width:60ch;")}>
         The list under &ldquo;Selected work&rdquo; on the About page. Add, edit, reorder, hide or remove entries; changes appear on the site as soon as you save.
         Only list things that are accurate — nothing here is checked for you.
       </p>

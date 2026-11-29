@@ -85,7 +85,7 @@ export default function BookingRow({ item }: { item: BookingItem }) {
       <tr>
         <td data-label="Customer" style={css("max-width:260px;")}>
           <div style={css("font-weight:700;font-size:13px;")}>{item.name}</div>
-          {item.reference && <div style={css("font-size:11px;opacity:0.6;letter-spacing:0.04em;")}>{item.reference}</div>}
+          {item.reference && <div style={css("font-size:11px;opacity:0.7;letter-spacing:0.04em;")}>{item.reference}</div>}
           <div style={css("font-size:12px;opacity:0.7;word-break:break-all;")}><a href={`mailto:${item.email}`}>{item.email}</a></div>
           {item.phone && <div style={css("font-size:12px;opacity:0.7;")}>{item.phone}</div>}
         </td>
@@ -97,9 +97,9 @@ export default function BookingRow({ item }: { item: BookingItem }) {
               {item.confirmedDate ?? item.preferredDate} {item.confirmedTime ?? item.preferredTime ?? ""}
             </div>
           ) : (
-            <span style={css("opacity:0.5;")}>No date given</span>
+            <span style={css("opacity:0.68;")}>No date given</span>
           )}
-          <div style={css("opacity:0.5;")}>Sent {new Date(item.createdAt).toLocaleString()}</div>
+          <div style={css("opacity:0.68;")}>Sent {new Date(item.createdAt).toLocaleString()}</div>
         </td>
         <td data-label="Status" style={css("font-size:12px;font-weight:700;")}>{workflow && item.stage ? STAGE_LABEL[item.stage] : STATUS_LABEL[item.status]}</td>
         <td data-label="Actions">
@@ -122,20 +122,20 @@ export default function BookingRow({ item }: { item: BookingItem }) {
             <div style={css("display:grid;gap:var(--space-3);max-width:860px;padding:var(--space-2) 0;")}>
               {item.message && (
                 <div>
-                  <div style={css("font-size:11px;opacity:0.5;letter-spacing:0.08em;margin-bottom:2px;")}>THEIR MESSAGE</div>
+                  <div style={css("font-size:11px;opacity:0.68;letter-spacing:0.08em;margin-bottom:2px;")}>THEIR MESSAGE</div>
                   <div style={css("font-size:13px;line-height:1.6;white-space:pre-wrap;")}>{item.message}</div>
                 </div>
               )}
               {item.details && Object.keys(item.details).length > 0 && (
                 <div>
-                  <div style={css("font-size:11px;opacity:0.5;letter-spacing:0.08em;margin-bottom:4px;")}>PROJECT ENQUIRY DETAILS</div>
+                  <div style={css("font-size:11px;opacity:0.68;letter-spacing:0.08em;margin-bottom:4px;")}>PROJECT ENQUIRY DETAILS</div>
                   <dl style={css("margin:0;display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:4px 12px;font-size:13px;")}>
                     {Object.entries(DETAIL_LABELS).map(([k, label]) => {
                       const v = item.details?.[k];
-                      return v ? (<div key={k} style={{ display: "contents" }}><dt style={{ opacity: 0.6 }}>{label}</dt><dd style={{ margin: 0, whiteSpace: "pre-wrap" }}>{String(v)}</dd></div>) : null;
+                      return v ? (<div key={k} style={{ display: "contents" }}><dt style={{ opacity:0.7 }}>{label}</dt><dd style={{ margin: 0, whiteSpace: "pre-wrap" }}>{String(v)}</dd></div>) : null;
                     })}
                     {Object.entries((item.details.serviceDetails ?? {}) as Record<string, string>).map(([k, v]) => (
-                      <div key={k} style={{ display: "contents" }}><dt style={{ opacity: 0.6 }}>{k}</dt><dd style={{ margin: 0, whiteSpace: "pre-wrap" }}>{String(v)}</dd></div>
+                      <div key={k} style={{ display: "contents" }}><dt style={{ opacity:0.7 }}>{k}</dt><dd style={{ margin: 0, whiteSpace: "pre-wrap" }}>{String(v)}</dd></div>
                     ))}
                   </dl>
                   {item.emailStatus && Object.keys(item.emailStatus).length > 0 && (
@@ -151,7 +151,7 @@ export default function BookingRow({ item }: { item: BookingItem }) {
                 <WorkflowPanel bookingId={item.id} stage={item.stage} bookingRef={item.bookingRef ?? null} details={item.details ?? {}} quotations={item.quotations ?? []} events={item.events ?? []} payments={item.payments ?? []} documents={item.documents ?? []} />
               )}
               {!workflow && (<div>
-                <div style={css("font-size:11px;opacity:0.5;letter-spacing:0.08em;margin-bottom:4px;")}>RESCHEDULE / CONFIRM A SLOT</div>
+                <div style={css("font-size:11px;opacity:0.68;letter-spacing:0.08em;margin-bottom:4px;")}>RESCHEDULE / CONFIRM A SLOT</div>
                 <div style={css("display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center;")}>
                   <input type="date" className="input" style={css("width:170px;")} value={date} onChange={(e) => setDate(e.target.value)} />
                   <input className="input" style={css("width:170px;")} placeholder="Time, e.g. 2pm" value={time} onChange={(e) => setTime(e.target.value)} />
@@ -164,7 +164,7 @@ export default function BookingRow({ item }: { item: BookingItem }) {
                 </div>
               </div>)}
               <div>
-                <div style={css("font-size:11px;opacity:0.5;letter-spacing:0.08em;margin-bottom:4px;")}>INTERNAL NOTES (never shown to the customer)</div>
+                <div style={css("font-size:11px;opacity:0.68;letter-spacing:0.08em;margin-bottom:4px;")}>INTERNAL NOTES (never shown to the customer)</div>
                 <textarea className="input" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} />
                 <div style={css("margin-top:var(--space-2);")}>
                   <SaveButton busy={noteSave.busy} saved={noteSave.saved} idleLabel="Save notes" onClick={() => noteSave.run(() => updateBooking(item.id, { internalNotes: notes }))} />

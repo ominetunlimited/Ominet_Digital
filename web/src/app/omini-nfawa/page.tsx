@@ -38,8 +38,8 @@ export default async function OminiNfawaPage() {
           <line x1="72" y1="0" x2="72" y2="420" stroke="var(--color-text)" strokeWidth="1" opacity="0.08" />
         </svg>
         <div style={css("position:relative;max-width:840px;")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>OMINI NFAWA WITHIN OMINET DIGITAL</div>
-          <div style={css("font-family:var(--font-body);font-size:12px;letter-spacing:0.14em;opacity:0.55;margin-bottom:var(--space-4);")}>WRITER &middot; RESEARCHER &middot; MEDIA &amp; COMMUNICATIONS SPECIALIST</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>OMINI NFAWA WITHIN OMINET DIGITAL</div>
+          <div style={css("font-family:var(--font-body);font-size:12px;letter-spacing:0.14em;opacity:0.68;margin-bottom:var(--space-4);")}>WRITER &middot; RESEARCHER &middot; MEDIA &amp; COMMUNICATIONS SPECIALIST</div>
           <h1 style={css("font-family:var(--font-heading);font-size:clamp(48px,7vw,96px);line-height:0.98;font-weight:700;margin:0 0 var(--space-4);letter-spacing:-0.01em;")}>Omini Nfawa</h1>
           <p style={css("font-size:20px;line-height:1.5;max-width:56ch;opacity:0.8;margin:0 0 var(--space-6);")}>Essays, research and fiction, alongside media and digital work &mdash; and the studio and platform built to carry them further.</p>
           <div style={css("display:flex;gap:var(--space-3);flex-wrap:wrap;")}>
@@ -55,10 +55,10 @@ export default async function OminiNfawaPage() {
       {featuredArticle && (
         <section style={css("padding:var(--space-8) var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-8);align-items:center;")}>
           <div style={css("flex:2 1 380px;")}>
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>FEATURED WRITING</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>FEATURED WRITING</div>
             <h2 style={css("font-family:var(--font-heading);font-size:36px;line-height:1.15;margin:0 0 var(--space-3);")}>{featuredArticle.title}</h2>
             <p style={css("font-size:16px;line-height:1.7;opacity:0.75;margin:0 0 var(--space-4);")}>{featuredArticle.excerpt}</p>
-            <div style={css("display:flex;gap:var(--space-3);align-items:center;font-size:12px;opacity:0.6;margin-bottom:var(--space-4);")}>
+            <div style={css("display:flex;gap:var(--space-3);align-items:center;font-size:12px;opacity:0.7;margin-bottom:var(--space-4);")}>
               <span className="tag tag-neutral">{featuredArticle.category}</span>
               <span>{featuredArticle.date}</span>
               <span>&middot;</span>
@@ -88,9 +88,9 @@ export default async function OminiNfawaPage() {
             )}
           </div>
           <div style={css("flex:2 1 380px;display:flex;flex-direction:column;justify-content:center;")}>
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>FEATURED BOOK</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>FEATURED BOOK</div>
             <h2 style={css("font-family:var(--font-heading);font-size:36px;margin:0 0 var(--space-2);")}>{featuredBook.title}</h2>
-            <div style={css("font-size:14px;opacity:0.6;margin-bottom:var(--space-3);")}>{featuredBook.kind} &middot; Omini Nfawa</div>
+            <div style={css("font-size:14px;opacity:0.7;margin-bottom:var(--space-3);")}>{featuredBook.kind} &middot; Omini Nfawa</div>
             <p style={css("font-size:16px;line-height:1.7;opacity:0.75;max-width:52ch;margin:0 0 var(--space-4);")}>{truncate(featuredBook.excerpt)}</p>
             {featuredBook.formats.length > 0 && (
               <div style={css("display:flex;gap:var(--space-2);margin-bottom:var(--space-4);")}>
@@ -126,7 +126,7 @@ export default async function OminiNfawaPage() {
 
       <section style={css("padding:var(--space-8) var(--space-6);background:var(--color-text);color:var(--color-bg);")}>
         <div style={css("max-width:640px;")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.6;margin-bottom:var(--space-3);")}>OMINET DIGITAL</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.7;margin-bottom:var(--space-3);")}>OMINET DIGITAL</div>
           <h2 style={css("font-family:var(--font-heading);font-size:32px;margin:0 0 var(--space-3);")}>The studio behind the work.</h2>
           <p style={css("font-size:16px;line-height:1.7;opacity:0.8;margin:0 0 var(--space-4);")}>Video, photography, design and digital publishing &mdash; for Omini&apos;s own projects and for clients.</p>
           <Link href="/ominet-digital"><button type="button" className="btn btn-secondary" style={css("border-color:var(--color-bg);color:var(--color-bg);")}>Visit Ominet Digital</button></Link>
@@ -154,7 +154,7 @@ export default async function OminiNfawaPage() {
 
       <section id="newsletter" style={css("padding:var(--space-8) var(--space-6);display:flex;justify-content:space-between;align-items:center;gap:var(--space-6);flex-wrap:wrap;")}>
         <div style={css("flex:1 1 260px;")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-2);")}>NEWSLETTER</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-2);")}>NEWSLETTER</div>
           <div style={css("font-family:var(--font-heading);font-size:24px;")}>New writing and book news, occasionally.</div>
         </div>
         <NewsletterForm />

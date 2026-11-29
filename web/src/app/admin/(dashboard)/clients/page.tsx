@@ -27,7 +27,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
             <tbody>
               {clients.map((c) => (
                 <tr key={c.email} style={css("border-top:1px solid var(--color-divider);vertical-align:top;")}>
-                  <td style={css("padding:8px 6px;")}><Link href={`/admin/clients/${encodeURIComponent(c.email)}`}>{c.name}</Link><div style={css("font-size:11px;opacity:0.6;")}>{c.email}{phones.get(c.email) ? ` · ${phones.get(c.email)}` : ""}</div></td>
+                  <td style={css("padding:8px 6px;")}><Link href={`/admin/clients/${encodeURIComponent(c.email)}`}>{c.name}</Link><div style={css("font-size:11px;opacity:0.7;")}>{c.email}{phones.get(c.email) ? ` · ${phones.get(c.email)}` : ""}</div></td>
                   <td>{c.list.length}</td>
                   <td>{c.list.filter((r) => ACTIVE_STAGES.includes(r.stage)).length}</td>
                   <td>{totalsByCurrency(c.list, (r) => r.agreedCents)}</td>

@@ -75,7 +75,7 @@ export default function ServiceOptionForm({ serviceSlug, flavour, options, prese
         <legend style={css("font-family:var(--font-heading);font-size:20px;margin-bottom:var(--space-3);")}>{copy.question} *</legend>
         {groups.map((g) => (
           <div key={g || "all"} style={css("display:grid;gap:var(--space-2);")}>
-            {copy.multi && g && <div style={css("font-size:12px;letter-spacing:0.08em;opacity:0.6;margin-top:var(--space-2);")}>{g.toUpperCase()}</div>}
+            {copy.multi && g && <div style={css("font-size:12px;letter-spacing:0.08em;opacity:0.7;margin-top:var(--space-2);")}>{g.toUpperCase()}</div>}
             {options.filter((o) => (o.group ?? "") === g).map((o) => {
               const on = picked.includes(o.key);
               return (
@@ -125,18 +125,18 @@ export default function ServiceOptionForm({ serviceSlug, flavour, options, prese
                 ) : (
                   <input id={`so-${f.key}`} className="input" value={vals[f.key] ?? ""} onChange={(e) => setVals((v) => ({ ...v, [f.key]: e.target.value }))} />
                 )}
-                {f.help && <span style={css("font-size:12px;opacity:0.65;")}>{f.help}</span>}
+                {f.help && <span style={css("font-size:12px;opacity:0.72;")}>{f.help}</span>}
               </div>
             ))}
             <div className="field">
               <label htmlFor="so-files">Supporting documents (optional)</label>
               <input id="so-files" className="input" type="file" multiple accept={ACCEPT} disabled={files.filter((f) => f.state !== "error").length >= MAX_FILES} onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} aria-describedby="so-files-help" />
-              <span id="so-files-help" style={css("font-size:12px;opacity:0.65;")}>{ACCEPT_LABEL}. Only upload documents relevant to your request.</span>
+              <span id="so-files-help" style={css("font-size:12px;opacity:0.72;")}>{ACCEPT_LABEL}. Only upload documents relevant to your request.</span>
               {files.length > 0 && (
                 <ul style={css("list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:13px;")} aria-live="polite">
                   {files.map((f) => (
                     <li key={f.key} style={css("display:flex;gap:8px;flex-wrap:wrap;align-items:center;")}>
-                      <span>{f.name} <span style={css("opacity:0.6;")}>({prettySize(f.size)})</span></span>
+                      <span>{f.name} <span style={css("opacity:0.7;")}>({prettySize(f.size)})</span></span>
                       <span style={css(f.state === "error" ? "color:var(--om-coral);" : "opacity:0.7;")}>{f.state === "uploading" ? "Uploading…" : f.state === "done" ? "Attached" : f.error}</span>
                       <button type="button" className="btn btn-ghost" style={css("font-size:12px;padding:2px 8px;")} onClick={() => setFiles((x) => x.filter((y) => y.key !== f.key))}>Remove</button>
                     </li>

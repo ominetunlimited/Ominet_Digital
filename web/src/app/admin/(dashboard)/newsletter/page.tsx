@@ -31,7 +31,7 @@ export default async function AdminNewsletterPage() {
   return (
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Newsletter</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-6);")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-6);")}>
         {activeCount} subscribed (will receive campaigns), {subscribers.filter((s) => s.status === "contact").length} saved contacts from enquiries (never mailed by a campaign unless they opt in). Sent via Mailgun as info@ominetdigital.com.ng.
       </p>
 
@@ -49,19 +49,19 @@ export default async function AdminNewsletterPage() {
 
       {feedback.length > 0 && (
         <>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>WHY PEOPLE UNSUBSCRIBED ({feedback.length})</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>WHY PEOPLE UNSUBSCRIBED ({feedback.length})</div>
           <ul style={css("font-size:14px;margin:0 0 var(--space-3);padding-left:18px;max-width:720px;")}>
             {reasonCounts.map(([r, n]) => <li key={r}>{reasonLabel[r] ?? r}: {n}</li>)}
           </ul>
           <ul style={css("font-size:13px;opacity:0.75;margin:0 0 var(--space-8);padding-left:18px;max-width:720px;")}>
-            {feedback.filter((f) => f.note).slice(0, 10).map((f, i) => <li key={i}>&ldquo;{f.note}&rdquo; <span style={css("opacity:0.6;")}>({reasonLabel[f.reason] ?? f.reason})</span></li>)}
+            {feedback.filter((f) => f.note).slice(0, 10).map((f, i) => <li key={i}>&ldquo;{f.note}&rdquo; <span style={css("opacity:0.7;")}>({reasonLabel[f.reason] ?? f.reason})</span></li>)}
           </ul>
         </>
       )}
 
       {campaigns.length > 0 && (
         <>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>SENT CAMPAIGNS</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>SENT CAMPAIGNS</div>
           <table className="table table-responsive" style={css("width:100%;max-width:720px;margin-bottom:var(--space-8);")}>
             <thead><tr><th>Subject</th><th>Status</th><th>Recipients</th><th>Sent</th></tr></thead>
             <tbody>
@@ -81,9 +81,9 @@ export default async function AdminNewsletterPage() {
         </>
       )}
 
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>SUBSCRIBERS</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>SUBSCRIBERS</div>
       {subscribers.length === 0 ? (
-        <p style={css("font-size:14px;opacity:0.6;")}>No subscribers yet.</p>
+        <p style={css("font-size:14px;opacity:0.7;")}>No subscribers yet.</p>
       ) : (
         <table className="table table-responsive" style={css("width:100%;max-width:780px;")}>
           <thead><tr><th>Email</th><th>Name</th><th>Status</th><th>Source</th><th>Added</th></tr></thead>

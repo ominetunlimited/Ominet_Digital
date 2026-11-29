@@ -30,7 +30,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
             <tbody>
               {shown.map((r) => (
                 <tr key={r.id} style={css("border-top:1px solid var(--color-divider);vertical-align:top;")}>
-                  <td style={css("padding:8px 6px;")}><Link href={`/admin/bookings?status=all&q=${encodeURIComponent(r.email)}`}>{r.title}</Link><div style={css("font-size:11px;opacity:0.6;")}>{r.bookingRef ?? r.enquiryRef}</div></td>
+                  <td style={css("padding:8px 6px;")}><Link href={`/admin/bookings?status=all&q=${encodeURIComponent(r.email)}`}>{r.title}</Link><div style={css("font-size:11px;opacity:0.7;")}>{r.bookingRef ?? r.enquiryRef}</div></td>
                   <td><Link href={`/admin/clients/${encodeURIComponent(r.email)}`}>{r.client}</Link></td>
                   <td>{STAGE_LABEL[r.stage]}</td>
                   <td>{r.currency ? formatMoney(r.agreedCents, r.currency) : ""}</td>

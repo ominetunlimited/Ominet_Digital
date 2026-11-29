@@ -30,7 +30,7 @@ export default function CommentModerationRow({ row }: { row: ModerationRow }) {
     <tr>
       <td data-label="Comment" style={css("max-width:360px;")}>
         <div style={css("font-size:13px;line-height:1.5;white-space:pre-wrap;margin-bottom:4px;")}>{row.body}</div>
-        <div style={css("font-size:11px;opacity:0.5;")}>
+        <div style={css("font-size:11px;opacity:0.68;")}>
           {row.authorName} &middot; {new Date(row.createdAt).toLocaleString()}
         </div>
       </td>

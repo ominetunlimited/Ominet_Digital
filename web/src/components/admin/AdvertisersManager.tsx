@@ -56,7 +56,7 @@ function Row({ draft, onChange, onRemoved }: { draft: Draft; onChange: (d: Draft
         <label>Private notes</label>
         <textarea className="input" rows={2} value={draft.notes} onChange={(e) => set("notes", e.target.value)} />
       </div>
-      {draft.id && <div style={css("font-size:12px;opacity:0.6;")}>{draft.campaigns} campaign(s) · {draft.ads} ad(s) · {draft.status === "archived" ? "Archived — its ads are hidden" : "Active"}</div>}
+      {draft.id && <div style={css("font-size:12px;opacity:0.7;")}>{draft.campaigns} campaign(s) · {draft.ads} ad(s) · {draft.status === "archived" ? "Archived — its ads are hidden" : "Active"}</div>}
       {error && <p style={css("font-size:13px;color:var(--om-coral);margin:0;")}>{error}</p>}
       <div style={css("display:flex;gap:var(--space-2);flex-wrap:wrap;")}>
         <SaveButton busy={busy} saved={saved} idleLabel={draft.id ? "Save changes" : "Add advertiser"} onClick={() => save()} disabled={!draft.name.trim()} />
@@ -75,7 +75,7 @@ export default function AdvertisersManager({ initial }: { initial: AdvertiserRow
   const [rows, setRows] = useState<Draft[]>(initial.map((r) => ({ ...r, key: r.id })));
   return (
     <div style={css("max-width:760px;display:grid;gap:var(--space-4);")}>
-      {rows.length === 0 && <p style={css("font-size:14px;opacity:0.6;margin:0;")}>No advertisers yet. Add the person or company you&apos;re advertising for, then create a campaign for them.</p>}
+      {rows.length === 0 && <p style={css("font-size:14px;opacity:0.7;margin:0;")}>No advertisers yet. Add the person or company you&apos;re advertising for, then create a campaign for them.</p>}
       {rows.map((r) => (
         <Row key={r.key} draft={r} onChange={(d) => setRows((l) => l.map((x) => (x.key === r.key ? d : x)))} onRemoved={() => setRows((l) => l.filter((x) => x.key !== r.key))} />
       ))}

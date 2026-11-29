@@ -62,17 +62,17 @@ export default async function CheckoutCallbackPage({
     <div style={css("max-width:1440px;margin:0 auto;background:var(--color-bg);position:relative;overflow:clip;")}>
       <Nav />
       <section style={css("padding:var(--space-8) var(--space-6);text-align:center;")}>
-        <div style={css("font-family:var(--font-heading);font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>
+        <div style={css("font-family:var(--font-heading);font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>
           {success ? "PAYMENT CONFIRMED" : "ERROR"}
         </div>
         <h1 style={css("font-family:var(--font-heading);font-size:32px;margin:0 0 var(--space-3);")}>
           {success ? "You're all set." : "Something went wrong."}
         </h1>
-        <p style={css("font-size:15px;opacity:0.65;margin:0 0 var(--space-4);")}>{message}</p>
+        <p style={css("font-size:15px;opacity:0.72;margin:0 0 var(--space-4);")}>{message}</p>
         {book && delivery && (
           <div style={css("max-width:520px;margin:0 auto var(--space-6);text-align:left;")}>
             <BookAccess bookId={book.id} delivery={{ ...delivery, salesMode: "direct_sale" }} owned signedIn={false} receiptRef={reference} />
-            <p style={css("font-size:12px;opacity:0.6;")}>
+            <p style={css("font-size:12px;opacity:0.7;")}>
               Bookmark this page — it is your receipt, and you can come back to it to download &ldquo;{book.title}&rdquo; again.
             </p>
           </div>
@@ -86,7 +86,7 @@ export default async function CheckoutCallbackPage({
             >
               Download {ATTACHMENT_LABEL[article.attachmentFormat] ?? article.attachmentFormat.toUpperCase()}
             </a>
-            <p style={css("font-size:12px;opacity:0.6;margin-top:var(--space-2);")}>
+            <p style={css("font-size:12px;opacity:0.7;margin-top:var(--space-2);")}>
               Bookmark this page — it is your receipt, and you can come back to it to download &ldquo;{article.title}&rdquo; again.
             </p>
           </div>

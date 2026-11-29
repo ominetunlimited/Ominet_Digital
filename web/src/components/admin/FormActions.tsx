@@ -56,7 +56,7 @@ export default function FormActions({
         )}
       </div>
       {isNew && (
-        <p style={css("font-size:12px;opacity:0.6;margin:var(--space-2) 0 0;max-width:60ch;")}>
+        <p style={css("font-size:12px;opacity:0.7;margin:var(--space-2) 0 0;max-width:60ch;")}>
           <strong>Publish</strong> puts it on the site straight away. <strong>Save as draft</strong> keeps it private, and <strong>Preview</strong> saves a private draft and opens it so you can check it first.
         </p>
       )}

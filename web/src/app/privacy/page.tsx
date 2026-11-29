@@ -66,7 +66,7 @@ export default async function PrivacyPage() {
       <div style={css("max-width:1440px;margin:0 auto;background:var(--color-bg);")}>
         <Nav />
         <section style={css("padding:var(--space-8) var(--space-6) var(--space-4);")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>LEGAL</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>LEGAL</div>
           <h1 style={css("font-family:var(--font-heading);font-size:clamp(32px,4.5vw,44px);margin:0 0 var(--space-6);")}>Privacy Policy</h1>
           <RichText html={custom} style={css("max-width:70ch;font-size:15px;line-height:1.75;")} />
         </section>
@@ -80,7 +80,7 @@ export default async function PrivacyPage() {
       <Nav />
 
       <section style={css("padding:var(--space-8) var(--space-6) var(--space-4);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>LEGAL</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>LEGAL</div>
         <h1 style={css("font-family:var(--font-heading);font-size:clamp(32px,4.5vw,44px);margin:0 0 var(--space-3);")}>Privacy Policy</h1>
         <p style={css("font-size:16px;line-height:1.7;opacity:0.75;max-width:70ch;")}>
           Ominet Digital respects your privacy and is committed to handling personal information responsibly, transparently and securely. This
@@ -91,7 +91,7 @@ export default async function PrivacyPage() {
 
       <div style={css("padding:0 var(--space-6) var(--space-6);display:flex;gap:var(--space-8);flex-wrap:wrap;align-items:flex-start;")}>
         <nav aria-label="Privacy Policy sections" style={css("flex:0 0 220px;position:sticky;top:90px;")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-2);")}>ON THIS PAGE</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-2);")}>ON THIS PAGE</div>
           <ol style={css("list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px;")}>
             {SECTIONS.map((s) => (
               <li key={s.id}>

@@ -58,7 +58,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
               <form action={confirmUnsubscribe}>
                 <input type="hidden" name="token" value={uuid} />
                 <fieldset style={css("border:0;padding:0;margin:0 0 var(--space-3);")}>
-                  <legend style={css("font-size:13px;opacity:0.6;margin-bottom:4px;")}>Why are you leaving? (optional)</legend>
+                  <legend style={css("font-size:13px;opacity:0.7;margin-bottom:4px;")}>Why are you leaving? (optional)</legend>
                   {REASONS.map((r) => (
                     <label key={r.value} style={css(label)}>
                       <input type="radio" name="reason" value={r.value} style={css("margin-top:4px;")} />
@@ -66,7 +66,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
                     </label>
                   ))}
                 </fieldset>
-                <label htmlFor="note" style={css("display:block;font-size:13px;opacity:0.6;margin-bottom:4px;")}>Anything else? (optional, up to 500 characters)</label>
+                <label htmlFor="note" style={css("display:block;font-size:13px;opacity:0.7;margin-bottom:4px;")}>Anything else? (optional, up to 500 characters)</label>
                 <textarea id="note" name="note" maxLength={500} rows={3} style={css(input + "margin-bottom:var(--space-4);")} />
                 <div style={css("display:flex;gap:var(--space-4);align-items:center;flex-wrap:wrap;")}>
                   <button type="submit" style={css(btn)}>Unsubscribe me</button>
@@ -91,7 +91,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
 function RequestLink() {
   return (
     <form action={requestUnsubscribeLink} style={css("margin-top:var(--space-4);")}>
-      <label htmlFor="email" style={css("display:block;font-size:13px;opacity:0.6;margin-bottom:4px;")}>Your email address</label>
+      <label htmlFor="email" style={css("display:block;font-size:13px;opacity:0.7;margin-bottom:4px;")}>Your email address</label>
       <input id="email" name="email" type="email" required autoComplete="email" maxLength={254} style={css(input + "margin-bottom:var(--space-3);")} />
       <button type="submit" style={css(btn)}>Send me the link</button>
     </form>

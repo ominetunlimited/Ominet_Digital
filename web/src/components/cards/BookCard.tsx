@@ -29,6 +29,6 @@ export default function BookCard({ href, title, author = "Omini Nfawa", kind, ye
     </>
   );
   return upcoming ? <article className="bk-card">{body}</article> : (
-    <article className="bk-card"><Link href={href} className="bk-link" aria-label={`${title} by ${author}: ${cta}`}>{body}</Link></article>
+    <article className="bk-card"><Link href={href} className="bk-link">{body}</Link></article>
   );
 }

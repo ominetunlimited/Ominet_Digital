@@ -59,7 +59,7 @@ function Row({ draft, onChange, onRemoved }: { draft: Draft; onChange: (d: Draft
   }
 
   return (
-    <div className="card" style={css(`gap:var(--space-3);${draft.archived ? "opacity:0.65;" : ""}`)}>
+    <div className="card" style={css(`gap:var(--space-3);${draft.archived ? "opacity:0.72;" : ""}`)}>
       <div style={css("display:flex;gap:var(--space-3);flex-wrap:wrap;")}>
         <div className="field" style={css("flex:1;min-width:200px;")}>
           <label>Redirect from (the old address)</label>
@@ -79,12 +79,12 @@ function Row({ draft, onChange, onRemoved }: { draft: Draft; onChange: (d: Draft
       </div>
 
       {draft.id && (
-        <div style={css("font-size:12px;opacity:0.6;display:flex;gap:var(--space-4);flex-wrap:wrap;")}>
+        <div style={css("font-size:12px;opacity:0.7;display:flex;gap:var(--space-4);flex-wrap:wrap;")}>
           <span>{draft.hitCount ?? 0} hit{(draft.hitCount ?? 0) === 1 ? "" : "s"}</span>
           <span>{draft.lastHitAt ? `Last used ${new Date(draft.lastHitAt).toLocaleString()}` : "Never used yet"}</span>
         </div>
       )}
-      <p style={css("font-size:12px;opacity:0.55;margin:0;")}>Only takes effect for an address that doesn&apos;t already resolve to a real page on this site.</p>
+      <p style={css("font-size:12px;opacity:0.68;margin:0;")}>Only takes effect for an address that doesn&apos;t already resolve to a real page on this site.</p>
 
       {error && <p style={css("font-size:13px;color:var(--om-coral);margin:0;")}>{error}</p>}
       {toggle.error && <p style={css("font-size:13px;color:var(--om-coral);margin:0;")}>{toggle.error}</p>}
@@ -114,7 +114,7 @@ export default function RedirectsManager({ initial }: { initial: RedirectRow[] }
 
   return (
     <div style={css("max-width:760px;display:grid;gap:var(--space-4);")}>
-      {active.length === 0 && <p style={css("font-size:14px;opacity:0.6;margin:0;")}>No redirects yet. Add one for each old Blogger/WordPress URL you want to send to its new address here.</p>}
+      {active.length === 0 && <p style={css("font-size:14px;opacity:0.7;margin:0;")}>No redirects yet. Add one for each old Blogger/WordPress URL you want to send to its new address here.</p>}
       {active.map((r) => (
         <Row key={r.key} draft={r} onChange={(d) => setRows((l) => l.map((x) => (x.key === r.key ? d : x)))} onRemoved={() => setRows((l) => l.filter((x) => x.key !== r.key))} />
       ))}
@@ -122,7 +122,7 @@ export default function RedirectsManager({ initial }: { initial: RedirectRow[] }
 
       {archived.length > 0 && (
         <>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-top:var(--space-4);")}>ARCHIVED</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-top:var(--space-4);")}>ARCHIVED</div>
           {archived.map((r) => (
             <Row key={r.key} draft={r} onChange={(d) => setRows((l) => l.map((x) => (x.key === r.key ? d : x)))} onRemoved={() => setRows((l) => l.filter((x) => x.key !== r.key))} />
           ))}

@@ -32,7 +32,7 @@ export default function AdPlacementRow({ placement, where, liveAds }: { placemen
       <div style={css("display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);flex-wrap:wrap;")}>
         <div>
           <div style={css("font-family:var(--font-heading);font-size:16px;")}>{placement.label}</div>
-          <div style={css("font-size:12px;opacity:0.6;")}>{where}</div>
+          <div style={css("font-size:12px;opacity:0.7;")}>{where}</div>
         </div>
         <label className="radio">
           <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} style={{ position: "static", width: "auto", height: "auto", opacity: 1 }} />
@@ -52,7 +52,7 @@ export default function AdPlacementRow({ placement, where, liveAds }: { placemen
         )}
       </div>
       {provider === "direct" && (
-        <div style={css("font-size:12px;opacity:0.65;margin-top:var(--space-2);")}>
+        <div style={css("font-size:12px;opacity:0.72;margin-top:var(--space-2);")}>
           {active
             ? liveAds > 0
               ? `${liveAds} ad${liveAds === 1 ? "" : "s"} live here right now.`

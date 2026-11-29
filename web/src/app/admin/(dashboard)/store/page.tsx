@@ -19,7 +19,7 @@ export default async function AdminStorePage() {
         <Link href="/admin/store/new" className="btn btn-primary">New product</Link>
       </div>
       {products.length === 0 ? (
-        <p style={css("font-size:14px;opacity:0.6;")}>No products yet.</p>
+        <p style={css("font-size:14px;opacity:0.7;")}>No products yet.</p>
       ) : (
         <table className="table table-responsive" style={css("width:100%;")}>
           <thead><tr><th>Title</th><th>Access</th><th>Price</th><th>Status</th></tr></thead>

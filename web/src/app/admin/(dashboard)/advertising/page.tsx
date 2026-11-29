@@ -14,7 +14,7 @@ export default async function AdminAdvertisingPage() {
   return (
     <div style={css("max-width:760px;")}>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Advertising</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-4);")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-4);")}>
         Ads only appear where a placement is switched on. Every ad on the site is labelled (Advertisement, Sponsored, Partner) so it can&apos;t be mistaken for your writing.
       </p>
       <AdvertisingNav active="placements" />
@@ -29,12 +29,12 @@ export default async function AdminAdvertisingPage() {
       {!data.error && !legacyOnly && (
         <>
           <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-3);margin-bottom:var(--space-6);")}>
-            <div className="card"><div style={css("font-size:11px;opacity:0.55;letter-spacing:0.08em;")}>LIVE ADS</div><div style={css("font-size:26px;font-family:var(--font-heading);")}>{data.totals.liveAds}</div></div>
-            <div className="card"><div style={css("font-size:11px;opacity:0.55;letter-spacing:0.08em;")}>IMPRESSIONS · 30 DAYS</div><div style={css("font-size:26px;font-family:var(--font-heading);")}>{data.totals.impressions30d.toLocaleString("en-US")}</div></div>
-            <div className="card"><div style={css("font-size:11px;opacity:0.55;letter-spacing:0.08em;")}>CLICKS · 30 DAYS</div><div style={css("font-size:26px;font-family:var(--font-heading);")}>{data.totals.clicks30d.toLocaleString("en-US")}</div></div>
-            <div className="card"><div style={css("font-size:11px;opacity:0.55;letter-spacing:0.08em;")}>CLICK RATE</div><div style={css("font-size:26px;font-family:var(--font-heading);")}>{ctr(data.totals.impressions30d, data.totals.clicks30d)}</div></div>
+            <div className="card"><div style={css("font-size:11px;opacity:0.68;letter-spacing:0.08em;")}>LIVE ADS</div><div style={css("font-size:26px;font-family:var(--font-heading);")}>{data.totals.liveAds}</div></div>
+            <div className="card"><div style={css("font-size:11px;opacity:0.68;letter-spacing:0.08em;")}>IMPRESSIONS · 30 DAYS</div><div style={css("font-size:26px;font-family:var(--font-heading);")}>{data.totals.impressions30d.toLocaleString("en-US")}</div></div>
+            <div className="card"><div style={css("font-size:11px;opacity:0.68;letter-spacing:0.08em;")}>CLICKS · 30 DAYS</div><div style={css("font-size:26px;font-family:var(--font-heading);")}>{data.totals.clicks30d.toLocaleString("en-US")}</div></div>
+            <div className="card"><div style={css("font-size:11px;opacity:0.68;letter-spacing:0.08em;")}>CLICK RATE</div><div style={css("font-size:26px;font-family:var(--font-heading);")}>{ctr(data.totals.impressions30d, data.totals.clicks30d)}</div></div>
           </div>
-          <p style={css("font-size:12px;opacity:0.55;margin:0 0 var(--space-5);")}>
+          <p style={css("font-size:12px;opacity:0.68;margin:0 0 var(--space-5);")}>
             Counts are views and clicks recorded on this site (one per visitor per ad within a short window; obvious bots ignored). No revenue is calculated — the only money figure is the fee you type into a campaign, and AdSense earnings can only be seen in your AdSense account.
           </p>
         </>

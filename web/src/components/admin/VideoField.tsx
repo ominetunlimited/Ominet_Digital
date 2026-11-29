@@ -66,7 +66,7 @@ export default function VideoField({
           Fetch thumbnail
         </button>
       </div>
-      {(message || error) && <p style={css("font-size:12px;opacity:0.6;margin-top:var(--space-1);")}>{message || error}</p>}
+      {(message || error) && <p style={css("font-size:12px;opacity:0.7;margin-top:var(--space-1);")}>{message || error}</p>}
 
       {videoUrl && (
         <div style={css("margin-top:var(--space-3);display:flex;gap:var(--space-3);align-items:center;")}>
@@ -74,13 +74,13 @@ export default function VideoField({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={thumbnailUrl} alt="" style={css("width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-sm);")} />
           ) : (
-            <div style={css("width:96px;aspect-ratio:16/9;border-radius:var(--radius-sm);background:var(--color-neutral-200);display:flex;align-items:center;justify-content:center;font-size:11px;opacity:0.5;")}>
+            <div style={css("width:96px;aspect-ratio:16/9;border-radius:var(--radius-sm);background:var(--color-neutral-200);display:flex;align-items:center;justify-content:center;font-size:11px;opacity:0.68;")}>
               no thumbnail
             </div>
           )}
           <div style={css("flex:1;")}>
             <input ref={inputRef} type="file" accept="image/*" onChange={uploadThumbnail} disabled={busy} />
-            <div style={css("font-size:11px;opacity:0.5;margin-top:var(--space-1);")}>Upload a thumbnail manually if auto-fetch didn&apos;t find one.</div>
+            <div style={css("font-size:11px;opacity:0.68;margin-top:var(--space-1);")}>Upload a thumbnail manually if auto-fetch didn&apos;t find one.</div>
           </div>
         </div>
       )}

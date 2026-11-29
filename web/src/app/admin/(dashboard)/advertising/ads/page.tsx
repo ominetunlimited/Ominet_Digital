@@ -12,7 +12,7 @@ export default async function AdminAdsPage() {
   return (
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Ads</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-4);max-width:64ch;")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-4);max-width:64ch;")}>
         Each ad is one image and/or headline that links somewhere. It shows on the site only while it is published, its campaign is active and inside its dates, and its placement is switched on for direct ads.
       </p>
       <AdvertisingNav active="ads" />

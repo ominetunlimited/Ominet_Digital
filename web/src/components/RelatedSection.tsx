@@ -12,7 +12,7 @@ export default async function RelatedSection({ type, id }: { type: LinkableType;
   return (
     <>
       <section style={css("padding:var(--space-8) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-4);")}>RELATED</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>RELATED</div>
         <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4);")}>
           {items.map((item) => (
             <Link key={`${item.type}:${item.id}`} href={item.href} style={css("display:block;")}>

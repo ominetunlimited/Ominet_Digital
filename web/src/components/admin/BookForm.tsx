@@ -115,7 +115,7 @@ export default function BookForm({
           onChange={(e) => { setSlugTouched(true); set("slug", e.target.value); }}
           onBlur={(e) => set("slug", slugify(e.target.value))}
         />
-        <div style={css("font-size:12px;opacity:0.55;margin-top:4px;overflow-wrap:anywhere;")}>
+        <div style={css("font-size:12px;opacity:0.68;margin-top:4px;overflow-wrap:anywhere;")}>
           Your book will live at /books/{slugify(values.slug) || "…"} — only change this if you want a different link.
         </div>
       </div>
@@ -181,7 +181,7 @@ export default function BookForm({
         />
       </div>
 
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>PRICE &amp; SALE</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>PRICE &amp; SALE</div>
       <div className="field" style={css("margin-bottom:var(--space-3);")}>
         <label>How is this book made available?</label>
         <select className="input" value={values.sales_mode} onChange={(e) => set("sales_mode", e.target.value)}>
@@ -196,7 +196,7 @@ export default function BookForm({
           <MoneyInput valueMinor={values.price_cents} currency="NGN" onChange={(m) => set("price_cents", m)} />
         </div>
       )}
-      <p style={css("font-size:12px;opacity:0.6;margin:0 0 var(--space-6);")}>
+      <p style={css("font-size:12px;opacity:0.7;margin:0 0 var(--space-6);")}>
         External retailer links below work in every mode and are independent of this choice. A click on one is never counted as a sale here.
       </p>
 
@@ -217,7 +217,7 @@ export default function BookForm({
         Featured on Home / Books
       </label>
 
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>WHERE TO BUY</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>WHERE TO BUY</div>
       <div style={css("display:grid;gap:var(--space-3);margin-bottom:var(--space-3);")}>
         {values.purchaseLinks.map((link, i) => (
           <div key={i} className="card" style={css("gap:var(--space-2);")}>
@@ -246,7 +246,7 @@ export default function BookForm({
         Add purchase link
       </button>
 
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>SEARCH &amp; SOCIAL PREVIEW</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>SEARCH &amp; SOCIAL PREVIEW</div>
       <div className="field" style={css("margin-bottom:var(--space-4);")}>
         <label>SEO title (blank = the book title)</label>
         <input className="input" value={values.seo_title} onChange={(e) => set("seo_title", e.target.value)} />

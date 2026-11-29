@@ -71,7 +71,7 @@ function Row({ draft, campaigns, placements, onChange, onRemoved }: { draft: Dra
   return (
     <div className="card" style={css(`gap:var(--space-3);${draft.status === "archived" ? "opacity:0.7;" : ""}`)}>
       <div style={css("display:flex;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap;align-items:center;")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.6;")}>{badge}{draft.featured ? " · FEATURED" : ""}</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.7;")}>{badge}{draft.featured ? " · FEATURED" : ""}</div>
         {draft.id && (
           <div style={css(`font-size:12px;${draft.live && !draft.stale ? "color:var(--color-accent);" : "opacity:0.7;"}`)}>
             {draft.stale ? "Saved — reload the page to refresh the live status." : draft.liveReason}
@@ -137,12 +137,12 @@ function Row({ draft, campaigns, placements, onChange, onRemoved }: { draft: Dra
       </div>
 
       <div>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-2);")}>PREVIEW (how visitors will see it)</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-2);")}>PREVIEW (how visitors will see it)</div>
         <AdCard interactive={false} ad={{ kind: draft.kind, title: draft.title || "Untitled ad", headline: draft.headline || undefined, imageUrl: draft.imageUrl || undefined, imageAlt: draft.imageAlt || undefined, portrait: draft.portrait, destinationUrl: draft.destinationUrl || "https://example.com", ctaLabel: draft.ctaLabel || undefined }} />
       </div>
 
       {draft.id && (
-        <div style={css("font-size:12px;opacity:0.65;")}>
+        <div style={css("font-size:12px;opacity:0.72;")}>
           Last 30 days: {draft.impressions30d.toLocaleString("en-US")} impressions, {draft.clicks30d.toLocaleString("en-US")} clicks, CTR {ctr(draft.impressions30d, draft.clicks30d)} ·
           All time: {draft.impressions.toLocaleString("en-US")} / {draft.clicks.toLocaleString("en-US")}. Counts include every visit that isn&apos;t an obvious bot; they aren&apos;t revenue.
         </div>
@@ -174,7 +174,7 @@ export default function AdsManager({ initial, campaigns, placements }: { initial
   return (
     <div style={css("max-width:760px;display:grid;gap:var(--space-4);")}>
       {campaigns.length === 0 && <p style={css("font-size:14px;color:var(--om-coral);margin:0;")}>Create an advertiser and a campaign first — every ad belongs to a campaign.</p>}
-      {rows.length === 0 && canAdd && <p style={css("font-size:14px;opacity:0.6;margin:0;")}>No ads yet.</p>}
+      {rows.length === 0 && canAdd && <p style={css("font-size:14px;opacity:0.7;margin:0;")}>No ads yet.</p>}
       {rows.map((r) => (
         <Row key={r.key} draft={r} campaigns={campaigns} placements={placements} onChange={(d) => setRows((l) => l.map((x) => (x.key === r.key ? d : x)))} onRemoved={() => setRows((l) => l.filter((x) => x.key !== r.key))} />
       ))}

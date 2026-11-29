@@ -32,7 +32,7 @@ export default function BookingForm({ serviceId, serviceTitle, ctaLabel, support
         <p style={css("font-size:14px;line-height:1.6;opacity:0.8;margin:0 0 var(--space-2);")}>
           Thanks — we&apos;ll get back to you about <strong>{serviceTitle}</strong> at the email you gave.
         </p>
-        <p style={css("font-size:12px;opacity:0.6;margin:0;")}>Reference: {reference}. Questions? {SUPPORT_EMAIL}</p>
+        <p style={css("font-size:12px;opacity:0.7;margin:0;")}>Reference: {reference}. Questions? {SUPPORT_EMAIL}</p>
       </div>
     );
   }
@@ -41,7 +41,7 @@ export default function BookingForm({ serviceId, serviceTitle, ctaLabel, support
     return (
       <div>
         <button type="button" className="btn btn-primary" onClick={() => setOpen(true)}>{ctaLabel}</button>
-        <div style={css("font-size:12px;opacity:0.55;margin-top:var(--space-2);")}>
+        <div style={css("font-size:12px;opacity:0.68;margin-top:var(--space-2);")}>
           No account needed. Prefer email?{" "}
           <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`Enquiry: ${serviceTitle}`)}`}>{SUPPORT_EMAIL}</a>
         </div>

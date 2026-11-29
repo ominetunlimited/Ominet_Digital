@@ -78,7 +78,7 @@ export default function AdminShell({
             </div>
           ))}
         </nav>
-        <div style={{ fontSize: 12, opacity: 0.6, wordBreak: "break-all", margin: "var(--space-3) 0 var(--space-2)" }}>{userEmail}</div>
+        <div style={{ fontSize: 12, opacity:0.7, wordBreak: "break-all", margin: "var(--space-3) 0 var(--space-2)" }}>{userEmail}</div>
         {footer}
       </aside>
 

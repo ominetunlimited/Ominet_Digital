@@ -59,11 +59,11 @@ function CommentRow({
     comment.status === "hidden" ? "Hidden by moderator. Only visible to you." :
     null;
   const local = comment.id.startsWith("local-");
-  const voteStyle = (active: boolean) => css(`font-size:12px;padding:2px 8px;${active ? "color:var(--om-azure);font-weight:700;" : ""}`);
+  const voteStyle = (active: boolean) => css(`font-size:12px;padding:2px 8px;${active ? "color:var(--om-link);font-weight:700;" : ""}`);
 
   return (
     <div style={css(`padding:var(--space-3) 0;${isReply ? "" : "border-bottom:1px solid var(--color-divider);"}`)}>
-      <div style={css("display:flex;justify-content:space-between;gap:var(--space-2);font-size:12px;opacity:0.6;margin-bottom:var(--space-1);")}>
+      <div style={css("display:flex;justify-content:space-between;gap:var(--space-2);font-size:12px;opacity:0.7;margin-bottom:var(--space-1);")}>
         <span style={css("font-weight:700;")}>{comment.authorName}</span>
         <span>{timeAgo(comment.createdAt)}</span>
       </div>
@@ -92,7 +92,7 @@ function CommentRow({
             Delete
           </button>
         )}
-        {voteNote && <span style={css("font-size:12px;opacity:0.65;")}>{voteNote}</span>}
+        {voteNote && <span style={css("font-size:12px;opacity:0.72;")}>{voteNote}</span>}
       </div>
     </div>
   );
@@ -172,7 +172,7 @@ export default function CommentSection({
 
   return (
     <div>
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>
         {visibleCount} COMMENT{visibleCount === 1 ? "" : "S"}
       </div>
 
@@ -197,7 +197,7 @@ export default function CommentSection({
             </div>
           )}
           {error && replyTo === null && <p style={css("font-size:12px;color:var(--om-coral);margin-top:var(--space-2);")}>{error}</p>}
-          {notice && !error && <p style={css("font-size:12px;opacity:0.6;margin-top:var(--space-2);")}>{notice}</p>}
+          {notice && !error && <p style={css("font-size:12px;opacity:0.7;margin-top:var(--space-2);")}>{notice}</p>}
         </div>
       ) : (
         <div style={css("margin-bottom:var(--space-4);")}>
@@ -206,7 +206,7 @@ export default function CommentSection({
       )}
 
       {top.length === 0 ? (
-        <p style={css("font-size:13px;opacity:0.5;")}>No comments yet. Be the first.</p>
+        <p style={css("font-size:13px;opacity:0.68;")}>No comments yet. Be the first.</p>
       ) : (
         <div>
           {top.map((c) => (

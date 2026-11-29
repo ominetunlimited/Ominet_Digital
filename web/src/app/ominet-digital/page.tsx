@@ -56,12 +56,12 @@ export default async function OminetDigitalPage() {
       <div className="hr" />
 
       <section style={css("padding:var(--space-8) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-4);")}>SERVICES</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>SERVICES</div>
         <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4);")}>
           {services.map((s) => (
             <div key={s.title}>
               <div style={css("font-family:var(--font-heading);font-size:18px;margin-bottom:var(--space-1);")}>{s.title}</div>
-              <p style={css("font-size:13px;opacity:0.65;margin:0;")}>{s.body}</p>
+              <p style={css("font-size:13px;opacity:0.72;margin:0;")}>{s.body}</p>
             </div>
           ))}
         </div>
@@ -71,7 +71,7 @@ export default async function OminetDigitalPage() {
         <>
           <div className="hr" />
           <section style={css("padding:var(--space-8) var(--space-6);")}>
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-4);")}>GALLERY</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>GALLERY</div>
             <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-6);")}>
               {gallery.map((g) => (
                 <div key={g.id}>
@@ -90,7 +90,7 @@ export default async function OminetDigitalPage() {
                   {g.title && <div style={css("font-family:var(--font-heading);font-size:18px;")}>{g.title}</div>}
                   {g.caption && <p style={css("font-size:13px;opacity:0.7;margin:var(--space-1) 0 0;")}>{g.caption}</p>}
                   <div style={css("display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);margin-top:var(--space-1);")}>
-                    {g.attribution && <span style={css("font-size:12px;opacity:0.55;")}>{g.attribution}</span>}
+                    {g.attribution && <span style={css("font-size:12px;opacity:0.68;")}>{g.attribution}</span>}
                     {g.allow_download && (
                       <a href={g.url} download className="btn btn-ghost" style={css("font-size:12px;padding:2px 6px;margin-left:auto;")}>Download</a>
                     )}
@@ -106,7 +106,7 @@ export default async function OminetDigitalPage() {
 
       <section style={css("padding:var(--space-8) var(--space-6);display:flex;justify-content:space-between;align-items:center;gap:var(--space-6);flex-wrap:wrap;")}>
         <div style={css("flex:1 1 260px;")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-2);")}>CONTACT</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-2);")}>CONTACT</div>
           <div style={css("font-family:var(--font-heading);font-size:26px;")}>Start a project.</div>
         </div>
         <div style={css("display:flex;gap:var(--space-3);align-items:center;")}>

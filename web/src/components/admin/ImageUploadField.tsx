@@ -50,7 +50,7 @@ export default function ImageUploadField({
       )}
       <div style={css("display:flex;gap:var(--space-2);flex-wrap:wrap;align-items:center;")}>
         <input ref={inputRef} type="file" accept="image/*" onChange={handleFile} disabled={busy} style={css("flex:1;min-width:180px;")} />
-        <span style={css("font-size:12px;opacity:0.5;")}>or</span>
+        <span style={css("font-size:12px;opacity:0.68;")}>or</span>
         <input
           className="input"
           placeholder="paste an image URL"
