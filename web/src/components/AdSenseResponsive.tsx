@@ -48,6 +48,6 @@ export default function AdSenseResponsive({ adSlot, className = "" }: AdSenseRes
 
 declare global {
   interface Window {
-    adsbygoogle?: any;
+    adsbygoogle?: unknown[];
   }
 }
