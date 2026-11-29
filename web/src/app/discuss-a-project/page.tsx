@@ -20,7 +20,7 @@ export default async function DiscussProjectPage({ searchParams }: { searchParam
   return (
     <div style={css("max-width:1440px;margin:0 auto;background:var(--color-bg);")}>
       <Nav />
-      <main style={css("padding:var(--space-8) var(--space-6);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--space-8);align-items:start;")}>
+      <main style={css("padding:var(--space-8) var(--space-6);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:var(--space-8);align-items:start;")}>
         <div style={css("grid-column:1/-1;max-width:760px;")}>
           <div style={css("font-size:11px;letter-spacing:0.12em;color:var(--om-link);font-weight:600;margin-bottom:var(--space-3);")}>CREATIVE SOLUTIONS. PROFESSIONAL EXCELLENCE.</div>
           <h1 style={css("font-family:var(--font-heading);font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 var(--space-4);")}>Let&apos;s Discuss Your Project</h1>
