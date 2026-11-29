@@ -24,7 +24,7 @@ export default async function PagesAdmin() {
   return (
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Pages</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-6);max-width:64ch;")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-6);max-width:64ch;")}>
         Switch any tab on or off. A page that is off disappears from the menu, footer and sitemap, and its address shows &ldquo;not found&rdquo;. Nothing is deleted, so switching it back on restores it exactly as it was.
       </p>
       <PagesManager initial={pages} />

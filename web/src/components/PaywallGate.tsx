@@ -39,7 +39,7 @@ export default function PaywallGate({
 
   return (
     <div style={css("margin:var(--space-8) 0;padding:var(--space-6);border:2px solid var(--color-divider);text-align:center;")}>
-      <div style={css("font-size:13px;opacity:0.6;margin-bottom:var(--space-2);")}>This essay continues for paid readers.</div>
+      <div style={css("font-size:13px;opacity:0.7;margin-bottom:var(--space-2);")}>This essay continues for paid readers.</div>
       {price && <div style={css("font-family:var(--font-heading);font-size:24px;margin-bottom:var(--space-4);")}>{price}</div>}
 
       {userEmail ? (
@@ -85,7 +85,7 @@ export default function PaywallGate({
       )}
 
       {!userEmail && (
-        <div style={css("font-size:12px;opacity:0.5;margin-top:var(--space-3);")}>
+        <div style={css("font-size:12px;opacity:0.68;margin-top:var(--space-3);")}>
           {showRestore ? (
             <button type="button" className="btn btn-ghost" style={css("font-size:12px;padding:0;")} onClick={() => { setShowRestore(false); setRestoreSent(null); }}>
               Back to buy

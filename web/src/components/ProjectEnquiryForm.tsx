@@ -103,7 +103,7 @@ export default function ProjectEnquiryForm({ services, preselect }: { services: 
         <legend style={css("font-family:var(--font-heading);font-size:20px;margin-bottom:var(--space-3);")}>Your project</legend>
         <div className="field"><label htmlFor="pe-title">Project title or subject *</label><input id="pe-title" className="input" required value={v.projectTitle} onChange={(e) => set("projectTitle", e.target.value)} /></div>
         <div role="group" aria-labelledby="pe-svc-label">
-          <div id="pe-svc-label" style={css("font-size:14px;font-weight:600;margin-bottom:var(--space-2);")}>Services required * <span style={css("font-weight:400;opacity:0.6;")}>(choose one or more)</span></div>
+          <div id="pe-svc-label" style={css("font-size:14px;font-weight:600;margin-bottom:var(--space-2);")}>Services required * <span style={css("font-weight:400;opacity:0.7;")}>(choose one or more)</span></div>
           <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-2);")}>
             {services.map((s) => {
               const on = picked.includes(s.id);
@@ -157,12 +157,12 @@ export default function ProjectEnquiryForm({ services, preselect }: { services: 
         <div className="field">
           <label htmlFor="pe-files">Reference files (optional)</label>
           <input id="pe-files" className="input" type="file" multiple accept={ACCEPT} disabled={files.filter((f) => f.state !== "error").length >= MAX_FILES} onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} aria-describedby="pe-files-help" />
-          <span id="pe-files-help" style={css("font-size:12px;opacity:0.65;")}>{ACCEPT_LABEL}. Larger files can be emailed to us after you submit.</span>
+          <span id="pe-files-help" style={css("font-size:12px;opacity:0.72;")}>{ACCEPT_LABEL}. Larger files can be emailed to us after you submit.</span>
           {files.length > 0 && (
             <ul style={css("list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:13px;")} aria-live="polite">
               {files.map((f) => (
                 <li key={f.key} style={css("display:flex;gap:8px;flex-wrap:wrap;align-items:center;")}>
-                  <span>{f.name} <span style={css("opacity:0.6;")}>({prettySize(f.size)})</span></span>
+                  <span>{f.name} <span style={css("opacity:0.7;")}>({prettySize(f.size)})</span></span>
                   <span style={css(f.state === "error" ? "color:var(--om-coral);" : "opacity:0.7;")}>{f.state === "uploading" ? "Uploading…" : f.state === "done" ? "Attached" : f.error}</span>
                   <button type="button" className="btn btn-ghost" style={css("font-size:12px;padding:2px 8px;")} onClick={() => setFiles((x) => x.filter((y) => y.key !== f.key))}>Remove</button>
                 </li>

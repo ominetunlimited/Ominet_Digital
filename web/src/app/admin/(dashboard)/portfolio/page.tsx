@@ -17,9 +17,9 @@ export default async function AdminPortfolioPage() {
         <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0;")}>Work (portfolio)</h1>
         <Link href="/admin/portfolio/new" className="btn btn-primary">New project</Link>
       </div>
-      <p style={css("font-size:14px;opacity:0.65;max-width:640px;margin-bottom:var(--space-5);")}>Add slides, videos, photos and PDFs for each project. The Work page and menu link appear on the site only once at least one project is published. Each project carries an honest label (personal, simulated, volunteer or client).</p>
+      <p style={css("font-size:14px;opacity:0.72;max-width:640px;margin-bottom:var(--space-5);")}>Add slides, videos, photos and PDFs for each project. The Work page and menu link appear on the site only once at least one project is published. Each project carries an honest label (personal, simulated, volunteer or client).</p>
       {items.length === 0 ? (
-        <p style={css("font-size:14px;opacity:0.6;")}>No projects yet.</p>
+        <p style={css("font-size:14px;opacity:0.7;")}>No projects yet.</p>
       ) : (
         <table className="table table-responsive" style={css("width:100%;")}>
           <thead><tr><th>Title</th><th>Kind</th><th>Status</th><th>Featured</th><th><span style={css("position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);")}>Actions</span></th></tr></thead>

@@ -106,7 +106,7 @@ export default function BookFilesPanel({
 
   return (
     <div style={css("margin-bottom:var(--space-6);")}>
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>BOOK FILES</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>BOOK FILES</div>
       <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-3);")}>
         PDF, EPUB, MOBI or DOCX, up to 70 MB each. One file per format; uploading again replaces it. Files are stored privately and are never
         reachable by a public link. Readers get them from the book page — free if the book is set to Free download, or after a verified
@@ -115,7 +115,7 @@ export default function BookFilesPanel({
 
       <div style={css("display:grid;gap:var(--space-3);margin-bottom:var(--space-3);")}>
         {files.length === 0 && (
-          <div style={css("font-size:13px;opacity:0.6;")}>
+          <div style={css("font-size:13px;opacity:0.7;")}>
             No files attached yet.{bookId ? "" : " You can choose one now — the book is saved as a private draft so the file can be attached to it."}
           </div>
         )}

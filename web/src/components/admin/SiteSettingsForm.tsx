@@ -15,7 +15,7 @@ function Section({ title, hint, section, data, children }: { title: string; hint
     <div className="card" style={css("gap:var(--space-3);margin-bottom:var(--space-4);")}>
       <div>
         <div style={css("font-family:var(--font-heading);font-size:18px;")}>{title}</div>
-        <div style={css("font-size:12px;opacity:0.6;margin-top:2px;")}>{hint}</div>
+        <div style={css("font-size:12px;opacity:0.7;margin-top:2px;")}>{hint}</div>
       </div>
       {children}
       {error && <p style={css("font-size:13px;color:var(--om-coral);margin:0;")}>{error}</p>}
@@ -31,7 +31,7 @@ function Field({ label, children, hint }: { label: string; children: ReactNode; 
     <div className="field">
       <label>{label}</label>
       {children}
-      {hint && <div style={css("font-size:12px;opacity:0.55;margin-top:4px;")}>{hint}</div>}
+      {hint && <div style={css("font-size:12px;opacity:0.68;margin-top:4px;")}>{hint}</div>}
     </div>
   );
 }
@@ -172,7 +172,7 @@ export default function SiteSettingsForm({ initial }: { initial: SiteSettings })
         </div>
         <RailList title="Left side" items={rails.left} onChange={(left) => setRails({ ...rails, left })} />
         <RailList title="Right side" items={rails.right} onChange={(right) => setRails({ ...rails, right })} />
-        <p style={css("font-size:12px;opacity:0.6;margin:0;")}>
+        <p style={css("font-size:12px;opacity:0.7;margin:0;")}>
           Adverts appear only when the matching position (rail_left, rail_right) is switched on in Admin -&gt; Advertising. A panel with nothing to show is left out, so no empty boxes.
         </p>
       </Section>
@@ -187,7 +187,7 @@ export default function SiteSettingsForm({ initial }: { initial: SiteSettings })
           />
           Require sign-in to comment
         </label>
-        <p style={css("font-size:12px;opacity:0.6;margin:var(--space-2) 0 0;")}>
+        <p style={css("font-size:12px;opacity:0.7;margin:var(--space-2) 0 0;")}>
           Unticked: anyone can comment with just a name, no account. Every comment is still held for moderation either way (Admin -&gt; Comments).
         </p>
       </Section>

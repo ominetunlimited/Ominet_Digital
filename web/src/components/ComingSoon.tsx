@@ -14,7 +14,7 @@ export default function ComingSoon({ label, message }: { label: string; message:
     <div style={css("max-width:1440px;margin:0 auto;background:var(--color-bg);")}>
       <Nav />
       <section style={css("padding:var(--space-8) var(--space-6);min-height:50vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>{label}</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>{label}</div>
         <h1 style={css("font-family:var(--font-heading);font-size:clamp(28px,4vw,40px);margin:0 0 var(--space-3);")}>Coming soon.</h1>
         <p style={css("font-size:16px;opacity:0.7;max-width:48ch;margin:0;")}>{message}</p>
       </section>

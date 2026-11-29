@@ -61,13 +61,13 @@ export default async function ProfilePage() {
       <div className="hr" />
 
       <section style={css("padding:var(--space-8) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-4);")}>HOW IT WORKS</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>HOW IT WORKS</div>
         <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-4);")}>
           {steps.map((s) => (
             <div key={s.n}>
               <div style={css("font-family:var(--font-heading);font-size:22px;color:var(--om-blue);margin-bottom:var(--space-1);")}>{s.n}</div>
               <div style={css("font-weight:700;margin-bottom:var(--space-1);")}>{s.title}</div>
-              <p style={css("font-size:13px;opacity:0.65;margin:0;")}>{s.body}</p>
+              <p style={css("font-size:13px;opacity:0.72;margin:0;")}>{s.body}</p>
             </div>
           ))}
         </div>

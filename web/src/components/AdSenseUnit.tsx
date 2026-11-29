@@ -51,7 +51,7 @@ export default function AdSenseUnit({ adClient, adSlot }: { adClient: string; ad
   if (unfilled) return null;
   return (
     <div ref={wrap} style={{ maxWidth: 728, margin: "0 auto", minHeight: 120, contain: "layout" }}>
-      <div style={{ fontSize: 10, letterSpacing: "0.12em", opacity: 0.55, marginBottom: 6, textTransform: "uppercase" }}>Advertisement</div>
+      <div style={{ fontSize: 10, letterSpacing: "0.12em", opacity:0.68, marginBottom: 6, textTransform: "uppercase" }}>Advertisement</div>
       <ins ref={ins} className="adsbygoogle" style={{ display: "block" }} data-ad-client={adClient} data-ad-slot={adSlot} data-ad-format="auto" data-full-width-responsive="true" />
     </div>
   );

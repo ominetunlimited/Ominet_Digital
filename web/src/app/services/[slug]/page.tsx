@@ -98,15 +98,15 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           )}
         </div>
         <div style={css("flex:2 1 380px;")}>
-          {service.category && <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>{service.category.toUpperCase()}</div>}
+          {service.category && <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>{service.category.toUpperCase()}</div>}
           <h1 style={css("font-family:var(--font-heading);font-size:44px;margin:0 0 var(--space-2);")}>{service.title}</h1>
           {service.shortDescription && <p style={css("font-size:17px;line-height:1.7;opacity:0.8;max-width:56ch;margin:0 0 var(--space-4);")}>{service.shortDescription}</p>}
 
           <div style={css("display:flex;gap:var(--space-5);flex-wrap:wrap;font-size:13px;opacity:0.7;margin-bottom:var(--space-5);")}>
-            <div><strong style={css("display:block;font-size:11px;opacity:0.6;")}>PRICE</strong>{priceLabel(service)}</div>
-            {service.duration && <div><strong style={css("display:block;font-size:11px;opacity:0.6;")}>DURATION</strong>{service.duration}</div>}
-            {service.availability && <div><strong style={css("display:block;font-size:11px;opacity:0.6;")}>AVAILABILITY</strong>{service.availability}</div>}
-            <div><strong style={css("display:block;font-size:11px;opacity:0.6;")}>LOCATION</strong>{service.locationMode === "in_person" ? "In person" : service.locationMode === "hybrid" ? "Hybrid" : "Remote"}</div>
+            <div><strong style={css("display:block;font-size:11px;opacity:0.7;")}>PRICE</strong>{priceLabel(service)}</div>
+            {service.duration && <div><strong style={css("display:block;font-size:11px;opacity:0.7;")}>DURATION</strong>{service.duration}</div>}
+            {service.availability && <div><strong style={css("display:block;font-size:11px;opacity:0.7;")}>AVAILABILITY</strong>{service.availability}</div>}
+            <div><strong style={css("display:block;font-size:11px;opacity:0.7;")}>LOCATION</strong>{service.locationMode === "in_person" ? "In person" : service.locationMode === "hybrid" ? "Hybrid" : "Remote"}</div>
           </div>
 
           {service.bookingEnabled && options.length > 0 ? (
@@ -126,7 +126,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <BookingForm serviceId={service.id} serviceTitle={service.title} ctaLabel={ctaLabel} supportEmail={contact.bookingEmail} />
             )
           ) : (
-            <p style={css("font-size:13px;opacity:0.5;")}>Not currently bookable.</p>
+            <p style={css("font-size:13px;opacity:0.68;")}>Not currently bookable.</p>
           )}
           {!options.length && <p style={css("font-size:14px;margin:var(--space-3) 0 0;")}>
             Have a bigger brief? <Link href={`/discuss-a-project?service=${service.slug}`}>Send a detailed project enquiry</Link>.
@@ -143,7 +143,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <h2 id="options-h" style={css("font-family:var(--font-heading);font-size:26px;margin:0 0 var(--space-4);")}>Available options</h2>
           {optionGroups.map((g) => (
             <div key={g || "all"} style={css("margin-bottom:var(--space-5);")}>
-              {g && flavour === "cac" && <h3 style={css("font-size:13px;letter-spacing:0.08em;opacity:0.6;margin:0 0 var(--space-2);")}>{g.toUpperCase()}</h3>}
+              {g && flavour === "cac" && <h3 style={css("font-size:13px;letter-spacing:0.08em;opacity:0.7;margin:0 0 var(--space-2);")}>{g.toUpperCase()}</h3>}
               <ul style={css("list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2);")}>
                 {options.filter((o) => (o.group ?? "") === g).map((o) => (
                   <li key={o.key} style={css("display:flex;gap:var(--space-3);justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--color-border,#d9d3f0);border-radius:var(--radius-md);")}>
@@ -158,7 +158,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               </ul>
             </div>
           ))}
-          <p style={css("font-size:12px;opacity:0.65;margin:0;")}>Estimated times are estimates, not guarantees. Ominet Digital is an independent business and is not a government body.</p>
+          <p style={css("font-size:12px;opacity:0.72;margin:0;")}>Estimated times are estimates, not guarantees. Ominet Digital is an independent business and is not a government body.</p>
         </section>
       )}
 
@@ -173,14 +173,14 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       {service.requirements && (
         <section style={css("max-width:720px;margin:0 auto;padding:0 var(--space-6) var(--space-8);")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>WHAT TO PREPARE</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>WHAT TO PREPARE</div>
           <RichText html={service.requirements} style={css("font-size:15px;line-height:1.7;opacity:0.8;")} />
         </section>
       )}
 
       {service.faq.length > 0 && (
         <section style={css("max-width:720px;margin:0 auto;padding:0 var(--space-6) var(--space-8);")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-4);")}>FAQ</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>FAQ</div>
           <div style={css("display:grid;gap:var(--space-4);")}>
             {service.faq.map((f, i) => (
               <div key={i}>

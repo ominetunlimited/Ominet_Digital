@@ -35,7 +35,7 @@ export default async function MediaPage() {
       </svg>
 
       <section style={css("padding:var(--space-8) var(--space-6) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>MEDIA</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>MEDIA</div>
         <h1 style={css("font-family:var(--font-heading);font-size:56px;margin:0;")}>Video &amp; Photography</h1>
       </section>
 
@@ -54,7 +54,7 @@ export default async function MediaPage() {
 
       {(videos.length > 0 || photos.length > 0) && (<>
       <section style={css("padding:var(--space-8) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-4);")}>VIDEOS</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>VIDEOS</div>
         {videos.length === 0 ? (
           <EmptyState title="No videos yet." body="Nothing here yet. Please check back soon." />
         ) : (
@@ -69,7 +69,7 @@ export default async function MediaPage() {
       <div className="hr" />
 
       <section style={css("padding:var(--space-8) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-4);")}>PHOTOGRAPHY</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>PHOTOGRAPHY</div>
         {photos.length === 0 ? (
           <EmptyState title="No photographs yet." body="Nothing here yet. Please check back soon." />
         ) : (

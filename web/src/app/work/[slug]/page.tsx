@@ -33,15 +33,15 @@ export default async function WorkItemPage({ params }: { params: Promise<{ slug:
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Nav />
       <article style={css("padding:var(--space-8) var(--space-6);max-width:880px;margin:0 auto;")}>
-        <Link href="/work" style={css("font-size:13px;opacity:0.6;")}>Back to Work</Link>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.55;margin:var(--space-4) 0 var(--space-2);")}>{label?.name.toUpperCase()}{p.yearLabel ? ` · ${p.yearLabel}` : ""}</div>
+        <Link href="/work" style={css("font-size:13px;opacity:0.7;")}>Back to Work</Link>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin:var(--space-4) 0 var(--space-2);")}>{label?.name.toUpperCase()}{p.yearLabel ? ` · ${p.yearLabel}` : ""}</div>
         <h1 style={css("font-family:var(--font-heading);font-size:44px;margin:0 0 var(--space-3);")}>{p.title}</h1>
         {p.summary && <p style={css("font-size:18px;line-height:1.6;opacity:0.85;margin:0 0 var(--space-4);")}>{p.summary}</p>}
         <dl style={css("display:grid;grid-template-columns:auto 1fr;gap:6px var(--space-4);font-size:14px;margin:0 0 var(--space-6);")}>
-          {p.clientName && <><dt style={css("opacity:0.55;")}>Client</dt><dd style={css("margin:0;")}>{p.clientName}</dd></>}
-          {p.role && <><dt style={css("opacity:0.55;")}>Role</dt><dd style={css("margin:0;")}>{p.role}</dd></>}
-          {p.services && <><dt style={css("opacity:0.55;")}>Services</dt><dd style={css("margin:0;")}>{p.services}</dd></>}
-          <dt style={css("opacity:0.55;")}>About this project</dt><dd style={css("margin:0;")}>{label?.note}</dd>
+          {p.clientName && <><dt style={css("opacity:0.68;")}>Client</dt><dd style={css("margin:0;")}>{p.clientName}</dd></>}
+          {p.role && <><dt style={css("opacity:0.68;")}>Role</dt><dd style={css("margin:0;")}>{p.role}</dd></>}
+          {p.services && <><dt style={css("opacity:0.68;")}>Services</dt><dd style={css("margin:0;")}>{p.services}</dd></>}
+          <dt style={css("opacity:0.68;")}>About this project</dt><dd style={css("margin:0;")}>{label?.note}</dd>
         </dl>
         {p.coverImageUrl && (
           <div style={css("position:relative;aspect-ratio:16/9;border-radius:var(--radius-md);overflow:hidden;margin-bottom:var(--space-6);")}>

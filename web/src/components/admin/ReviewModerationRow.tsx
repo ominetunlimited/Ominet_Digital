@@ -35,7 +35,7 @@ export default function ReviewModerationRow({ row }: { row: ReviewModerationRow 
           {"☆".repeat(5 - row.rating)}
         </div>
         {row.body && <div style={css("font-size:13px;line-height:1.5;white-space:pre-wrap;margin-bottom:4px;")}>{row.body}</div>}
-        <div style={css("font-size:11px;opacity:0.5;")}>
+        <div style={css("font-size:11px;opacity:0.68;")}>
           {row.authorName} &middot; {new Date(row.createdAt).toLocaleString()}
         </div>
       </td>

@@ -40,9 +40,9 @@ export default function MailgunSetup({ initial, webhookKeySet = false }: { initi
       <div style={css("display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;")}>
         <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: "50%", background: status.configured ? "#1f9d55" : "#8a8f98", display: "inline-block" }} />
         <strong style={css("font-size:14px;")}>Mailgun setup</strong>
-        <span style={css("font-size:12px;opacity:0.6;")}>{status.configured ? `Connected — ${status.domain}` : "Not connected"}</span>
+        <span style={css("font-size:12px;opacity:0.7;")}>{status.configured ? `Connected — ${status.domain}` : "Not connected"}</span>
       </div>
-      <p style={css("font-size:12px;opacity:0.6;margin:0;")}>
+      <p style={css("font-size:12px;opacity:0.7;margin:0;")}>
         From Mailgun: verify a sending domain, add the DNS records it gives you, then paste your private API key and that domain here. No Vercel access needed.
       </p>
 
@@ -77,8 +77,8 @@ export default function MailgunSetup({ initial, webhookKeySet = false }: { initi
       </div>
 
       <hr style={css("border:0;border-top:1px solid var(--color-divider);margin:var(--space-2) 0;width:100%;")} />
-      <strong style={css("font-size:14px;")}>Delivery tracking {hookSet ? <span style={css("font-size:12px;font-weight:400;opacity:0.6;")}>· signing key saved</span> : null}</strong>
-      <p style={css("font-size:12px;opacity:0.6;margin:0;")}>
+      <strong style={css("font-size:14px;")}>Delivery tracking {hookSet ? <span style={css("font-size:12px;font-weight:400;opacity:0.7;")}>· signing key saved</span> : null}</strong>
+      <p style={css("font-size:12px;opacity:0.7;margin:0;")}>
         In Mailgun go to Sending, Webhooks, add a webhook URL <code>https://www.ominetdigital.com.ng/api/webhooks/mailgun</code> for Delivered, Permanent failure, Temporary failure, Spam complaints, Unsubscribes (and Opened/Clicked if you want them), then paste the HTTP webhook signing key here. Events that fail signature checks are ignored.
       </p>
       <div className="field">

@@ -57,7 +57,7 @@ export default function ShareBar({ url, title, shortUrl, excerpt, quiet = false 
 
   return (
     <div style={css("display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap;padding:var(--space-4) 0;border-top:2px solid var(--color-divider);border-bottom:2px solid var(--color-divider);margin-bottom:var(--space-6);")}>
-      <span style={css("font-size:12px;opacity:0.6;margin-right:var(--space-2);")}>SHARE</span>
+      <span style={css("font-size:12px;opacity:0.7;margin-right:var(--space-2);")}>SHARE</span>
       <IconButton icon="whatsapp" label="Share on WhatsApp" onClick={() => { track("share", { platform: "whatsapp" }); popup(`https://wa.me/?text=${encodeURIComponent(text("whatsapp"))}`); }} />
       <IconButton icon="facebook" label="Share on Facebook" onClick={() => { track("share", { platform: "facebook" }); popup(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`); }} />
       <IconButton icon="x" label="Share on X" onClick={() => { track("share", { platform: "x" }); popup(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text("x", false))}&url=${encodeURIComponent(link)}`); }} />

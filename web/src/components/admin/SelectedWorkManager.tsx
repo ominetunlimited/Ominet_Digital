@@ -76,7 +76,7 @@ export default function SelectedWorkManager({ initial }: { initial: SelectedWork
 
   return (
     <div style={css("max-width:720px;display:grid;gap:var(--space-4);")}>
-      {rows.length === 0 && <p style={css("font-size:14px;opacity:0.6;margin:0;")}>Nothing listed yet — the &ldquo;Selected work&rdquo; section is hidden on the About page until you add an entry.</p>}
+      {rows.length === 0 && <p style={css("font-size:14px;opacity:0.7;margin:0;")}>Nothing listed yet — the &ldquo;Selected work&rdquo; section is hidden on the About page until you add an entry.</p>}
       {rows.map((r, i) => (
         <Row
           key={r.key}

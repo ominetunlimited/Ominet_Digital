@@ -24,7 +24,7 @@ export default async function AdminContentListPage() {
       </div>
 
       {items.length === 0 ? (
-        <p style={css("font-size:14px;opacity:0.6;")}>Nothing here yet.</p>
+        <p style={css("font-size:14px;opacity:0.7;")}>Nothing here yet.</p>
       ) : (
         <table className="table table-responsive" style={css("width:100%;")}>
           <thead><tr><th>Title</th><th>Type</th><th>Access</th><th>Status</th><th><span style={css("position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);")}>Actions</span></th></tr></thead>

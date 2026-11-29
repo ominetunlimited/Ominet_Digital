@@ -32,7 +32,7 @@ export default async function CortexaOfficePage() {
       </svg>
 
       <section style={css("padding:var(--space-8) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>ECOSYSTEM &middot; OMINET DIGITAL</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>ECOSYSTEM &middot; OMINET DIGITAL</div>
         <h1 style={css("font-family:var(--font-heading);font-size:clamp(36px,5vw,52px);margin:0 0 var(--space-4);")}>Cortexa Office</h1>
         <p style={css("font-size:18px;line-height:1.6;opacity:0.75;max-width:56ch;margin:0 0 var(--space-6);")}>An emerging product and office within the Ominet Digital ecosystem. Details are still taking shape.</p>
         <a href={CORTEXA_URL} target="_blank" rel="noopener noreferrer">

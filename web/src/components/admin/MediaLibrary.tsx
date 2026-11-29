@@ -40,7 +40,7 @@ function Thumb({ a, size = 160 }: { a: Asset; size?: number }) {
     return <img src={a.url} alt={a.alt_text ?? a.title ?? ""} style={css(`width:100%;height:${size}px;object-fit:cover;border-radius:var(--radius-sm);display:block;`)} />;
   }
   return (
-    <div style={css(`width:100%;height:${size}px;display:flex;align-items:center;justify-content:center;background:var(--color-neutral-200);border-radius:var(--radius-sm);font-size:11px;text-transform:uppercase;opacity:0.6;`)}>
+    <div style={css(`width:100%;height:${size}px;display:flex;align-items:center;justify-content:center;background:var(--color-neutral-200);border-radius:var(--radius-sm);font-size:11px;text-transform:uppercase;opacity:0.7;`)}>
       {a.kind}
     </div>
   );
@@ -114,11 +114,11 @@ function EditPanel({ asset, onClose, onSaved, onDeleted }: { asset: Asset; onClo
           ) : asset.kind === "audio" ? (
             <audio src={asset.url} controls style={css("width:100%;display:block;padding:var(--space-4);")} />
           ) : (
-            <div style={css("padding:var(--space-6);text-align:center;font-size:13px;opacity:0.6;")}>No preview for this file type.</div>
+            <div style={css("padding:var(--space-6);text-align:center;font-size:13px;opacity:0.7;")}>No preview for this file type.</div>
           )}
         </div>
 
-        <div style={css("font-size:12px;opacity:0.6;display:flex;gap:var(--space-3);flex-wrap:wrap;")}>
+        <div style={css("font-size:12px;opacity:0.7;display:flex;gap:var(--space-3);flex-wrap:wrap;")}>
           <span>{asset.kind}</span>
           {asset.width && asset.height && <span>{asset.width} × {asset.height}</span>}
           <span>Added {new Date(asset.created_at).toLocaleDateString()}</span>
@@ -139,8 +139,8 @@ function EditPanel({ asset, onClose, onSaved, onDeleted }: { asset: Asset; onClo
 
         {(asset.kind === "image" || asset.kind === "video" || asset.kind === "audio") && (
           <>
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin:var(--space-3) 0 var(--space-2);")}>WHERE THIS SHOWS PUBLICLY</div>
-            <p style={css("font-size:12px;opacity:0.6;margin:0 0 var(--space-2);")}>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin:var(--space-3) 0 var(--space-2);")}>WHERE THIS SHOWS PUBLICLY</div>
+            <p style={css("font-size:12px;opacity:0.7;margin:0 0 var(--space-2);")}>
               Nothing here is shown anywhere on the site by default — logos, covers and other working files you&apos;ve uploaded stay private to the admin
               unless you turn one of these on.
             </p>
@@ -263,10 +263,10 @@ export default function MediaLibrary({ initialAssets }: { initialAssets: Asset[]
         </div>
       </div>
 
-      <p style={css("font-size:12px;opacity:0.55;margin:0 0 var(--space-4);")}>{filtered.length} of {assets.length} file{assets.length === 1 ? "" : "s"}</p>
+      <p style={css("font-size:12px;opacity:0.68;margin:0 0 var(--space-4);")}>{filtered.length} of {assets.length} file{assets.length === 1 ? "" : "s"}</p>
 
       {filtered.length === 0 ? (
-        <p style={css("font-size:14px;opacity:0.6;")}>{assets.length === 0 ? "No media uploaded yet." : "Nothing matches this search/filter."}</p>
+        <p style={css("font-size:14px;opacity:0.7;")}>{assets.length === 0 ? "No media uploaded yet." : "Nothing matches this search/filter."}</p>
       ) : view === "grid" ? (
         <div style={css("display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-4);")}>
           {filtered.map((a) => (
@@ -274,7 +274,7 @@ export default function MediaLibrary({ initialAssets }: { initialAssets: Asset[]
               <button type="button" onClick={() => setEditing(a)} style={css("display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;")} aria-label={`Preview ${a.title ?? "file"}`}>
                 <Thumb a={a} />
               </button>
-              <div style={css("font-size:11px;opacity:0.7;word-break:break-word;")}>{a.title || <span style={css("opacity:0.5;")}>Untitled</span>}</div>
+              <div style={css("font-size:11px;opacity:0.7;word-break:break-word;")}>{a.title || <span style={css("opacity:0.68;")}>Untitled</span>}</div>
               <div style={css("display:flex;gap:var(--space-2);flex-wrap:wrap;")}>
                 <button type="button" className="btn btn-ghost" style={css("font-size:11px;padding:2px 6px;")} onClick={() => setEditing(a)}>Edit</button>
                 <button type="button" className="btn btn-ghost" style={css("font-size:11px;padding:2px 6px;")} onClick={() => navigator.clipboard.writeText(a.url)}>Copy URL</button>
@@ -294,7 +294,7 @@ export default function MediaLibrary({ initialAssets }: { initialAssets: Asset[]
                     <Thumb a={a} size={44} />
                   </button>
                 </td>
-                <td data-label="Title">{a.title || <span style={css("opacity:0.5;")}>Untitled</span>}</td>
+                <td data-label="Title">{a.title || <span style={css("opacity:0.68;")}>Untitled</span>}</td>
                 <td data-label="Kind">{a.kind}</td>
                 <td data-label="Added">{new Date(a.created_at).toLocaleDateString()}</td>
                 <td data-label="Actions">

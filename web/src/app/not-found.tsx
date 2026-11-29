@@ -21,7 +21,7 @@ export default function NotFound() {
 
       <main>
         <section style={css("padding:var(--space-8) var(--space-6) var(--space-5);text-align:center;")}>
-          <div style={css("font-family:var(--font-heading);font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>404</div>
+          <div style={css("font-family:var(--font-heading);font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>404</div>
           <h1 style={css("font-family:var(--font-heading);font-size:48px;margin:0 0 var(--space-3);")}>This page doesn&rsquo;t exist.</h1>
           <p style={css("font-size:16px;line-height:1.6;opacity:0.7;max-width:56ch;margin:0 auto var(--space-5);")}>
             The address may have moved, been removed, or been typed slightly differently. Try a search, or pick a section below.
@@ -45,7 +45,7 @@ export default function NotFound() {
         </section>
 
         <section aria-labelledby="not-found-sections" style={css("padding:var(--space-4) var(--space-6) var(--space-8);max-width:960px;margin:0 auto;")}>
-          <h2 id="not-found-sections" style={css("font-family:var(--font-heading);font-size:11px;letter-spacing:0.1em;opacity:0.6;margin:0 0 var(--space-3);text-align:center;font-weight:400;")}>OR GO TO</h2>
+          <h2 id="not-found-sections" style={css("font-family:var(--font-heading);font-size:11px;letter-spacing:0.1em;opacity:0.7;margin:0 0 var(--space-3);text-align:center;font-weight:400;")}>OR GO TO</h2>
           <ul style={css("list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-3);")}>
             {SECTIONS.map((s) => (
               <li key={s.href}>

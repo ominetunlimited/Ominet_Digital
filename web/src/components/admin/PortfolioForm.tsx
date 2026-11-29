@@ -114,7 +114,7 @@ export default function PortfolioForm({ initial }: { initial?: Partial<Portfolio
         <select className="input" value={v.label} onChange={(e) => set("label", e.target.value)}>
           {Object.entries(LABELS).map(([k, l]) => <option key={k} value={k}>{l.name}</option>)}
         </select>
-        <p style={css("font-size:12px;opacity:0.6;margin:6px 0 0;")}>{LABELS[v.label]?.note} This label is shown publicly so visitors are never misled about where the work came from.</p>
+        <p style={css("font-size:12px;opacity:0.7;margin:6px 0 0;")}>{LABELS[v.label]?.note} This label is shown publicly so visitors are never misled about where the work came from.</p>
       </div>
       {needsPermission && (
         <label className="radio" style={css("display:block;margin-bottom:var(--space-4);")}>
@@ -141,7 +141,7 @@ export default function PortfolioForm({ initial }: { initial?: Partial<Portfolio
         <RichTextEditor value={v.body_html} onChange={(h) => set("body_html", h)} placeholder="Describe the brief, your process and what came out of it. Do not claim results you cannot show." minHeight={260} />
       </div>
 
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin:var(--space-6) 0 var(--space-3);")}>MATERIALS: SLIDES, VIDEOS, PHOTOS, PDFS</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin:var(--space-6) 0 var(--space-3);")}>MATERIALS: SLIDES, VIDEOS, PHOTOS, PDFS</div>
       <div style={css("display:grid;gap:var(--space-3);margin-bottom:var(--space-3);")}>
         {v.media.map((m, i) => (
           <MediaRow key={i} m={m} i={i} last={i === v.media.length - 1} onChange={(p) => updateMedia(i, p)} onMove={(d) => moveMedia(i, d)} onRemove={() => set("media", v.media.filter((_, x) => x !== i))} />
@@ -153,7 +153,7 @@ export default function PortfolioForm({ initial }: { initial?: Partial<Portfolio
         <label className="radio"><input type="checkbox" checked={v.featured} onChange={(e) => set("featured", e.target.checked)} style={{ position: "static", width: "auto", height: "auto", opacity: 1 }} /> Feature at the top</label>
         <div className="field" style={css("width:120px;")}><label>Order</label><input className="input" type="number" value={v.display_order} onChange={(e) => set("display_order", Number(e.target.value))} /></div>
       </div>
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>SEO</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>SEO</div>
       <div className="field" style={css(field)}><label>SEO title (optional)</label><input className="input" value={v.seo_title} onChange={(e) => set("seo_title", e.target.value)} /></div>
       <div className="field" style={css(field)}><label>SEO description (optional)</label><textarea className="input" rows={2} value={v.seo_description} onChange={(e) => set("seo_description", e.target.value)} /></div>
 

@@ -29,7 +29,7 @@ export default async function SiteSettingsPage() {
   return (
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Site settings</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-6);max-width:64ch;")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-6);max-width:64ch;")}>
         How the whole site presents itself. Each section saves on its own and appears on the site straight away; every change is recorded in the audit log.
         Passwords, API keys and tokens are never entered here — they stay in the server&apos;s environment.
       </p>
@@ -37,7 +37,7 @@ export default async function SiteSettingsPage() {
       <SiteSettingsForm initial={settings} />
 
       <h2 style={css("font-family:var(--font-heading);font-size:20px;margin:var(--space-8) 0 var(--space-2);")}>Connected services</h2>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-4);max-width:64ch;")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-4);max-width:64ch;")}>
         Read-only status. Newsletter sending (Mailgun) is set up in Admin → Newsletter; everything else here is a Vercel environment variable — update it in
         Vercel → Settings → Environment Variables and redeploy.
       </p>
@@ -49,7 +49,7 @@ export default async function SiteSettingsPage() {
               <strong style={css("font-size:14px;")}>{i.name}</strong>
               <span style={css("font-size:13px;opacity:0.75;overflow-wrap:anywhere;")}>{i.summary}</span>
             </div>
-            {i.detail && <div style={css("font-size:12px;opacity:0.6;overflow-wrap:anywhere;")}>{i.detail}</div>}
+            {i.detail && <div style={css("font-size:12px;opacity:0.7;overflow-wrap:anywhere;")}>{i.detail}</div>}
           </div>
         ))}
       </div>

@@ -39,7 +39,7 @@ export default function EcosystemAppsManager({ initial }: { initial: EcosystemAp
       </p>
 
       <div style={css("display:grid;gap:var(--space-3);margin-bottom:var(--space-6);")}>
-        {apps.length === 0 && <p style={css("font-size:13px;opacity:0.6;")}>Nothing added yet.</p>}
+        {apps.length === 0 && <p style={css("font-size:13px;opacity:0.7;")}>Nothing added yet.</p>}
         {apps.map((a) => (
           <div key={a.id} className="card" style={css("gap:var(--space-2);")}>
             <div style={css("display:flex;gap:var(--space-3);align-items:flex-start;")}>
@@ -70,7 +70,7 @@ export default function EcosystemAppsManager({ initial }: { initial: EcosystemAp
         ))}
       </div>
 
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>{form.id ? "EDIT APP" : "ADD AN APP"}</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>{form.id ? "EDIT APP" : "ADD AN APP"}</div>
       <div className="field" style={css("margin-bottom:var(--space-4);")}>
         <label>Name</label>
         <input className="input" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
@@ -86,7 +86,7 @@ export default function EcosystemAppsManager({ initial }: { initial: EcosystemAp
       <div className="field" style={css("margin-bottom:var(--space-4);")}>
         <label>Logo / image URL (optional)</label>
         <input className="input" type="url" value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} placeholder="https://…" />
-        <p style={css("font-size:12px;opacity:0.6;margin:4px 0 0;")}>Upload the logo in Media Library first, then paste its URL here (use the &ldquo;Copy URL&rdquo; button there).</p>
+        <p style={css("font-size:12px;opacity:0.7;margin:4px 0 0;")}>Upload the logo in Media Library first, then paste its URL here (use the &ldquo;Copy URL&rdquo; button there).</p>
       </div>
       <label className="radio" style={css("margin-bottom:var(--space-4);")}>
         <input

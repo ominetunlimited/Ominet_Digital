@@ -35,7 +35,7 @@ export default async function Footer() {
           </div>
         </div>
         <div>
-          <div style={{ fontSize: 11, letterSpacing: "0.1em", opacity: 0.6, marginBottom: "var(--space-3)" }}>OMINET DIGITAL</div>
+          <div style={{ fontSize: 11, letterSpacing: "0.1em", opacity:0.7, marginBottom: "var(--space-3)" }}>OMINET DIGITAL</div>
           <div style={{ display: "grid", gap: "var(--space-2)", fontSize: 13 }}>
             {on("omini-nfawa") && <Link href="/omini-nfawa">Overview</Link>}
             {on("blog") && <Link href="/blog">Blog</Link>}
@@ -49,7 +49,7 @@ export default async function Footer() {
         </div>
         <ResearchFooterLinks amazonUrl={AMAZON_AUTHOR_URL} />
         <div>
-          <div style={{ fontSize: 11, letterSpacing: "0.1em", opacity: 0.6, marginBottom: "var(--space-3)" }}>ECOSYSTEM</div>
+          <div style={{ fontSize: 11, letterSpacing: "0.1em", opacity:0.7, marginBottom: "var(--space-3)" }}>ECOSYSTEM</div>
           <div style={{ display: "grid", gap: "var(--space-2)", fontSize: 13 }}>
             {on("profile") && <Link href="/profile">PROFILE</Link>}
             {on("cortexa-office") && <Link href="/cortexa-office">Cortexa Office</Link>}
@@ -61,7 +61,7 @@ export default async function Footer() {
           </div>
         </div>
         <div>
-          <div style={{ fontSize: 11, letterSpacing: "0.1em", opacity: 0.6, marginBottom: "var(--space-3)" }}>MORE</div>
+          <div style={{ fontSize: 11, letterSpacing: "0.1em", opacity:0.7, marginBottom: "var(--space-3)" }}>MORE</div>
           <div style={{ display: "grid", gap: "var(--space-2)", fontSize: 13 }}>
             {on("search") && <Link href="/search">Search</Link>}
             <Link href="/omini-nfawa#newsletter">Newsletter</Link>
@@ -77,7 +77,7 @@ export default async function Footer() {
         </div>
       </div>
       <div className="hr" style={{ maxWidth: 1200, margin: "var(--space-6) auto", background: "rgba(255,255,255,0.15)" }} />
-      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "var(--space-2)", maxWidth: 1200, margin: "0 auto", fontSize: 12, opacity: 0.6 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "var(--space-2)", maxWidth: 1200, margin: "0 auto", fontSize: 12, opacity:0.7 }}>
         <span>&copy; {new Date().getFullYear()} {footer.copyrightName}. All rights reserved.</span>
         <span>Creative Solutions. Professional Excellence.</span>
       </div>

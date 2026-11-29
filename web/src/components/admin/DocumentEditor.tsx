@@ -40,10 +40,10 @@ export default function DocumentEditor(p: Props) {
       <div><label style={lab} htmlFor="d-title">Title</label><input id="d-title" className="input" disabled={!draft} value={title} onChange={(e) => setTitle(e.target.value)} /></div>
 
       <div style={css("border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-3);font-size:13px;")}>
-        <div style={css("font-size:11px;opacity:0.5;letter-spacing:0.08em;margin-bottom:6px;")}>FIGURES (from the quotation and recorded payments)</div>
-        {p.data.rows.map(([k, v]) => <div key={k}><span style={css("opacity:0.6;")}>{k}:</span> {v}</div>)}
+        <div style={css("font-size:11px;opacity:0.68;letter-spacing:0.08em;margin-bottom:6px;")}>FIGURES (from the quotation and recorded payments)</div>
+        {p.data.rows.map(([k, v]) => <div key={k}><span style={css("opacity:0.7;")}>{k}:</span> {v}</div>)}
         {p.data.totals.map(([k, v, s]) => <div key={k} style={css(s ? "font-weight:700;" : "")}>{k}: {v}</div>)}
-        {p.data.rows.length + p.data.totals.length === 0 && <div style={css("opacity:0.6;")}>No figures for this document.</div>}
+        {p.data.rows.length + p.data.totals.length === 0 && <div style={css("opacity:0.7;")}>No figures for this document.</div>}
         {draft && <button type="button" className="btn btn-ghost" style={css("margin-top:8px;font-size:12px;")} disabled={act.busy} onClick={() => go(() => refreshDocumentFigures(p.id))}>Refresh figures</button>}
       </div>
 
@@ -52,7 +52,7 @@ export default function DocumentEditor(p: Props) {
       <div><span style={lab}>Closing text</span>{draft ? <RichTextEditor value={footer} onChange={setFooter} minHeight={90} /> : <div className="rich" dangerouslySetInnerHTML={{ __html: p.footerHtml }} />}</div>
 
       {act.error && <div role="alert" style={css("font-size:13px;color:var(--om-coral);")}>{act.error}</div>}
-      {flash && !act.error && <div role="status" style={css("font-size:13px;color:var(--om-azure);")}>{flash}</div>}
+      {flash && !act.error && <div role="status" style={css("font-size:13px;color:var(--om-link);")}>{flash}</div>}
 
       <div style={css("display:flex;gap:var(--space-2);flex-wrap:wrap;")}>
         {draft && <>

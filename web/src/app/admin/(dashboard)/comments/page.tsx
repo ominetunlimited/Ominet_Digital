@@ -79,7 +79,7 @@ export default async function AdminCommentsPage({
   return (
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Comments</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-4);")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-4);")}>
         Every comment is held as <strong>Pending</strong> until approved — nobody but its own author can see it before then.
       </p>
 
@@ -105,7 +105,7 @@ export default async function AdminCommentsPage({
       {loadError ? (
         <p style={css("font-size:14px;color:var(--om-coral);")}>Couldn&apos;t load comments: {loadError.message}</p>
       ) : moderationRows.length === 0 ? (
-        <p style={css("font-size:14px;opacity:0.6;")}>No comments in this view.</p>
+        <p style={css("font-size:14px;opacity:0.7;")}>No comments in this view.</p>
       ) : (
         <table className="table table-responsive" style={css("width:100%;")}>
           <thead>

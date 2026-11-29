@@ -119,7 +119,7 @@ export default function ReviewSection({
             </span>
           </>
         ) : (
-          <span style={css("font-size:13px;opacity:0.5;")}>No ratings yet — be the first.</span>
+          <span style={css("font-size:13px;opacity:0.68;")}>No ratings yet — be the first.</span>
         )}
       </div>
 
@@ -165,7 +165,7 @@ export default function ReviewSection({
             </div>
           )}
           {error && <p style={css("font-size:12px;color:var(--om-coral);margin-top:var(--space-2);")}>{error}</p>}
-          {notice && !error && <p style={css("font-size:12px;opacity:0.6;margin-top:var(--space-2);")}>{notice}</p>}
+          {notice && !error && <p style={css("font-size:12px;opacity:0.7;margin-top:var(--space-2);")}>{notice}</p>}
         </div>
       ) : (
         <div style={css("margin-bottom:var(--space-4);")}>
@@ -174,14 +174,14 @@ export default function ReviewSection({
       )}
 
       {list.length === 0 ? (
-        <p style={css("font-size:13px;opacity:0.5;")}>No written reviews yet.</p>
+        <p style={css("font-size:13px;opacity:0.68;")}>No written reviews yet.</p>
       ) : (
         <div>
           {list.map((r) => (
             <div key={r.id} style={css("padding:var(--space-3) 0;border-bottom:1px solid var(--color-divider);")}>
               <div style={css("display:flex;justify-content:space-between;gap:var(--space-2);align-items:center;margin-bottom:4px;")}>
                 <Stars value={r.rating} />
-                <span style={css("font-size:12px;opacity:0.6;")}>{timeAgo(r.createdAt)}</span>
+                <span style={css("font-size:12px;opacity:0.7;")}>{timeAgo(r.createdAt)}</span>
               </div>
               <div style={css("font-size:12px;font-weight:700;opacity:0.7;margin-bottom:2px;")}>{r.authorName}</div>
               {r.body && <p style={css("font-size:14px;line-height:1.6;margin:0;white-space:pre-wrap;")}>{r.body}</p>}

@@ -44,7 +44,7 @@ export default function ArtCard({
         {kicker && <div className="omd-card-kicker">{kicker}</div>}
         <h3 className="omd-card-title">{title}</h3>
         {description && <p className="omd-card-desc">{description}</p>}
-        {meta && <div style={{ fontSize: 12, opacity: 0.55 }}>{meta}</div>}
+        {meta && <div style={{ fontSize: 12, opacity:0.68 }}>{meta}</div>}
         <span className="omd-card-cta" aria-hidden="true">{cta} <span>&rarr;</span></span>
       </div>
       <Link href={href} className="omd-card-link" aria-label={`${title}: ${cta}`} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} />

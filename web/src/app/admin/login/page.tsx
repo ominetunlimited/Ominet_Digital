@@ -27,7 +27,7 @@ function LoginForm() {
     <div style={css("min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--om-navy);padding:var(--space-6);")}>
       <div className="card" style={css("max-width:360px;width:100%;padding:var(--space-8);background:var(--color-surface);")}>
         <div style={css("font-family:var(--font-heading);font-size:22px;margin-bottom:var(--space-1);")}>OMINET DIGITAL</div>
-        <div style={css("font-size:13px;opacity:0.6;margin-bottom:var(--space-6);")}>Admin sign in</div>
+        <div style={css("font-size:13px;opacity:0.7;margin-bottom:var(--space-6);")}>Admin sign in</div>
 
         {!supabaseConfigured && (
           <p style={css("font-size:13px;color:var(--om-coral);margin-bottom:var(--space-4);")}>

@@ -29,7 +29,7 @@ export default function ReaderSignIn({ currentPath, prompt }: { currentPath: str
 
   return (
     <div style={css("display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap;")}>
-      <span style={css("font-size:12px;opacity:0.6;")}>{prompt}</span>
+      <span style={css("font-size:12px;opacity:0.7;")}>{prompt}</span>
       <input
         type="email"
         className="input"

@@ -21,7 +21,7 @@ export default function AdCard({ ad, interactive = true, onClick }: { ad: AdCard
   const external = isExternal(ad.destinationUrl);
   const body: ReactNode = (
     <>
-      <div style={{ fontSize: 10, letterSpacing: "0.12em", opacity: 0.55, marginBottom: 8 }}>{adTag(ad.kind)}</div>
+      <div style={{ fontSize: 10, letterSpacing: "0.12em", opacity:0.68, marginBottom: 8 }}>{adTag(ad.kind)}</div>
       <div style={{ display: "flex", gap: 16, alignItems: "stretch", flexDirection: ad.portrait ? "row" : "column" }}>
         {ad.imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element

@@ -126,7 +126,7 @@ export default function ResearchProfilesManager({ initial }: { initial: Research
 
   return (
     <div style={css("max-width:720px;display:grid;gap:var(--space-4);")}>
-      {rows.length === 0 && <p style={css("font-size:14px;opacity:0.6;margin:0;")}>No research profile links yet. Add your Google Scholar, ResearchGate, Academia.edu or ORCID profile below.</p>}
+      {rows.length === 0 && <p style={css("font-size:14px;opacity:0.7;margin:0;")}>No research profile links yet. Add your Google Scholar, ResearchGate, Academia.edu or ORCID profile below.</p>}
       {rows.map((r, i) => (
         <Row
           key={r.key}

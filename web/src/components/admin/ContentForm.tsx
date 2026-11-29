@@ -192,7 +192,7 @@ export default function ContentForm({
         <div className="field" style={css("margin-bottom:var(--space-4);")}>
           <label htmlFor="cf-when">Publish on (your local time) *</label>
           <input id="cf-when" className="input" type="datetime-local" value={toLocalInput(values.published_at)} onChange={(e) => set("published_at", e.target.value ? new Date(e.target.value).toISOString() : null)} />
-          <span style={css("font-size:12px;opacity:0.65;")}>The article goes live automatically at this time. Until then it is not public.</span>
+          <span style={css("font-size:12px;opacity:0.72;")}>The article goes live automatically at this time. Until then it is not public.</span>
         </div>
       )}
 
@@ -203,7 +203,7 @@ export default function ContentForm({
       </div>
 
       <div style={css("border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-4);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>CONTENT TYPE</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>CONTENT TYPE</div>
         <div role="radiogroup" aria-label="Content type" style={css("display:grid;gap:var(--space-2);margin-bottom:var(--space-3);")}>
           <label className="radio" style={css("margin:0;")}>
             <input type="radio" name="content-kind" checked={kindChosen && !values.in_blog} onChange={() => { setKindChosen(true); set("in_blog", false); }} style={{ position: "static", width: "auto", height: "auto", opacity: 1 }} />
@@ -243,7 +243,7 @@ export default function ContentForm({
       </div>
 
       <div style={css("border:1px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-4);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>EDITORIAL INTEGRITY</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>EDITORIAL INTEGRITY</div>
         <div className="field" style={css("margin-bottom:var(--space-3);")}>
           <label>Label (shown on the piece)</label>
           <select className="input" value={values.editorial_label ?? ""} onChange={(e) => set("editorial_label", e.target.value)}>
@@ -350,7 +350,7 @@ export default function ContentForm({
         )}
       </div>
 
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin:var(--space-6) 0 var(--space-3);")}>SEO</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin:var(--space-6) 0 var(--space-3);")}>SEO</div>
       <div className="field" style={css("margin-bottom:var(--space-4);")}>
         <label>SEO title (optional — falls back to Title)</label>
         <input className="input" value={values.seo_title} onChange={(e) => set("seo_title", e.target.value)} />

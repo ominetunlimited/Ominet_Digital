@@ -112,16 +112,16 @@ export default async function BookDetailPage({ params }: { params: Promise<{ slu
           )}
         </div>
         <div style={css("flex:2 1 380px;")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>{book.kind.toUpperCase()}</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>{book.kind.toUpperCase()}</div>
           <h1 style={css("font-family:var(--font-heading);font-size:48px;margin:0 0 var(--space-2);")}>{book.title}</h1>
-          <div style={css("font-size:15px;opacity:0.65;margin-bottom:var(--space-4);display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;")}><span>Omini Nfawa &middot; {book.year}{book.pages ? ` · ${book.pages}` : ""}</span><ReadTracker kind="books" slug={book.slug} /></div>
+          <div style={css("font-size:15px;opacity:0.72;margin-bottom:var(--space-4);display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;")}><span>Omini Nfawa &middot; {book.year}{book.pages ? ` · ${book.pages}` : ""}</span><ReadTracker kind="books" slug={book.slug} /></div>
           <p style={css("font-size:17px;line-height:1.7;opacity:0.8;max-width:56ch;margin:0 0 var(--space-4);")}>{truncate(book.excerpt, 320)}</p>
 
           {book.id && delivery && <BookAccess bookId={book.id} delivery={delivery} owned={owned} signedIn={Boolean(user)} />}
 
           {book.purchaseLinks.length > 0 && (
             <div style={css("margin-bottom:var(--space-6);")}>
-              <div style={css("font-size:12px;letter-spacing:0.08em;opacity:0.55;margin-bottom:var(--space-2);")}>{delivery ? "ALSO AVAILABLE FROM" : "WHERE TO BUY"}</div>
+              <div style={css("font-size:12px;letter-spacing:0.08em;opacity:0.68;margin-bottom:var(--space-2);")}>{delivery ? "ALSO AVAILABLE FROM" : "WHERE TO BUY"}</div>
               <div style={css("display:flex;gap:var(--space-3);flex-wrap:wrap;")}>
                 {book.purchaseLinks.map((link, i) => (
                   <TrackedLink
@@ -138,7 +138,7 @@ export default async function BookDetailPage({ params }: { params: Promise<{ slu
                 ))}
               </div>
               {book.formats.length > 0 && (
-                <div style={css("font-size:12px;opacity:0.5;margin-top:var(--space-2);")}>{book.formats.join(" · ")} &mdash; formats vary by retailer.</div>
+                <div style={css("font-size:12px;opacity:0.68;margin-top:var(--space-2);")}>{book.formats.join(" · ")} &mdash; formats vary by retailer.</div>
               )}
             </div>
           )}
@@ -153,7 +153,7 @@ export default async function BookDetailPage({ params }: { params: Promise<{ slu
 
       {book.excerpt && (
         <section style={css("max-width:720px;margin:0 auto;padding:var(--space-8) var(--space-6) 0;")}>
-          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>EXCERPT</div>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>EXCERPT</div>
           <div style={css("font-size:18px;line-height:1.8;margin-bottom:var(--space-8);")}>
             {book.excerpt.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}
           </div>
@@ -163,12 +163,12 @@ export default async function BookDetailPage({ params }: { params: Promise<{ slu
       <section style={css("max-width:720px;margin:0 auto;padding:var(--space-8) var(--space-6);")}>
         {book.authorNote && (
           <>
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>AUTHOR&apos;S NOTE</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>AUTHOR&apos;S NOTE</div>
             <RichText html={book.authorNote} style={css("font-size:16px;line-height:1.75;opacity:0.8;margin-bottom:var(--space-8);")} />
           </>
         )}
 
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>MORE WRITING</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>MORE WRITING</div>
         <Link href="/articles">Browse all writing &rarr;</Link>
 
         {book.id && (
@@ -181,7 +181,7 @@ export default async function BookDetailPage({ params }: { params: Promise<{ slu
               currentPath={currentPath}
             />
             <div className="hr" style={css("margin:var(--space-6) 0;")} />
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>RATINGS &amp; REVIEWS</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>RATINGS &amp; REVIEWS</div>
             <ReviewSection
               target={{ bookId: book.id }}
               average={reviewSummary.average}
@@ -193,7 +193,7 @@ export default async function BookDetailPage({ params }: { params: Promise<{ slu
               requireSignIn={commentSettings.requireSignIn}
             />
             <div className="hr" style={css("margin:var(--space-6) 0;")} />
-            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>COMMENTS</div>
+            <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>COMMENTS</div>
             <CommentSection target={{ bookId: book.id }} comments={engagement.comments} signedIn={Boolean(user)} currentPath={currentPath} requireSignIn={commentSettings.requireSignIn} />
           </>
         )}

@@ -10,7 +10,7 @@ const fmtMoney = formatMoney;
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="card" style={css("padding:var(--space-4);")}>
-      <div style={css("font-size:11px;letter-spacing:0.08em;opacity:0.55;margin-bottom:var(--space-2);")}>{label.toUpperCase()}</div>
+      <div style={css("font-size:11px;letter-spacing:0.08em;opacity:0.68;margin-bottom:var(--space-2);")}>{label.toUpperCase()}</div>
       <div style={css("font-family:var(--font-heading);font-size:28px;")}>{value}</div>
     </div>
   );
@@ -19,7 +19,7 @@ function Stat({ label, value }: { label: string; value: string | number }) {
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="card" style={css("padding:var(--space-4);")}>
-      <div style={css("font-size:11px;letter-spacing:0.08em;opacity:0.55;margin-bottom:var(--space-3);")}>{title.toUpperCase()}</div>
+      <div style={css("font-size:11px;letter-spacing:0.08em;opacity:0.68;margin-bottom:var(--space-3);")}>{title.toUpperCase()}</div>
       {children}
     </div>
   );
@@ -31,7 +31,7 @@ function BarRow({ label, count, max }: { label: string; count: number; max: numb
     <div style={css("margin-bottom:var(--space-2);")}>
       <div style={css("display:flex;justify-content:space-between;font-size:13px;margin-bottom:2px;")}>
         <span style={css("overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%;")}>{label}</span>
-        <span style={css("opacity:0.6;")}>{count}</span>
+        <span style={css("opacity:0.7;")}>{count}</span>
       </div>
       <div style={css("height:6px;border-radius:3px;background:var(--color-divider);overflow:hidden;")}>
         <div style={css(`height:100%;width:${pct}%;background:var(--om-coral);`)} />
@@ -73,7 +73,7 @@ export default async function AdminAnalyticsPage({
           ))}
         </div>
       </div>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-6);")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-6);")}>
         {label} &middot; {new Date(since).toLocaleDateString()} – {new Date(until).toLocaleDateString()} &middot; based on {summary.eventRowsSampled.toLocaleString()} logged events. First-party [...]
       </p>
 
@@ -90,7 +90,7 @@ export default async function AdminAnalyticsPage({
       <div style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4);margin-bottom:var(--space-4);")}>
         <Panel title="Top pages">
           {summary.siteActivity.topPages.length === 0 ? (
-            <p style={css("font-size:13px;opacity:0.5;")}>No page views logged in this range.</p>
+            <p style={css("font-size:13px;opacity:0.68;")}>No page views logged in this range.</p>
           ) : (
             summary.siteActivity.topPages.map((p) => <BarRow key={p.path} label={p.path} count={p.views} max={maxPage} />)
           )}
@@ -98,7 +98,7 @@ export default async function AdminAnalyticsPage({
 
         <Panel title="Views by section">
           {summary.contentViews.length === 0 ? (
-            <p style={css("font-size:13px;opacity:0.5;")}>No data yet.</p>
+            <p style={css("font-size:13px;opacity:0.68;")}>No data yet.</p>
           ) : (
             summary.contentViews.map((s) => <BarRow key={s.section} label={s.section} count={s.views} max={maxSection} />)
           )}
@@ -106,7 +106,7 @@ export default async function AdminAnalyticsPage({
 
         <Panel title="Referrers">
           {summary.referrers.length === 0 ? (
-            <p style={css("font-size:13px;opacity:0.5;")}>No external referrers captured — mostly direct traffic, or none yet.</p>
+            <p style={css("font-size:13px;opacity:0.68;")}>No external referrers captured — mostly direct traffic, or none yet.</p>
           ) : (
             summary.referrers.map((r) => <BarRow key={r.host} label={r.host} count={r.count} max={maxReferrer} />)
           )}
@@ -117,7 +117,7 @@ export default async function AdminAnalyticsPage({
             {summary.search.totalSearches} searches &middot; {summary.search.zeroResultCount} returned nothing
           </div>
           {summary.search.topTerms.length === 0 ? (
-            <p style={css("font-size:13px;opacity:0.5;")}>No searches logged in this range.</p>
+            <p style={css("font-size:13px;opacity:0.68;")}>No searches logged in this range.</p>
           ) : (
             summary.search.topTerms.map((t) => <BarRow key={t.term} label={t.term} count={t.count} max={maxTerm} />)
           )}
@@ -125,7 +125,7 @@ export default async function AdminAnalyticsPage({
 
         <Panel title="Top downloads">
           {summary.downloads.topFiles.length === 0 ? (
-            <p style={css("font-size:13px;opacity:0.5;")}>No file downloads logged in this range.</p>
+            <p style={css("font-size:13px;opacity:0.68;")}>No file downloads logged in this range.</p>
           ) : (
             summary.downloads.topFiles.map((d) => <BarRow key={d.fileName} label={d.fileName} count={d.count} max={maxDownload} />)
           )}
@@ -133,7 +133,7 @@ export default async function AdminAnalyticsPage({
 
         <Panel title="Purchase-link clicks">
           {summary.purchaseLinkClicks.length === 0 ? (
-            <p style={css("font-size:13px;opacity:0.5;")}>No Selar/Amazon/Google Books/affiliate clicks logged yet.</p>
+            <p style={css("font-size:13px;opacity:0.68;")}>No Selar/Amazon/Google Books/affiliate clicks logged yet.</p>
           ) : (
             <table className="table" style={css("width:100%;")}>
               <thead><tr><th>Platform</th><th>Clicks</th></tr></thead>
@@ -148,7 +148,7 @@ export default async function AdminAnalyticsPage({
 
         <Panel title="Shares by platform">
           {summary.engagement.sharesByPlatform.length === 0 ? (
-            <p style={css("font-size:13px;opacity:0.5;")}>No shares logged in this range.</p>
+            <p style={css("font-size:13px;opacity:0.68;")}>No shares logged in this range.</p>
           ) : (
             <table className="table" style={css("width:100%;")}>
               <thead><tr><th>Platform</th><th>Shares</th></tr></thead>
@@ -167,7 +167,7 @@ export default async function AdminAnalyticsPage({
             {" "}&middot; avg order {fmtMoney(summary.commerce.averageOrderValueCents, summary.commerce.currency)}
           </div>
           {Object.keys(summary.commerce.statusCounts).length === 0 ? (
-            <p style={css("font-size:13px;opacity:0.5;")}>No orders in this range.</p>
+            <p style={css("font-size:13px;opacity:0.68;")}>No orders in this range.</p>
           ) : (
             <table className="table" style={css("width:100%;")}>
               <thead><tr><th>Status</th><th>Count</th></tr></thead>

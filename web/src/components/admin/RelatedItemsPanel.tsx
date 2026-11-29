@@ -79,14 +79,14 @@ export default function RelatedItemsPanel({ sourceType, sourceId }: { sourceType
 
   return (
     <div style={css("margin-bottom:var(--space-6);")}>
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>RELATED</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>RELATED</div>
       <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-3);")}>
         Link this to other articles, books or services. Shown as a &ldquo;Related&rdquo; section on both pages &mdash; adding it here also adds this item to
         the other one&apos;s Related list.
       </p>
 
       {!sourceId ? (
-        <p style={css("font-size:13px;opacity:0.6;")}>Save this item first, then you can relate it to others.</p>
+        <p style={css("font-size:13px;opacity:0.7;")}>Save this item first, then you can relate it to others.</p>
       ) : (
         <>
           {loaded && items.length > 0 && (
@@ -94,14 +94,14 @@ export default function RelatedItemsPanel({ sourceType, sourceId }: { sourceType
               {items.map((row) => (
                 <div key={row.relationId || `${row.type}:${row.id}`} style={css("display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);border:1px solid var(--color-divider);border-radius:var(--radius-md);")}>
                   <span style={css("font-size:13px;")}>
-                    <span style={css("opacity:0.5;")}>{NOUN[row.type]}</span> &middot; {row.title}
+                    <span style={css("opacity:0.68;")}>{NOUN[row.type]}</span> &middot; {row.title}
                   </span>
                   <button type="button" className="btn btn-ghost" style={css("color:var(--om-coral);")} disabled={!row.relationId} onClick={() => remove(row)}>Remove</button>
                 </div>
               ))}
             </div>
           )}
-          {loaded && items.length === 0 && <p style={css("font-size:13px;opacity:0.6;margin-bottom:var(--space-3);")}>Nothing related yet.</p>}
+          {loaded && items.length === 0 && <p style={css("font-size:13px;opacity:0.7;margin-bottom:var(--space-3);")}>Nothing related yet.</p>}
 
           <input
             className="input"
@@ -122,7 +122,7 @@ export default function RelatedItemsPanel({ sourceType, sourceId }: { sourceType
                   onClick={() => add(r)}
                 >
                   <span>{r.title}</span>
-                  <span style={css("opacity:0.6;font-size:12px;")}>{r.subtitle} &middot; Add</span>
+                  <span style={css("opacity:0.7;font-size:12px;")}>{r.subtitle} &middot; Add</span>
                 </button>
               ))}
             </div>

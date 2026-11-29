@@ -25,7 +25,7 @@ export default function NewsletterComposer({ subscriberCount }: { subscriberCoun
 
   return (
     <div style={css("max-width:720px;margin-bottom:var(--space-8);")}>
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>COMPOSE</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>COMPOSE</div>
       <div className="field" style={css("margin-bottom:var(--space-4);")}>
         <label>Subject</label>
         <input className="input" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="What's new at Ominet Digital" />

@@ -74,7 +74,7 @@ export default async function ArticlesPage({
       </svg>
 
       <section style={css("padding:var(--space-8) var(--space-6) var(--space-6);")}>
-        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>ARCHIVE</div>
+        <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>ARCHIVE</div>
         <h1 style={css("font-family:var(--font-heading);font-size:56px;margin:0;")}>Articles</h1>
       </section>
 
@@ -93,7 +93,7 @@ export default async function ArticlesPage({
             </Link>
           ))}
         </div>
-        <div style={css("font-size:13px;opacity:0.6;display:flex;gap:var(--space-2);align-items:center;")}>
+        <div style={css("font-size:13px;opacity:0.7;display:flex;gap:var(--space-2);align-items:center;")}>
           <span>Sort:</span>
           {SORTS.map((s, i) => (
             <span key={s.value} style={css("display:flex;gap:var(--space-2);align-items:center;")}>
@@ -110,7 +110,7 @@ export default async function ArticlesPage({
 
       {articles.length === 0 && (
         <section style={css("padding:var(--space-8) var(--space-6);")}>
-          <p style={css("opacity:0.6;")}>Nothing here yet for that filter.</p>
+          <p style={css("opacity:0.7;")}>Nothing here yet for that filter.</p>
         </section>
       )}
 

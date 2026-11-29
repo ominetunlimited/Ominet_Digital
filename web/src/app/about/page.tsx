@@ -37,7 +37,7 @@ export default async function AboutPage() {
     await getOrganizationSchema(identity.siteName, identity.logoUrl || undefined),
     breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About Ominet Digital", path: "/about" }]),
   ]);
-  const label = css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);");
+  const label = css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);");
   const h2 = css("font-family:var(--font-heading);font-size:clamp(26px,3.6vw,34px);margin:0 0 var(--space-4);");
   const body = css("font-size:16px;line-height:1.75;opacity:0.85;max-width:64ch;margin:0 0 var(--space-3);");
   return (
@@ -97,7 +97,7 @@ export default async function AboutPage() {
         <ol style={css("display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4);list-style:none;margin:0;padding:0;")}>
           {STEPS.map((s, i) => (
             <li key={s.title}>
-              <div style={css("font-size:12px;letter-spacing:0.1em;color:var(--om-azure);font-weight:600;margin-bottom:var(--space-1);")}>STEP {i + 1}</div>
+              <div style={css("font-size:12px;letter-spacing:0.1em;color:var(--om-link);font-weight:600;margin-bottom:var(--space-1);")}>STEP {i + 1}</div>
               <div style={css("font-family:var(--font-heading);font-size:19px;margin-bottom:var(--space-1);")}>{s.title}</div>
               <p style={css("font-size:15px;line-height:1.65;opacity:0.8;margin:0;")}>{s.text}</p>
             </li>

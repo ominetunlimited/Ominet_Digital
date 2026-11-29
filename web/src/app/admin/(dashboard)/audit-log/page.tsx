@@ -48,7 +48,7 @@ export default async function AuditLogPage({ searchParams }: { searchParams: Pro
   return (
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Audit log</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-4);max-width:64ch;")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-4);max-width:64ch;")}>
         Who changed what, and when (times are UTC). Entries can&apos;t be edited or deleted. Passwords, payment details, customer details and the text of your writing are never recorded — only which fields changed.
       </p>
 
@@ -67,21 +67,21 @@ export default async function AuditLogPage({ searchParams }: { searchParams: Pro
       ) : error ? (
         <p style={css("font-size:14px;color:var(--om-coral);")}>Couldn&apos;t load the log: {error.message}</p>
       ) : rows.length === 0 ? (
-        <p style={css("font-size:14px;opacity:0.6;")}>No entries {area || q ? "match these filters" : "yet"}.</p>
+        <p style={css("font-size:14px;opacity:0.7;")}>No entries {area || q ? "match these filters" : "yet"}.</p>
       ) : (
         <div style={css("display:grid;gap:var(--space-2);")}>
           {rows.map((r) => {
             const d = describeAuditEntry(r);
             return (
               <div key={r.id} className="card" style={css(`gap:4px;padding:var(--space-3) var(--space-4);${d.warn ? "border-color:var(--om-coral);" : ""}`)}>
-                <div style={css("display:flex;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;font-size:12px;opacity:0.6;")}>
+                <div style={css("display:flex;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;font-size:12px;opacity:0.7;")}>
                   <span>{fmt.format(new Date(r.created_at))}</span>
                   <span>{AREAS[r.entity_type] ?? r.entity_type}</span>
                 </div>
                 <div style={css("font-size:14px;overflow-wrap:anywhere;")}>
                   <strong>{d.who}</strong> {d.what}
                 </div>
-                {d.details && <div style={css("font-size:12px;opacity:0.65;overflow-wrap:anywhere;")}>{d.details}</div>}
+                {d.details && <div style={css("font-size:12px;opacity:0.72;overflow-wrap:anywhere;")}>{d.details}</div>}
               </div>
             );
           })}
@@ -91,7 +91,7 @@ export default async function AuditLogPage({ searchParams }: { searchParams: Pro
       {totalPages > 1 && (
         <div style={css("display:flex;gap:var(--space-3);align-items:center;margin-top:var(--space-4);font-size:13px;")}>
           {page > 1 ? <Link href={link(page - 1)}>← Newer</Link> : <span style={css("opacity:0.4;")}>← Newer</span>}
-          <span style={css("opacity:0.6;")}>Page {page} of {totalPages} · {count} entries</span>
+          <span style={css("opacity:0.7;")}>Page {page} of {totalPages} · {count} entries</span>
           {page < totalPages ? <Link href={link(page + 1)}>Older →</Link> : <span style={css("opacity:0.4;")}>Older →</span>}
         </div>
       )}

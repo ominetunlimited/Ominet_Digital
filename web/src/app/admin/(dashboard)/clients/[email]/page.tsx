@@ -20,7 +20,7 @@ export default async function ClientPage({ params }: { params: Promise<{ email: 
     supabase!.from("booking_payments").select("id,amount_cents,currency,kind,paid_on,status").in("booking_id", ids).order("paid_on", { ascending: false }),
     supabase!.from("email_log").select("id,kind,subject,status,delivery_status,created_at").in("booking_id", ids).order("created_at", { ascending: false }).limit(15),
   ]);
-  const h = css("font-size:11px;opacity:0.5;letter-spacing:0.08em;margin:var(--space-4) 0 var(--space-2);");
+  const h = css("font-size:11px;opacity:0.68;letter-spacing:0.08em;margin:var(--space-4) 0 var(--space-2);");
   return (
     <div style={css("max-width:900px;")}>
       <p style={css("margin:0 0 var(--space-2);font-size:13px;")}><Link href="/admin/clients">&larr; All clients</Link></p>
@@ -37,17 +37,17 @@ export default async function ClientPage({ params }: { params: Promise<{ email: 
       ))}
 
       <div style={h}>DOCUMENTS</div>
-      {(docs ?? []).length === 0 ? <p style={css("font-size:13px;opacity:0.6;")}>None yet.</p> : (docs ?? []).map((d) => (
+      {(docs ?? []).length === 0 ? <p style={css("font-size:13px;opacity:0.7;")}>None yet.</p> : (docs ?? []).map((d) => (
         <div key={d.id} style={css("font-size:13px;padding:3px 0;")}><Link href={`/admin/documents/${d.id}`}>{d.number}</Link> · {DOC_LABEL[d.kind as DocKind]} · {d.status}</div>
       ))}
 
       <div style={h}>PAYMENTS</div>
-      {(pays ?? []).length === 0 ? <p style={css("font-size:13px;opacity:0.6;")}>None recorded.</p> : (pays ?? []).map((p) => (
-        <div key={p.id} style={css("font-size:13px;padding:3px 0;" + (p.status === "voided" ? "opacity:0.5;text-decoration:line-through;" : ""))}>{p.paid_on} · {formatMoney(Number(p.amount_cents), p.currency)} · {p.kind}</div>
+      {(pays ?? []).length === 0 ? <p style={css("font-size:13px;opacity:0.7;")}>None recorded.</p> : (pays ?? []).map((p) => (
+        <div key={p.id} style={css("font-size:13px;padding:3px 0;" + (p.status === "voided" ? "opacity:0.68;text-decoration:line-through;" : ""))}>{p.paid_on} · {formatMoney(Number(p.amount_cents), p.currency)} · {p.kind}</div>
       ))}
 
       <div style={h}>RECENT EMAILS</div>
-      {(mails ?? []).length === 0 ? <p style={css("font-size:13px;opacity:0.6;")}>None logged.</p> : (mails ?? []).map((m) => (
+      {(mails ?? []).length === 0 ? <p style={css("font-size:13px;opacity:0.7;")}>None logged.</p> : (mails ?? []).map((m) => (
         <div key={m.id} style={css("font-size:13px;padding:3px 0;")}>{new Date(m.created_at).toLocaleDateString()} · {m.subject} · {m.delivery_status ?? m.status}</div>
       ))}
     </div>

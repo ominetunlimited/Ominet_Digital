@@ -208,7 +208,7 @@ export default function RowActions({
                   {info.shortUrl ? <>Short link: <strong>{info.shortUrl}</strong></> : <>Link: <strong>{info.url}</strong> (the short link could not be made, so the full address is used)</>}
                 </p>
                 <ShareBar url={info.url} shortUrl={info.shortUrl} title={info.title} excerpt={info.excerpt} quiet />
-                <p style={css("font-size:12px;opacity:0.65;line-height:1.6;margin:var(--space-3) 0 0;")}>
+                <p style={css("font-size:12px;opacity:0.72;line-height:1.6;margin:var(--space-3) 0 0;")}>
                   WhatsApp, X and Threads open with the post already written. Facebook and LinkedIn build their own preview from the page. Instagram and TikTok cannot be pre-filled, so those buttons copy a caption for you to paste.
                 </p>
               </>

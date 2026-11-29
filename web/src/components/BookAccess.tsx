@@ -35,7 +35,7 @@ export default function BookAccess({
 
   return (
     <div style={css("margin-bottom:var(--space-6);")}>
-      <div style={css("font-size:12px;letter-spacing:0.08em;opacity:0.55;margin-bottom:var(--space-2);")}>{label}</div>
+      <div style={css("font-size:12px;letter-spacing:0.08em;opacity:0.68;margin-bottom:var(--space-2);")}>{label}</div>
 
       {canDownload ? (
         <>
@@ -52,7 +52,7 @@ export default function BookAccess({
             ))}
           </div>
           {!free && (
-            <div style={css("font-size:12px;opacity:0.55;margin-top:var(--space-2);")}>
+            <div style={css("font-size:12px;opacity:0.68;margin-top:var(--space-2);")}>
               Downloads work in this browser{signedIn ? " and on your account" : ""}. Keep your receipt page bookmarked to download again from another device.
             </div>
           )}
@@ -61,7 +61,7 @@ export default function BookAccess({
         <div style={css("max-width:320px;")}>
           <div style={css("font-family:var(--font-heading);font-size:24px;margin-bottom:var(--space-2);")}>{formatMoney(delivery.priceCents, delivery.currency)}</div>
           <ProductBuyButton bookId={bookId} label={`Buy · ${formatMoney(delivery.priceCents, delivery.currency)}`} variant="primary" signedIn={signedIn} />
-          <div style={css("font-size:12px;opacity:0.55;margin-top:var(--space-2);")}>
+          <div style={css("font-size:12px;opacity:0.68;margin-top:var(--space-2);")}>
             {delivery.files.map((f) => FORMAT_LABEL[f.format] ?? f.format).join(" · ")} — no account needed. Paid securely through Paystack.
           </div>
         </div>

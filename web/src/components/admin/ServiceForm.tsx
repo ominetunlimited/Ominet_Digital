@@ -202,7 +202,7 @@ export default function ServiceForm({ initial }: { initial?: Partial<ServiceInpu
         </div>
       </div>
 
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin:var(--space-6) 0 var(--space-3);")}>FAQ</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin:var(--space-6) 0 var(--space-3);")}>FAQ</div>
       <div style={css("display:grid;gap:var(--space-3);margin-bottom:var(--space-3);")}>
         {values.faq.map((f, i) => (
           <div key={i} className="card" style={css("gap:var(--space-2);")}>
@@ -223,7 +223,7 @@ export default function ServiceForm({ initial }: { initial?: Partial<ServiceInpu
         Featured on Services page
       </label>
 
-      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>SEO</div>
+      <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>SEO</div>
       <div className="field" style={css("margin-bottom:var(--space-4);")}>
         <label>SEO title (optional — falls back to service name)</label>
         <input className="input" value={values.seo_title} onChange={(e) => set("seo_title", e.target.value)} />

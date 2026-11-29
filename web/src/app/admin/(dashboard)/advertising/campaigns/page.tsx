@@ -11,7 +11,7 @@ export default async function AdminCampaignsPage() {
   return (
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Campaigns</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-4);max-width:64ch;")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-4);max-width:64ch;")}>
         A campaign is one engagement with an advertiser — its dates, agreed fee and on/off switch. Pausing or ending a campaign takes all of its ads off the site at once.
       </p>
       <AdvertisingNav active="campaigns" />

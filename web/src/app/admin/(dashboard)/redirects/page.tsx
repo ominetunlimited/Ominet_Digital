@@ -29,7 +29,7 @@ export default async function AdminRedirectsPage() {
   return (
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Redirects</h1>
-      <p style={css("font-size:13px;opacity:0.6;margin:0 0 var(--space-6);max-width:64ch;")}>
+      <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-6);max-width:64ch;")}>
         Send an old address (from a previous Blogger or WordPress site, or a page you&apos;ve since renamed) to its new one here.
         A redirect only ever takes effect for an address that isn&apos;t already a real page on this site — it can never override a working page.
       </p>
