@@ -45,9 +45,55 @@ export function WhatsAppIcon({ size = 16 }: { size?: number }) {
   );
 }
 
+// Simple original glyphs for the community channels (a speech bubble, a branching node, a handset bubble, a paper plane).
+// They are deliberately generic; swap in the official brand artwork if you hold the right to use it.
+export function DiscordIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 6.5C7.5 4.8 9.6 4.2 12 4.2s4.5.6 7 2.3c1.6 3 2.4 6 2.2 9.4-1.6 1.2-3.2 1.9-4.9 2.4l-1-1.700M5 6.500C3.400 9.5 2.600 12.5 2.800 15.9c1.600 1.200 3.2 1.9 4.9 2.4l1-1.700M8 16.200c2.600.8 5.400.8 8 0" />
+      <circle cx="9" cy="11.500" r="1.200" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="11.500" r="1.200" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function GitHubIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="9" cy="8.500" r="1.500" />
+      <circle cx="9" cy="15.500" r="1.500" />
+      <circle cx="15.500" cy="10" r="1.500" />
+      <path d="M9 10v4M9 13c0-2 3.500-1.500 5-2.500" />
+    </svg>
+  );
+}
+
+export function WhatsAppChannelIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 21l1.600-4.800A9 9 0 1 1 8 19.5L3 21z" />
+      <path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.500-2-1-1 .8c-1-.4-2-1.400-2.4-2.4l.8-1-1-2L9 8.500z" />
+    </svg>
+  );
+}
+
+export function TelegramChannelIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21.500 3.500L2.500 11l6 2.200 2.300 6.800 3.2-4 4.600 3.400L21.500 3.500z" />
+      <path d="M8.500 13.2l8-6" />
+    </svg>
+  );
+}
+
 export const SOCIAL_ICONS = {
   facebook: FacebookIcon,
   instagram: InstagramIcon,
   x: XIcon,
   linkedin: LinkedInIcon,
+  discord: DiscordIcon,
+  github: GitHubIcon,
+  whatsapp_channel: WhatsAppChannelIcon,
+  telegram_channel: TelegramChannelIcon,
 } as const;
