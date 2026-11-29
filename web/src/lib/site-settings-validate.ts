@@ -25,10 +25,15 @@ export type SiteSettings = {
 };
 
 // Desktop side panels on reading pages. Each side is an ordered list; the admin can switch items off and reorder them.
-export const RAIL_WIDGETS = ["ad", "latest", "trending", "archive", "categories"] as const;
+export const RAIL_WIDGETS = ["ad", "promo", "books", "follow", "latest", "trending", "archive", "categories"] as const;
 export type RailWidgetType = (typeof RAIL_WIDGETS)[number];
 export type RailWidget = { type: RailWidgetType; enabled: boolean; count: number };
-export type RailsSettings = { enabled: boolean; left: RailWidget[]; right: RailWidget[]; onBlog: boolean; onArticles: boolean };
+// Cards you place yourself: your own books, affiliate items, sponsored adverts, or your own offers.
+export const PROMO_KINDS = ["book", "affiliate", "advert", "offer"] as const;
+export type PromoKind = (typeof PROMO_KINDS)[number];
+export type PromoSide = "left" | "right" | "both";
+export type PromoCard = { id: string; kind: PromoKind; title: string; text: string; imageUrl: string; url: string; cta: string; side: PromoSide; enabled: boolean; startsOn: string; endsOn: string };
+export type RailsSettings = { enabled: boolean; left: RailWidget[]; right: RailWidget[]; onBlog: boolean; onArticles: boolean; promos: PromoCard[] };
 
 export type SectionName = keyof SiteSettings;
 export const SECTION_KEYS: Record<SectionName, string> = {
@@ -117,6 +122,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     onArticles: true,
     left: [{ type: "ad", enabled: true, count: 1 }, { type: "archive", enabled: true, count: 8 }, { type: "categories", enabled: true, count: 8 }],
     right: [{ type: "latest", enabled: true, count: 5 }, { type: "trending", enabled: true, count: 5 }, { type: "ad", enabled: true, count: 1 }],
+    promos: [],
   },
 };
 
@@ -289,9 +295,45 @@ function cleanWidgets(input: unknown): RailWidget[] {
   return out;
 }
 
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function cleanPromos(input: unknown): Result<PromoCard[]> {
+  if (!Array.isArray(input)) return { ok: true, value: [] };
+  const out: PromoCard[] = [];
+  const ids = new Set<string>();
+  for (const [i, raw] of input.slice(0, 24).entries()) {
+    const o = (raw ?? {}) as Record<string, unknown>;
+    const kind = PROMO_KINDS.find((k) => k === o.kind) ?? "offer";
+    const title = str(o.title, 80);
+    const name = title || `Card ${i + 1}`;
+    if (!title) return { ok: false, error: `${name}: add a title.` };
+    const text = str(o.text, 220);
+    const cta = str(o.cta, 30);
+    const side: PromoSide = o.side === "left" || o.side === "right" ? o.side : "both";
+    const img = validateImageUrl(str(o.imageUrl, 500));
+    if (!img.ok) return { ok: false, error: `${name}: picture: ${img.error}` };
+    const urlText = str(o.url, 500);
+    const dest = validateDestination(urlText);
+    if (!dest.ok) return { ok: false, error: `${name}: ${dest.error}` };
+    // Affiliate links and adverts leave the site, so they must be full https addresses.
+    if ((kind === "affiliate" || kind === "advert") && dest.url.startsWith("/")) return { ok: false, error: `${name}: an affiliate or advert link must be the full https:// address.` };
+    const startsOn = str(o.startsOn, 10);
+    const endsOn = str(o.endsOn, 10);
+    if ((startsOn && !DAY_RE.test(startsOn)) || (endsOn && !DAY_RE.test(endsOn))) return { ok: false, error: `${name}: dates must look like 2026-12-31.` };
+    if (startsOn && endsOn && endsOn < startsOn) return { ok: false, error: `${name}: the end date is before the start date.` };
+    let id = str(o.id, 40).replace(/[^a-zA-Z0-9_-]/g, "") || `p${Date.now().toString(36)}${i}`;
+    while (ids.has(id)) id += "x";
+    ids.add(id);
+    out.push({ id, kind, title, text, imageUrl: img.url ?? "", url: dest.url, cta, side, enabled: Boolean(o.enabled), startsOn, endsOn });
+  }
+  return { ok: true, value: out };
+}
+
 export function validateRails(input: unknown): Result<SiteSettings["rails"]> {
   const o = (input ?? {}) as Record<string, unknown>;
-  return { ok: true, value: { enabled: Boolean(o.enabled), onBlog: Boolean(o.onBlog), onArticles: Boolean(o.onArticles), left: cleanWidgets(o.left), right: cleanWidgets(o.right) } };
+  const promos = cleanPromos(o.promos);
+  if (!promos.ok) return promos;
+  return { ok: true, value: { enabled: Boolean(o.enabled), onBlog: Boolean(o.onBlog), onArticles: Boolean(o.onArticles), left: cleanWidgets(o.left), right: cleanWidgets(o.right), promos: promos.value } };
 }
 
 /** Rows from the table -> full settings, falling back to defaults for anything missing or malformed. */

@@ -55,6 +55,7 @@ export async function saveSiteSettings(section: SectionName, data: unknown): Pro
   if (error) return { ok: false, error: error.message };
 
   revalidatePath("/admin/settings");
+  revalidatePath("/admin/side-panels");
   // Name, footer, social links and metadata appear on every page.
   revalidatePath("/", "layout");
   return { ok: true };

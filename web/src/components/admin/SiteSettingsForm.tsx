@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { css } from "@/lib/css";
 import { useAdminAction } from "@/lib/admin/useAdminAction";
@@ -7,7 +8,7 @@ import SaveButton from "@/components/admin/SaveButton";
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import RichTextEditor from "@/components/admin/RichTextEditor";
 import { saveSiteSettings } from "@/lib/admin/site-settings-actions";
-import { RAIL_WIDGETS, type RailWidget, type SectionName, type SiteSettings } from "@/lib/site-settings-validate";
+import { type SectionName, type SiteSettings } from "@/lib/site-settings-validate";
 
 function Section({ title, hint, section, data, children }: { title: string; hint: string; section: SectionName; data: unknown; children: ReactNode }) {
   const { busy, saved, error, run } = useAdminAction();
@@ -36,42 +37,6 @@ function Field({ label, children, hint }: { label: string; children: ReactNode; 
   );
 }
 
-const RAIL_NAMES: Record<RailWidget["type"], string> = { ad: "Advert", latest: "Latest posts", trending: "Trending (most read)", archive: "Archive by month (blog only)", categories: "Categories (blog only)" };
-
-// Every panel type is always listed, so an admin can switch a missing one on without it being lost.
-const withAllWidgets = (list: RailWidget[]): RailWidget[] => [...list, ...RAIL_WIDGETS.filter((t) => !list.some((w) => w.type === t)).map((type) => ({ type, enabled: false, count: 5 }))];
-
-function RailList({ title, items, onChange }: { title: string; items: RailWidget[]; onChange: (next: RailWidget[]) => void }) {
-  const move = (i: number, d: number) => {
-    const j = i + d;
-    if (j < 0 || j >= items.length) return;
-    const next = [...items];
-    [next[i], next[j]] = [next[j], next[i]];
-    onChange(next);
-  };
-  const set = (i: number, patch: Partial<RailWidget>) => onChange(items.map((w, k) => (k === i ? { ...w, ...patch } : w)));
-  return (
-    <div>
-      <div style={css("font-size:13px;font-weight:600;margin-bottom:var(--space-2);")}>{title}</div>
-      <ul style={css("list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2);")}>
-        {items.map((w, i) => (
-          <li key={w.type} style={css("display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;")}>
-            <label className="radio" style={css("flex:1 1 200px;")}>
-              <input type="checkbox" checked={w.enabled} onChange={(e) => set(i, { enabled: e.target.checked })} style={{ position: "static", width: "auto", height: "auto", opacity: 1 }} />
-              {RAIL_NAMES[w.type]}
-            </label>
-            {w.type !== "ad" && (
-              <input className="input" type="number" min={1} max={10} aria-label={`How many ${RAIL_NAMES[w.type]} to show`} value={w.count} onChange={(e) => set(i, { count: Number(e.target.value) })} style={{ width: 70 }} />
-            )}
-            <button type="button" className="btn btn-secondary" aria-label={`Move ${RAIL_NAMES[w.type]} up`} disabled={i === 0} onClick={() => move(i, -1)}>↑</button>
-            <button type="button" className="btn btn-secondary" aria-label={`Move ${RAIL_NAMES[w.type]} down`} disabled={i === items.length - 1} onClick={() => move(i, 1)}>↓</button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export default function SiteSettingsForm({ initial }: { initial: SiteSettings }) {
   const [identity, setIdentity] = useState(initial.identity);
   const [contact, setContact] = useState(initial.contact);
@@ -83,7 +48,6 @@ export default function SiteSettingsForm({ initial }: { initial: SiteSettings })
   const [ecosystem, setEcosystem] = useState(initial.ecosystem);
   const [comments, setComments] = useState(initial.comments);
   const [legal, setLegal] = useState(initial.legal);
-  const [rails, setRails] = useState(() => ({ ...initial.rails, left: withAllWidgets(initial.rails.left), right: withAllWidgets(initial.rails.right) }));
 
   return (
     <div style={css("max-width:720px;")}>
@@ -155,27 +119,10 @@ export default function SiteSettingsForm({ initial }: { initial: SiteSettings })
         )}
       </Section>
 
-      <Section title="Side panels" hint="Panels in the empty space on each side of blog posts and articles, on wide desktop screens only (1280 px and above). Phones and tablets are not affected." section="rails" data={rails}>
-        <label className="radio">
-          <input type="checkbox" checked={rails.enabled} onChange={(e) => setRails({ ...rails, enabled: e.target.checked })} style={{ position: "static", width: "auto", height: "auto", opacity: 1 }} />
-          Show side panels
-        </label>
-        <div style={css("display:flex;gap:var(--space-5);flex-wrap:wrap;")}>
-          <label className="radio">
-            <input type="checkbox" checked={rails.onBlog} onChange={(e) => setRails({ ...rails, onBlog: e.target.checked })} style={{ position: "static", width: "auto", height: "auto", opacity: 1 }} />
-            On blog posts
-          </label>
-          <label className="radio">
-            <input type="checkbox" checked={rails.onArticles} onChange={(e) => setRails({ ...rails, onArticles: e.target.checked })} style={{ position: "static", width: "auto", height: "auto", opacity: 1 }} />
-            On articles
-          </label>
-        </div>
-        <RailList title="Left side" items={rails.left} onChange={(left) => setRails({ ...rails, left })} />
-        <RailList title="Right side" items={rails.right} onChange={(right) => setRails({ ...rails, right })} />
-        <p style={css("font-size:12px;opacity:0.7;margin:0;")}>
-          Adverts appear only when the matching position (rail_left, rail_right) is switched on in Admin -&gt; Advertising. A panel with nothing to show is left out, so no empty boxes.
-        </p>
-      </Section>
+      <div className="card" style={css("gap:var(--space-2);margin-bottom:var(--space-4);")}>
+        <div style={css("font-family:var(--font-heading);font-size:18px;")}>Side panels</div>
+        <div style={css("font-size:13px;opacity:0.75;")}>Books, affiliate items, adverts, latest posts and more beside blog posts and articles now have their own page: <Link href="/admin/side-panels">Admin &rarr; Side panels</Link>.</div>
+      </div>
 
       <Section title="Comments" hint="Whether a reader needs an account to comment on an article or book." section="comments" data={comments}>
         <label className="radio">
