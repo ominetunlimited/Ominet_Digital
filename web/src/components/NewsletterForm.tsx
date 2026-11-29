@@ -27,6 +27,7 @@ export default function NewsletterForm({ onSuccess }: { onSuccess?: () => void }
         <>
           <input
             type="email"
+            aria-label="Email address"
             className="input"
             placeholder="you@email.com"
             value={email}

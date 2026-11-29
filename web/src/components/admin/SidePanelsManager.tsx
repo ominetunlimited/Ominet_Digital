@@ -11,7 +11,8 @@ import { RAIL_WIDGETS, PROMO_KINDS, type PromoCard, type PromoKind, type RailWid
 
 const RAIL_NAMES: Record<RailWidget["type"], string> = {
   promo: "Your cards (affiliate, adverts, offers, books you choose)",
-  books: "Your books (from Admin, Books)",
+  books: "Featured book (from Admin, Books; set Featured on the book)",
+  newsletter: "Newsletter signup (desktop only; phones already have one under the post)",
   follow: "Follow and join (Discord, GitHub, WhatsApp, Telegram and other channels)",
   ad: "Advert slot (from Admin, Advertising)",
   latest: "Latest posts",

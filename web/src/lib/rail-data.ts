@@ -44,12 +44,12 @@ export async function getCategories(count: number): Promise<RailLink[]> {
   return tree.filter((c) => !c.parentId && c.count > 0).slice(0, count).map((c) => ({ href: `/blog/category/${c.slug}`, label: c.name, meta: String(c.count) }));
 }
 
-export type RailBook = { href: string; title: string; coverUrl: string | null; kind: string | null };
+export type RailBook = { href: string; title: string; coverUrl: string | null; kind: string | null; excerpt: string | null };
 
 /** Published books, newest first, for the "Books" panel. Managed in Admin, Books. */
 export async function getRailBooks(count: number): Promise<RailBook[]> {
   const db = await createClient();
   if (!db) return [];
-  const { data } = await db.from("books").select("slug,title,cover_image_url,kind,featured,year").eq("status", "published").order("featured", { ascending: false }).order("year", { ascending: false }).limit(count);
-  return (data ?? []).filter((b) => b.slug && b.title).map((b) => ({ href: `/books/${b.slug}`, title: b.title as string, coverUrl: (b.cover_image_url as string) || null, kind: (b.kind as string) || null }));
+  const { data } = await db.from("books").select("slug,title,cover_image_url,kind,featured,year,excerpt").eq("status", "published").order("featured", { ascending: false }).order("year", { ascending: false }).limit(count);
+  return (data ?? []).filter((b) => b.slug && b.title).map((b) => ({ href: `/books/${b.slug}`, title: b.title as string, coverUrl: (b.cover_image_url as string) || null, kind: (b.kind as string) || null, excerpt: (b.excerpt as string) || null }));
 }
