@@ -71,6 +71,7 @@ export async function sendNewsletterBatch(
   form.set("subject", subject);
   form.set("html", html);
   form.set("recipient-variables", JSON.stringify(recipientVariables));
+  form.set("h:List-Unsubscribe", "<%recipient.unsubscribe_url%>");
 
   try {
     const res = await fetch(`${apiBase(config.region)}/v3/${config.domain}/messages`, {
