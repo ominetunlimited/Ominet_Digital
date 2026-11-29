@@ -1,5 +1,7 @@
 # Audit status against the technical brief
 
+**Update, 29 November 2026 (later).** Items 1 to 3, 5, 7, 8 and 9 below were fixed (PRs #54 to #62). Items 4 and 6 were wrongly listed as defects: production already serves an `og:image` (og-default.png), `summary_large_image` and the title "Ominet Digital | Publishing, Design and Media". The homepage still has no WebPage schema (Organization, Person and WebSite are present); that is a minor optional addition. Newsletter unsubscribe with reasons and double opt-in were added. Public view counts now show only on articles and blog posts.
+
 Date: 29 November 2026. Scope: the 15-phase brief (audit, Google indexing recovery, SEO, AI discoverability, security, reliability). Rule applied: nothing is marked done without evidence. Search Console, GA4, AdSense and Core Web Vitals field data were not accessible from the build environment, so they are listed as unverified, not as passed.
 
 ## Done and verified
