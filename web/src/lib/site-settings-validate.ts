@@ -6,7 +6,7 @@ import { sanitizeRichHtml } from "@/lib/rich-text";
 import { validateDestination, validateImageUrl } from "./ad-validate";
 import { DEFAULT_PAGES, validatePages, type PagesSettings } from "./site-pages";
 
-export type SocialPlatform = "facebook" | "instagram" | "x" | "linkedin";
+export type SocialPlatform = "facebook" | "instagram" | "x" | "linkedin" | "discord" | "github" | "whatsapp_channel" | "telegram_channel";
 export type SocialLink = { platform: SocialPlatform; label: string; url: string; enabled: boolean };
 
 export type SiteSettings = {
@@ -73,6 +73,11 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     { platform: "instagram", label: "Instagram", url: "https://www.instagram.com/ominetunlimited/", enabled: true },
     { platform: "x", label: "X", url: "https://x.com/ominetmedia", enabled: true },
     { platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/ominet", enabled: true },
+    // Community channels: switched off until the address exists. Paste the invite or channel link in Admin → Site settings → Social links, then tick Show.
+    { platform: "discord", label: "Discord", url: "", enabled: false },
+    { platform: "github", label: "GitHub", url: "", enabled: false },
+    { platform: "whatsapp_channel", label: "WhatsApp channel", url: "", enabled: false },
+    { platform: "telegram_channel", label: "Telegram channel", url: "", enabled: false },
   ],
   seo: { faviconUrl: "", defaultOgImageUrl: "", googleVerification: "" },
   footer: { blurb: DESCRIPTION, copyrightName: "Ominet Digital", privacyUrl: "/privacy", termsUrl: "/terms" },
@@ -120,7 +125,13 @@ export const PLATFORM_HOSTS: Record<SocialPlatform, string[]> = {
   instagram: ["instagram.com", "www.instagram.com"],
   x: ["x.com", "www.x.com", "twitter.com", "www.twitter.com"],
   linkedin: ["linkedin.com", "www.linkedin.com"],
+  discord: ["discord.gg", "discord.com", "www.discord.com", "discordapp.com"],
+  github: ["github.com", "www.github.com"],
+  whatsapp_channel: ["whatsapp.com", "www.whatsapp.com", "chat.whatsapp.com", "wa.me"],
+  telegram_channel: ["t.me", "telegram.me", "telegram.dog"],
 };
+
+const SOCIAL_LABELS: Record<SocialPlatform, string> = { facebook: "Facebook", instagram: "Instagram", x: "X", linkedin: "LinkedIn", discord: "Discord", github: "GitHub", whatsapp_channel: "WhatsApp channel", telegram_channel: "Telegram channel" };
 
 type Result<T> = { ok: true; value: T } | { ok: false; error: string };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -155,7 +166,7 @@ export function validateSocial(input: unknown): Result<SiteSettings["social"]> {
   if (!Array.isArray(input)) return { ok: false, error: "Nothing to save." };
   const out: SocialLink[] = [];
   const seen = new Set<string>();
-  for (const raw of input.slice(0, 10)) {
+  for (const raw of input.slice(0, 12)) {
     const o = (raw ?? {}) as Record<string, unknown>;
     const platform = o.platform as SocialPlatform;
     if (!(platform in PLATFORM_HOSTS)) return { ok: false, error: "Unknown social network." };
@@ -173,6 +184,10 @@ export function validateSocial(input: unknown): Result<SiteSettings["social"]> {
     const host = new URL(checked.url).hostname.toLowerCase();
     if (!PLATFORM_HOSTS[platform].includes(host)) return { ok: false, error: `${label}: that link doesn't go to ${label}.` };
     out.push({ platform, label, url: checked.url, enabled });
+  }
+  // Settings saved before a network existed do not list it; add it switched off so it appears in the admin form.
+  for (const platform of Object.keys(PLATFORM_HOSTS) as SocialPlatform[]) {
+    if (!seen.has(platform)) out.push({ platform, label: SOCIAL_LABELS[platform], url: "", enabled: false });
   }
   return { ok: true, value: out };
 }
