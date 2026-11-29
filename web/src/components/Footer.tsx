@@ -65,6 +65,7 @@ export default async function Footer() {
           <div style={{ display: "grid", gap: "var(--space-2)", fontSize: 13 }}>
             {on("search") && <Link href="/search">Search</Link>}
             <Link href="/omini-nfawa#newsletter">Newsletter</Link>
+            <Link href="/unsubscribe">Unsubscribe</Link>
             <Link href="/contact">Contact</Link>
             <WhatsAppButton label="WhatsApp" />
             <a href="https://selar.com/showlove/ominet" target="_blank" rel="noopener noreferrer">Support on Selar</a>

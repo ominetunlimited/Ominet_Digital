@@ -12,16 +12,20 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminNewsletterPage() {
   const supabase = await createClient();
-  const [{ data: subscriberData }, { data: campaignData }, mailgunReady, mailgunStatus] = supabase
+  const [{ data: subscriberData }, { data: campaignData }, mailgunReady, mailgunStatus, { data: feedbackData }] = supabase
     ? await Promise.all([
         supabase.from("newsletter_subscribers").select("email,name,status,source,subscribed_at").order("subscribed_at", { ascending: false }),
         supabase.from("newsletter_campaigns").select("id,subject,status,recipient_count,error,created_at,sent_at").order("created_at", { ascending: false }).limit(20),
         isMailgunConfigured(),
         getMailgunStatus(),
+        supabase.from("newsletter_unsubscribe_feedback").select("reason,note,created_at").order("created_at", { ascending: false }).limit(200),
       ])
-    : [{ data: [] }, { data: [] }, false, { error: "Supabase isn't configured yet." } as const];
+    : [{ data: [] }, { data: [] }, false, { error: "Supabase isn't configured yet." } as const, { data: [] }];
   const subscribers = subscriberData ?? [];
   const campaigns = campaignData ?? [];
+  const feedback = feedbackData ?? [];
+  const reasonLabel: Record<string, string> = { too_many: "Too many emails", not_relevant: "Not relevant", not_useful: "Not useful enough", never_signed_up: "Never signed up", one_off: "Only wanted one thing", privacy: "Privacy concern", other: "Other" };
+  const reasonCounts = Object.entries(feedback.reduce<Record<string, number>>((m, f) => { m[f.reason] = (m[f.reason] ?? 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]);
   const activeCount = subscribers.filter((s) => s.status === "subscribed").length;
 
   return (
@@ -42,6 +46,18 @@ export default async function AdminNewsletterPage() {
       )}
 
       <NewsletterComposer subscriberCount={activeCount} />
+
+      {feedback.length > 0 && (
+        <>
+          <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.5;margin-bottom:var(--space-3);")}>WHY PEOPLE UNSUBSCRIBED ({feedback.length})</div>
+          <ul style={css("font-size:14px;margin:0 0 var(--space-3);padding-left:18px;max-width:720px;")}>
+            {reasonCounts.map(([r, n]) => <li key={r}>{reasonLabel[r] ?? r}: {n}</li>)}
+          </ul>
+          <ul style={css("font-size:13px;opacity:0.75;margin:0 0 var(--space-8);padding-left:18px;max-width:720px;")}>
+            {feedback.filter((f) => f.note).slice(0, 10).map((f, i) => <li key={i}>&ldquo;{f.note}&rdquo; <span style={css("opacity:0.6;")}>({reasonLabel[f.reason] ?? f.reason})</span></li>)}
+          </ul>
+        </>
+      )}
 
       {campaigns.length > 0 && (
         <>
