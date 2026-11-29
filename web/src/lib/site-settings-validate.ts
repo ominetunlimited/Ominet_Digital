@@ -26,7 +26,7 @@ export type SiteSettings = {
 };
 
 // Desktop side panels on reading pages. Each side is an ordered list; the admin can switch items off and reorder them.
-export const RAIL_WIDGETS = ["ad", "promo", "books", "follow", "latest", "trending", "archive", "categories"] as const;
+export const RAIL_WIDGETS = ["ad", "promo", "books", "follow", "latest", "trending", "archive", "categories", "newsletter"] as const;
 export type RailWidgetType = (typeof RAIL_WIDGETS)[number];
 export type RailWidget = { type: RailWidgetType; enabled: boolean; count: number };
 // Cards you place yourself: your own books, affiliate items, sponsored adverts, or your own offers.
@@ -123,8 +123,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     enabled: true,
     onBlog: true,
     onArticles: true,
-    left: [{ type: "ad", enabled: true, count: 1 }, { type: "archive", enabled: true, count: 8 }, { type: "categories", enabled: true, count: 8 }],
-    right: [{ type: "latest", enabled: true, count: 5 }, { type: "trending", enabled: true, count: 5 }, { type: "ad", enabled: true, count: 1 }],
+    left: [{ type: "books", enabled: true, count: 1 }, { type: "ad", enabled: true, count: 1 }, { type: "categories", enabled: true, count: 8 }],
+    right: [{ type: "trending", enabled: true, count: 5 }, { type: "latest", enabled: true, count: 5 }, { type: "newsletter", enabled: true, count: 1 }, { type: "ad", enabled: true, count: 1 }],
     promos: [],
   },
   mobileCta: { enabled: true, label: "Start a project", url: "/discuss-a-project" },

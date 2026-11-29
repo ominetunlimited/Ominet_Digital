@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
  * - if Google has no ad to show (unfilled), the whole block disappears instead of leaving a gap.
  * The request is made once per unit. Nothing here encourages or pressures clicks.
  */
-export default function AdSenseUnit({ adClient, adSlot }: { adClient: string; adSlot: string }) {
+export default function AdSenseUnit({ adClient, adSlot, variant = "wide" }: { adClient: string; adSlot: string; variant?: "wide" | "rail" }) {
   const wrap = useRef<HTMLDivElement>(null);
   const ins = useRef<HTMLModElement>(null);
   const requested = useRef(false);
@@ -50,9 +50,9 @@ export default function AdSenseUnit({ adClient, adSlot }: { adClient: string; ad
 
   if (unfilled) return null;
   return (
-    <div ref={wrap} style={{ maxWidth: 728, margin: "0 auto", minHeight: 120, contain: "layout" }}>
+    <div ref={wrap} style={variant === "rail" ? { maxWidth: 300, margin: "0 auto", minHeight: 270, contain: "layout" } : { maxWidth: 728, margin: "0 auto", minHeight: 120, contain: "layout" }}>
       <div style={{ fontSize: 10, letterSpacing: "0.12em", opacity:0.68, marginBottom: 6, textTransform: "uppercase" }}>Advertisement</div>
-      <ins ref={ins} className="adsbygoogle" style={{ display: "block" }} data-ad-client={adClient} data-ad-slot={adSlot} data-ad-format="auto" data-full-width-responsive="true" />
+      <ins ref={ins} className="adsbygoogle" style={{ display: "block" }} data-ad-client={adClient} data-ad-slot={adSlot} data-ad-format={variant === "rail" ? "rectangle" : "auto"} data-full-width-responsive={variant === "rail" ? "false" : "true"} />
     </div>
   );
 }

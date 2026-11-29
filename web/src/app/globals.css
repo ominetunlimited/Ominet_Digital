@@ -714,22 +714,38 @@ html, body { background: var(--color-bg); }
 @media (max-width: 600px) { .page-nav-pair { grid-template-columns: 1fr; } .page-nav-next { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .page-nav-card { transition: none; } .page-nav-card:hover { transform: none; } }
 
-/* Desktop side panels (Admin, Site settings, Side panels). Hidden below 1280 px: the page is unchanged there. */
-.rails-grid { display: block; }
-.rail { display: none; }
+/* Side panels (Admin, Side panels).
+   Design rules: one width (--rail-w), one card style, one spacing step between cards.
+   Wide desktop: left and right of the article. Below 1280 px: both sides stack under the article in a fixed order (--o). */
+.rails-grid { --rail-w: 280px; display: flex; flex-direction: column; gap: var(--space-5); padding: 0 0 var(--space-6); }
+.rails-main { order: 0; min-width: 0; }
+.rail { display: contents; }
+.rail-box, .rail-adwrap { order: var(--o, 9); width: calc(100% - 2 * var(--space-6)); max-width: 720px; margin: 0 auto; }
+.rail-adwrap:empty { display: none; }
+.rail-adwrap-right { display: none; } /* one advert under the article on small screens, not two */
+.rail-newsletter { display: none; }   /* phones and tablets already have the signup under the post */
+.rail-box { border: 1px solid var(--color-border, rgba(128,128,128,.3)); border-radius: 12px; padding: var(--space-4); background: var(--color-bg); min-width: 0; }
 @media (min-width: 1280px) {
   .rails-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 720px) minmax(0, 1fr); gap: var(--space-6); align-items: start; padding: 0 var(--space-6); }
-  .rails-main { min-width: 0; }
-  .rail { display: flex; flex-direction: column; gap: var(--space-5); position: sticky; top: var(--space-6); padding-top: var(--space-8); max-width: 280px; min-width: 0; }
+  .rails-main { margin: 0; }
+  .rail { display: flex; flex-direction: column; gap: var(--space-5); padding-top: var(--space-8); width: var(--rail-w); max-width: var(--rail-w); min-width: 0; }
   .rail-left { justify-self: end; }
   .rail-right { justify-self: start; }
+  .rail-box, .rail-adwrap { order: 0; width: auto; max-width: none; margin: 0; }
+  .rail-adwrap-right { display: block; }
+  .rail-newsletter { display: block; }
 }
-.rail-title { font-family: var(--font-heading); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; margin: 0 0 var(--space-2); font-weight: 600; }
-.rail-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
-.rail-list li { display: flex; justify-content: space-between; gap: var(--space-2); align-items: baseline; font-size: 14px; line-height: 1.35; }
+.rail-title { font-family: var(--font-heading); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin: 0 0 var(--space-3); font-weight: 600; }
+.rail-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.rail-list li { display: flex; justify-content: space-between; gap: var(--space-2); align-items: baseline; font-size: 14px; line-height: 1.4; }
 .rail-list a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
 .rail-list a:hover { text-decoration: underline; }
 .rail-meta { font-size: 12px; opacity: .7; white-space: nowrap; }
+.rail-note { font-size: 13px; line-height: 1.5; opacity: .78; margin: 0 0 var(--space-3); }
+
+/* Advertisement container: fixed width, room to breathe, always labelled (the label is inside the unit), never styled as editorial. */
+.rail-ad { width: 100%; max-width: 300px; margin: 0 auto; padding: var(--space-4) var(--space-3); background: color-mix(in srgb, var(--color-text) 4%, transparent); border-radius: 8px; contain: layout; overflow: hidden; }
+@media (max-width: 1279px) { .rail-ad { max-width: 336px; } }
 
 /* Logo shown while a link to another page loads (see RouteLoader). Never blocks clicks; respects reduced motion. */
 .omd-route-loader { position: fixed; inset: 0; z-index: 9998; display: grid; place-items: center; background: color-mix(in srgb, var(--color-bg) 72%, transparent); pointer-events: none; }
@@ -749,9 +765,15 @@ html, body { background: var(--color-bg); }
 }
 
 /* Side panel cards: books, affiliate items, adverts, offers, follow links */
-.rail-promos { display: grid; gap: var(--space-3); }
-.rail-promo { display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; color: inherit; border: 1px solid var(--color-border, rgba(128,128,128,.3)); border-radius: 10px; overflow: hidden; background: var(--color-bg); transition: border-color .15s, transform .15s; }
-.rail-promo:hover, .rail-promo:focus-visible { border-color: var(--om-link); transform: translateY(-1px); }
+.rail-promos { display: grid; gap: var(--space-4); }
+.rail-promos .rail-promo { border: 0; border-radius: 0; padding: 0; }
+.rail-promos .rail-promo + .rail-promo { border-top: 1px solid var(--color-border, rgba(128,128,128,.3)); padding-top: var(--space-4); }
+.rail-promos .rail-promo-img, .rail-promos .rail-book-cover { border-radius: 8px; }
+.rail-promos .rail-promo-body, .rail-promos .rail-book .rail-promo-body { padding: 0; }
+.rail-promos .rail-book { gap: var(--space-3); }
+.rail-promo { display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; color: inherit; border: 1px solid var(--color-border, rgba(128,128,128,.3)); border-radius: 10px; overflow: hidden; background: var(--color-bg); transition: border-color .15s; }
+.rail-promo:hover, .rail-promo:focus-visible { border-color: var(--om-link); }
+.rail-clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .rail-promo-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .rail-promo-body { display: flex; flex-direction: column; gap: 4px; padding: 0 var(--space-3) var(--space-3); }
 .rail-promo > .rail-promo-body:first-child { padding-top: var(--space-3); }
