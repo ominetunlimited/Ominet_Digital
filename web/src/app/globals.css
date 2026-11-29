@@ -747,3 +747,21 @@ html, body { background: var(--color-bg); }
   [data-mobile-cta] .omd-nl { bottom: calc(64px + env(safe-area-inset-bottom)) !important; }
   [data-mobile-cta] footer { padding-bottom: 56px; }
 }
+
+/* Side panel cards: books, affiliate items, adverts, offers, follow links */
+.rail-promos { display: grid; gap: var(--space-3); }
+.rail-promo { display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; color: inherit; border: 1px solid var(--color-border, rgba(128,128,128,.3)); border-radius: 10px; overflow: hidden; background: var(--color-bg); transition: border-color .15s, transform .15s; }
+.rail-promo:hover, .rail-promo:focus-visible { border-color: var(--om-link); transform: translateY(-1px); }
+.rail-promo-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.rail-promo-body { display: flex; flex-direction: column; gap: 4px; padding: 0 var(--space-3) var(--space-3); }
+.rail-promo > .rail-promo-body:first-child { padding-top: var(--space-3); }
+.rail-promo-tag { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.rail-promo-title { font-family: var(--font-heading); font-size: 15px; line-height: 1.3; }
+.rail-promo-text { font-size: 13px; line-height: 1.45; opacity: .78; }
+.rail-promo-cta { font-size: 13px; font-weight: 600; color: var(--om-link); margin-top: 2px; }
+.rail-book { flex-direction: row; align-items: stretch; }
+.rail-book-cover { width: 64px; flex: none; object-fit: cover; aspect-ratio: 2 / 3; }
+.rail-book .rail-promo-body { padding: var(--space-3); justify-content: center; }
+.rail-follow { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.rail-follow a { display: flex; align-items: center; gap: var(--space-2); font-size: 14px; text-decoration: none; color: inherit; }
+.rail-follow a:hover { text-decoration: underline; }

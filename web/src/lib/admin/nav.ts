@@ -48,6 +48,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/admin/pages", label: "Pages & tabs" },
       { href: "/admin/about-work", label: "About page" },
+      { href: "/admin/side-panels", label: "Side panels" },
       { href: "/admin/ecosystem", label: "Ecosystem apps" },
       { href: "/admin/redirects", label: "Redirects" },
       { href: "/admin/settings", label: "Site settings" },
