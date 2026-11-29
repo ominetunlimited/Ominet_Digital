@@ -126,9 +126,11 @@ From your strategy brief, the parts that fit the current build:
 
 ## Update, 28 November 2026
 
+Later the same day: Archivo is now self-hosted with `next/font` (PR #48); desktop side panels and previous/next navigation shipped (PRs #49 to #51). On 29 November the root loading screen was replaced by a client-side logo loader because it had turned missing pages into HTTP 200 (PR #52). The full audit against the technical brief is in `docs/AUDIT_STATUS.md`.
+
 Built and merged (PRs #34 to #46): custom 404 and search; `/thank-you` page; own-domain short links (`/s/<code>`); share bar with title, excerpt and "Read more" for WhatsApp, X, Threads, Facebook, LinkedIn, plus copy-caption for Instagram and TikTok; 15-icon `SocialLogo` set; admin rows with preview eye, view counts, Share, Edit, Publish, Unpublish, Archive and Delete; logo loading screen; AVIF images and lazy loading; lazy AdSense unit and a `blog_inline` ad position (all positions still off).
 
-Open for the owner: ad go-live steps in `docs/AD_READINESS.md`; decide whether to self-host the Archivo font (declared in CSS but never loaded); check the icon pack licence; test real shares on a phone; test the signed-in admin actions.
+Open for the owner: ad go-live steps in `docs/AD_READINESS.md`; check the icon pack licence; test real shares on a phone; test the signed-in admin actions.
 
 ## Part D. Suggested order of work
 
