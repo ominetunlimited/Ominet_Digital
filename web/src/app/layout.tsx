@@ -4,6 +4,7 @@ import Analytics from "@/components/Analytics";
 import ConsentManager from "@/components/ConsentManager";
 import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
 import NewsletterFloat from "@/components/NewsletterFloat";
+import RouteLoader from "@/components/RouteLoader";
 import { countPublishedPortfolio } from "@/lib/portfolio";
 import { getSiteSettings } from "@/lib/site-settings";
 import { SITE_URL } from "@/lib/seo";
@@ -60,6 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <Analytics />
+        <RouteLoader />
         {/* Renders nothing unless a Google Analytics ID is configured; Google Analytics loads only after the visitor accepts. */}
         <ConsentManager />
         {/* Only links that are switched on are handed to the browser — hidden ones never appear in the page source. */}
