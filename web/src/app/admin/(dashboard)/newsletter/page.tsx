@@ -32,7 +32,7 @@ export default async function AdminNewsletterPage() {
     <div>
       <h1 style={css("font-family:var(--font-heading);font-size:28px;margin:0 0 var(--space-2);")}>Newsletter</h1>
       <p style={css("font-size:13px;opacity:0.7;margin:0 0 var(--space-6);")}>
-        {activeCount} subscribed (will receive campaigns), {subscribers.filter((s) => s.status === "contact").length} saved contacts from enquiries (never mailed by a campaign unless they opt in). Sent via Mailgun as info@ominetdigital.com.ng.
+        {activeCount} subscribed (will receive campaigns), {subscribers.filter((s) => s.status === "pending").length} awaiting email confirmation, {subscribers.filter((s) => s.status === "contact").length} saved contacts from enquiries (never mailed by a campaign unless they opt in). Sent via Mailgun as info@ominetdigital.com.ng.
       </p>
 
       {"error" in mailgunStatus ? (
