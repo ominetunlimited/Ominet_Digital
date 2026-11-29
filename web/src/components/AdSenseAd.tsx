@@ -56,6 +56,6 @@ export default function AdSenseAd({ adSlot, format = "auto", className = "" }: A
 // Extend window type to include adsbygoogle
 declare global {
   interface Window {
-    adsbygoogle?: any;
+    adsbygoogle?: unknown[];
   }
 }

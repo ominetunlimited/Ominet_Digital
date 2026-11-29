@@ -1,0 +1,15 @@
+name: Uptime and smoke test
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # A failing run emails the repository owner through GitHub's normal notification settings.
+      - run: node web/scripts/smoke.mjs https://www.ominetdigital.com.ng
