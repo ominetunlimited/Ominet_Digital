@@ -5,6 +5,7 @@ import ConsentManager from "@/components/ConsentManager";
 import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
 import NewsletterFloat from "@/components/NewsletterFloat";
 import RouteLoader from "@/components/RouteLoader";
+import MobileCta from "@/components/MobileCta";
 import { countPublishedPortfolio } from "@/lib/portfolio";
 import { getSiteSettings } from "@/lib/site-settings";
 import { SITE_URL } from "@/lib/seo";
@@ -68,6 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteSettingsProvider value={{ social: social.filter((s) => s.enabled && s.url), siteName: identity.siteName, whatsapp: contact.whatsapp, logoUrl: identity.logoUrl, pages, products: { profile: ecosystem.profileVisible, cortexa: ecosystem.cortexaVisible, work: workCount > 0 } }}>
           {children}
           <NewsletterFloat />
+          <MobileCta />
         </SiteSettingsProvider>
       </body>
     </html>

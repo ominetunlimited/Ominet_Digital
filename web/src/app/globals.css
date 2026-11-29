@@ -736,3 +736,14 @@ html, body { background: var(--color-bg); }
 .omd-route-loader img { display: block; width: 88px; height: auto; animation: omd-pulse 1.6s ease-in-out infinite; }
 @keyframes omd-pulse { 0%, 100% { opacity: .45; transform: scale(.96); } 50% { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .omd-route-loader img { animation: none; opacity: 1; } }
+
+/* Mobile call to action (phones only) */
+.omd-mcta { display: none; }
+@media (max-width: 700px) {
+  .omd-mcta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: stretch; background: var(--om-indigo, #170f42); border-top: 1px solid rgba(127,214,238,.35); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -8px 24px rgba(8,1,40,.25); }
+  .omd-mcta-go { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; background: var(--om-cyan); color: var(--om-indigo, #170f42); font-weight: 700; text-decoration: none; font-size: 15px; }
+  .omd-mcta-x { width: 52px; background: transparent; border: 0; color: #f1eefb; cursor: pointer; display: grid; place-items: center; }
+  .omd-mcta-x:focus-visible, .omd-mcta-go:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  [data-mobile-cta] .omd-nl { bottom: calc(64px + env(safe-area-inset-bottom)) !important; }
+  [data-mobile-cta] footer { padding-bottom: 56px; }
+}
