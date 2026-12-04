@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import EmptyState from "@/components/EmptyState";
 import AdSlot from "@/components/AdSlot";
 import MediaCard from "@/components/cards/MediaCard";
 import PortfolioCard from "@/components/cards/PortfolioCard";
@@ -52,35 +51,27 @@ export default async function MediaPage() {
 
       {(videos.length > 0 || photos.length > 0) && <div className="hr" />}
 
-      {(videos.length > 0 || photos.length > 0) && (<>
+      {videos.length > 0 && (
       <section style={css("padding:var(--space-8) var(--space-6);")}>
         <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>VIDEOS</div>
-        {videos.length === 0 ? (
-          <EmptyState title="No videos yet." body="Nothing here yet. Please check back soon." />
-        ) : (
-          <div className="md-grid">
-            {videos.map((v) => (
-              <MediaCard key={v.slug} href={`/articles/${v.slug}`} title={v.title} thumbUrl={v.videoThumbnailUrl} label="Video" meta={v.readMinutes ? `${v.readMinutes} min` : undefined} />
-            ))}
-          </div>
-        )}
+        <div className="md-grid">
+          {videos.map((v) => (
+            <MediaCard key={v.slug} href={`/articles/${v.slug}`} title={v.title} thumbUrl={v.videoThumbnailUrl} label="Video" meta={v.readMinutes ? `${v.readMinutes} min` : undefined} />
+          ))}
+        </div>
       </section>
+      )}
 
-      <div className="hr" />
+      {videos.length > 0 && photos.length > 0 && <div className="hr" />}
 
-      <section style={css("padding:var(--space-8) var(--space-6);")}>
+      {photos.length > 0 && <section style={css("padding:var(--space-8) var(--space-6);")}>
         <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-4);")}>PHOTOGRAPHY</div>
-        {photos.length === 0 ? (
-          <EmptyState title="No photographs yet." body="Nothing here yet. Please check back soon." />
-        ) : (
-          <div className="pf-grid">
-            {photos.map((p, i) => (
-              <PortfolioCard key={p.id} index={i} imageUrl={p.url} alt={p.altText ?? ""} title={p.title ?? undefined} caption={p.caption} category="Photography" />
-            ))}
-          </div>
-        )}
-      </section>
-      </>)}
+        <div className="pf-grid">
+          {photos.map((p, i) => (
+            <PortfolioCard key={p.id} index={i} imageUrl={p.url} alt={p.altText ?? ""} title={p.title ?? undefined} caption={p.caption} category="Photography" />
+          ))}
+        </div>
+      </section>}
 
       <div className="hr" />
       <Footer />
