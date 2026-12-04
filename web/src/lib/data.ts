@@ -1,3 +1,4 @@
+import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/env";
 import { formatMoney } from "@/lib/money";
@@ -83,7 +84,7 @@ function mapArticle(row: ContentRow): Article {
 
 export async function getArticles(): Promise<Article[]> {
   if (!supabaseConfigured) return mockArticles;
-  const supabase = await createClient();
+  const supabase = createPublicClient()!;
   let { data, error } = await supabase!
     .from("content")
     .select("id,slug,title,dek,excerpt,type,access,price_cents,currency,published_at,read_minutes,attachment_format,featured,external_url,external_label,subcategory")
@@ -191,7 +192,7 @@ function mapBook(row: BookRow): Book {
 
 export async function getBooks(): Promise<{ published: Book[]; upcoming: Book[] }> {
   if (!supabaseConfigured) return { published: mockBooks, upcoming: mockUpcomingBooks };
-  const supabase = await createClient();
+  const supabase = createPublicClient()!;
   let data: unknown;
   let error: { code?: string } | null;
   ({ data, error } = await supabase!.from("books").select(BOOK_SELECT).order("year", { ascending: false }));
@@ -242,7 +243,7 @@ export async function getAllSlugs() {
       services: [] as SlugEntry[],
     };
   }
-  const supabase = await createClient();
+  const supabase = createPublicClient()!;
   const [{ data: articleRows }, { data: bookRows }, { data: serviceRows }] = await Promise.all([
     supabase!.from("content").select("slug,updated_at").eq("status", "published").eq("in_blog", false),
     supabase!.from("books").select("slug,updated_at"),
@@ -303,7 +304,7 @@ function mapProduct(row: ProductRow): Product {
 
 export async function getProducts(): Promise<Product[]> {
   if (!supabaseConfigured) return [];
-  const supabase = await createClient();
+  const supabase = createPublicClient()!;
   const { data, error } = await supabase!
     .from("products")
     .select("id,slug,title,description,image_url,price_cents,currency,access,external_url,external_label,affiliate_disclosure")
@@ -403,7 +404,7 @@ function mapService(row: ServiceRow): Service {
 
 export async function getServices(): Promise<Service[]> {
   if (!supabaseConfigured) return [];
-  const supabase = await createClient();
+  const supabase = createPublicClient()!;
   const { data, error } = await supabase!
     .from("services")
     .select(SERVICE_SELECT)
@@ -432,7 +433,7 @@ export type PartnerApp = { id: string; title: string; description: string; url: 
 /** Public (visibility='public') ecosystem apps, for the Partners & Services strip (homepage, Profile, Cortexa Office). */
 export async function getPartnerApps(limit = 12): Promise<PartnerApp[]> {
   if (!supabaseConfigured) return [];
-  const supabase = await createClient();
+  const supabase = createPublicClient()!;
   let { data, error } = await supabase!
     .from("ecosystem_apps")
     .select("id,title,description,url,image_url")
@@ -460,7 +461,7 @@ export type VideoPost = { slug: string; title: string; videoUrl: string; videoTh
 
 export async function getHeroSlides(limit = 8): Promise<HeroSlide[]> {
   if (!supabaseConfigured) return [];
-  const supabase = await createClient();
+  const supabase = createPublicClient()!;
   let { data, error } = await supabase!
     .from("media_assets")
     .select("id,url,alt_text,attribution,attribution_url")
@@ -482,7 +483,7 @@ export async function getHeroSlides(limit = 8): Promise<HeroSlide[]> {
 
 export async function getMediaPhotos(limit = 8): Promise<MediaImage[]> {
   if (!supabaseConfigured) return [];
-  const supabase = await createClient();
+  const supabase = createPublicClient()!;
   let { data, error } = await supabase!
     .from("media_assets")
     .select("id,url,title,alt_text,caption")
@@ -505,7 +506,7 @@ export async function getMediaPhotos(limit = 8): Promise<MediaImage[]> {
 
 export async function getVideoPosts(limit = 6): Promise<VideoPost[]> {
   if (!supabaseConfigured) return [];
-  const supabase = await createClient();
+  const supabase = createPublicClient()!;
   const { data, error } = await supabase!
     .from("content")
     .select("slug,title,video_url,video_thumbnail_url,read_minutes")

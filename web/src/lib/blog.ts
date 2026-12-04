@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createPublicClient } from "@/lib/supabase/public";
 
 export type BlogPost = {
   id: string; slug: string; title: string; dek: string | null; excerpt: string | null; body: string | null; type: string;
@@ -60,7 +61,7 @@ type CatRow = { id: string; name: string; slug: string; description: string | nu
  * Empty categories are hidden unless an administrator marked them "show when empty".
  */
 export async function getCategoryTree(): Promise<CategoryNode[]> {
-  const db = await createClient();
+  const db = createPublicClient();
   if (!db) return [];
   const [{ data: cats }, { data: links }] = await Promise.all([
     db.from("categories").select("id,name,slug,description,display_order,parent_id,image_url,seo_title,seo_description,show_when_empty").eq("blog_enabled", true).order("display_order"),
@@ -97,7 +98,7 @@ const clean = (q: string) => q.replace(/[,()%*\\]/g, " ").trim().slice(0, 80);
 
 export async function getBlogIndex(opts: { q?: string; category?: string; month?: string; page?: number }) {
   await promoteDue();
-  const db = await createClient();
+  const db = createPublicClient();
   const page = Math.max(1, Math.floor(opts.page ?? 1));
   if (!db) return { posts: [] as BlogPost[], total: 0, page, pages: 1 };
   let query = db!.from("content").select(LIST_COLS, { count: "exact" }).eq("in_blog", true).eq("status", "published").order("published_at", { ascending: false });
@@ -122,7 +123,7 @@ export async function getBlogIndex(opts: { q?: string; category?: string; month?
 }
 
 export async function getFeaturedPost(): Promise<BlogPost | null> {
-  const db = await createClient();
+  const db = createPublicClient();
   if (!db) return null;
   const base = () => db!.from("content").select(LIST_COLS).eq("in_blog", true).eq("status", "published");
   const { data: f } = await base().eq("blog_featured", true).order("published_at", { ascending: false }).limit(1).maybeSingle();
@@ -132,7 +133,7 @@ export async function getFeaturedPost(): Promise<BlogPost | null> {
 }
 
 export async function getArchiveMonths(): Promise<{ key: string; label: string; count: number }[]> {
-  const db = await createClient();
+  const db = createPublicClient();
   if (!db) return [];
   const { data } = await db!.from("content").select("published_at").eq("in_blog", true).eq("status", "published").not("published_at", "is", null).order("published_at", { ascending: false }).limit(1000);
   const by = new Map<string, number>();
@@ -150,7 +151,7 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
 }
 
 export async function getRelatedPosts(post: BlogPost, limit = 3): Promise<BlogPost[]> {
-  const db = await createClient();
+  const db = createPublicClient();
   if (!db) return [];
   const picked: BlogPost[] = [];
   const { data: links } = await db!.from("related_items").select("target_id").eq("source_type", "content").eq("source_id", post.id).eq("target_type", "content").limit(limit);
@@ -176,7 +177,7 @@ export async function getRelatedPosts(post: BlogPost, limit = 3): Promise<BlogPo
 
 export async function getBlogSlugs(): Promise<{ slug: string; updatedAt: string | null }[]> {
   await promoteDue();
-  const db = await createClient();
+  const db = createPublicClient();
   if (!db) return [];
   const { data } = await db!.from("content").select("slug,updated_at").eq("in_blog", true).eq("status", "published");
   return (data ?? []).map((r) => ({ slug: r.slug as string, updatedAt: (r.updated_at as string) ?? null }));
