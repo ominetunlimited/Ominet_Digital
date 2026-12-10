@@ -6,11 +6,13 @@ export type ProductTutorial = { title: string; url: string };
 export type EcosystemProduct = {
   id: string;
   key: string;
-  kind: "own" | "partner";
+  kind: "own" | "partner" | "product";
   name: string;
   tagline: string;
   description: string;
   url: string;
+  /** The product's own app, opened by its Explore / Visit buttons. */
+  appUrl: string;
   logoUrl: string;
   services: string[];
   tutorials: ProductTutorial[];
@@ -19,28 +21,30 @@ export type EcosystemProduct = {
 };
 
 /**
- * Folds the product on/off switches into the site settings, so every existing
- * check (homepage on(), menu, footer, sitemap, page guards) follows them with
- * no change of its own. A product can only turn things off here: if either
- * this switch or the older page switch is off, the product stays hidden.
- * Any failure (table not created yet, network) leaves the settings untouched.
+ * Folds each built-in product's Go live switch into the site settings, so every
+ * existing check (homepage on(), menu, footer, sitemap, page guards) follows it
+ * with no change of its own. For a built-in product (kind "own") this switch is
+ * the only control: it overrides the older Pages and Site settings switches in
+ * both directions. Partner and added products never touch page switches.
+ * Any failure (table missing, network) leaves the settings untouched.
  */
 export async function applyProductSwitches(supabase: SupabaseClient, s: SiteSettings): Promise<SiteSettings> {
   try {
-    const { data, error } = await supabase.from("ecosystem_products").select("key,enabled");
+    const { data, error } = await supabase.from("ecosystem_products").select("key,enabled").eq("kind", "own");
     if (error || !data) return s;
     const enabled = { ...s.pages.enabled };
+    const live = new Map<string, boolean>();
     for (const r of data as { key: string; enabled: boolean }[]) {
-      if (r.enabled === false) enabled[r.key] = false;
+      enabled[r.key] = r.enabled !== false;
+      live.set(r.key, r.enabled !== false);
     }
-    const off = (k: string) => enabled[k] === false;
     return {
       ...s,
       pages: { ...s.pages, enabled },
       ecosystem: {
         ...s.ecosystem,
-        profileVisible: s.ecosystem.profileVisible && !off("profile"),
-        cortexaVisible: s.ecosystem.cortexaVisible && !off("cortexa-office"),
+        profileVisible: live.has("profile") ? (live.get("profile") as boolean) : s.ecosystem.profileVisible,
+        cortexaVisible: live.has("cortexa-office") ? (live.get("cortexa-office") as boolean) : s.ecosystem.cortexaVisible,
       },
     };
   } catch {
