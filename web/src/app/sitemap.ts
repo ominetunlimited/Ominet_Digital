@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
-import { getAllSlugs, getMediaPhotos, getVideoPosts } from "@/lib/data";
+import { getAllSlugs, getMediaPhotos, getVideoPosts, getProductPages } from "@/lib/data";
 import { getSiteSettings } from "@/lib/site-settings";
 import { SITE_PAGES, isPageOn } from "@/lib/site-pages";
 import { getPortfolio } from "@/lib/portfolio";
@@ -8,6 +8,7 @@ import { getBlogSlugs, getCategoryTree, MIN_INDEXABLE_CATEGORY_POSTS } from "@/l
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { articles, books, services } = await getAllSlugs();
+  const productPages = await getProductPages();
   const { pages, ecosystem } = await getSiteSettings();
   const blogPosts = isPageOn(pages, "blog") ? await getBlogSlugs() : [];
   const work = isPageOn(pages, "work") ? await getPortfolio() : [];
@@ -29,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cats.map((c) => ({ url: `${SITE_URL}/blog/category/${c.slug}` })),
     ...(on("books") ? books : []).map((b) => ({ url: `${SITE_URL}/books/${b.slug}`, ...lm(b.updatedAt) })),
     ...work.map((w) => ({ url: `${SITE_URL}/work/${w.slug}`, ...lm(w.updatedAt) })),
+    ...productPages.map((p) => ({ url: `${SITE_URL}/ecosystem/${p.key}`, ...lm(p.updatedAt) })),
     ...(on("services") ? services : []).map((s) => ({ url: `${SITE_URL}/services/${s.slug}`, ...lm(s.updatedAt) })),
   ];
 }

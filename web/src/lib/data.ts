@@ -1,3 +1,4 @@
+import type { EcosystemProduct } from "@/lib/ecosystem-products";
 import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/env";
@@ -428,10 +429,72 @@ export async function getService(slug: string): Promise<Service | undefined> {
 
 export type MediaImage = { id: string; url: string; title: string | null; altText: string | null; caption: string | null };
 export type HeroSlide = { id: string; url: string; altText: string | null; attribution: string | null; attributionUrl: string | null };
-export type PartnerApp = { id: string; title: string; description: string; url: string; imageUrl: string | null };
+export type PartnerApp = { id: string; title: string; description: string; url: string; imageUrl: string | null; services: string[]; internal: boolean };
+
+/**
+ * Partner apps for the Partners & Services strip. Read from ecosystem_products
+ * (kind "partner", switched on). If that table is missing or unreachable the
+ * older ecosystem_apps list is used instead, so the strip never goes blank
+ * because of a database change.
+ */
+export async function getPartnerApps(limit = 12): Promise<PartnerApp[]> {
+  if (!supabaseConfigured) return [];
+  const supabase = createPublicClient()!;
+  const { data, error } = await supabase!
+    .from("ecosystem_products")
+    .select("id,key,kind,name,description,url,logo_url,services")
+    .in("kind", ["partner", "product"])
+    .eq("enabled", true)
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: true })
+    .limit(limit);
+  if (error || !data) return getLegacyPartnerApps(limit);
+  return data
+    .map((r) => {
+      const internal = r.kind === "product";
+      return {
+        id: r.id,
+        title: r.name,
+        description: r.description ?? "",
+        url: internal ? `/ecosystem/${r.key}` : ((r.url as string | null) ?? ""),
+        imageUrl: r.logo_url,
+        services: Array.isArray(r.services) ? (r.services as string[]) : [],
+        internal,
+      };
+    })
+    .filter((r) => r.url);
+}
+
+/** One product's public record (logo, services, tutorials) by its key, or null when missing or switched off. */
+export async function getEcosystemProduct(key: string): Promise<EcosystemProduct | null> {
+  if (!supabaseConfigured) return null;
+  const supabase = createPublicClient()!;
+  const { data, error } = await supabase!
+    .from("ecosystem_products")
+    .select("id,key,kind,name,tagline,description,url,app_url,logo_url,services,tutorials,enabled,display_order")
+    .eq("key", key)
+    .eq("enabled", true)
+    .maybeSingle();
+  if (error || !data) return null;
+  return {
+    id: data.id,
+    key: data.key,
+    kind: data.kind,
+    name: data.name,
+    tagline: data.tagline ?? "",
+    description: data.description ?? "",
+    url: data.url ?? "",
+    appUrl: data.app_url ?? "",
+    logoUrl: data.logo_url ?? "",
+    services: Array.isArray(data.services) ? data.services : [],
+    tutorials: Array.isArray(data.tutorials) ? data.tutorials : [],
+    enabled: data.enabled,
+    displayOrder: data.display_order,
+  };
+}
 
 /** Public (visibility='public') ecosystem apps, for the Partners & Services strip (homepage, Profile, Cortexa Office). */
-export async function getPartnerApps(limit = 12): Promise<PartnerApp[]> {
+async function getLegacyPartnerApps(limit = 12): Promise<PartnerApp[]> {
   if (!supabaseConfigured) return [];
   const supabase = createPublicClient()!;
   let { data, error } = await supabase!
@@ -455,7 +518,7 @@ export async function getPartnerApps(limit = 12): Promise<PartnerApp[]> {
     error = fallback.error;
   }
   if (error || !data) return [];
-  return data.map((r) => ({ id: r.id, title: r.title, description: r.description ?? "", url: r.url, imageUrl: r.image_url }));
+  return data.map((r) => ({ id: r.id, title: r.title, description: r.description ?? "", url: r.url, imageUrl: r.image_url, services: [], internal: false }));
 }
 export type VideoPost = { slug: string; title: string; videoUrl: string; videoThumbnailUrl?: string; readMinutes: number | null };
 
@@ -542,4 +605,13 @@ export async function searchContent(query: string) {
     articles: (articleRows ?? []).map(mapArticle),
     books: ((bookRows ?? []) as unknown as BookRow[]).map(mapBook),
   };
+}
+
+/** Added products (kind "product") that are live, for the sitemap. */
+export async function getProductPages(): Promise<{ key: string; updatedAt: string | null }[]> {
+  if (!supabaseConfigured) return [];
+  const supabase = createPublicClient()!;
+  const { data, error } = await supabase!.from("ecosystem_products").select("key,updated_at").eq("kind", "product").eq("enabled", true);
+  if (error || !data) return [];
+  return data.map((r) => ({ key: r.key, updatedAt: r.updated_at }));
 }

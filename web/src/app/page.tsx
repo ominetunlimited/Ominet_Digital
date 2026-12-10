@@ -158,7 +158,7 @@ export default async function Home() {
             ["Professional services", "Writing, research support, business registration and related services.", "/services"],
             ["Technology and platforms", "Digital products built and run by Ominet Digital.", "/profile"],
             ["Editorial", "A blog for timely posts and a separate home for long-form articles.", "/blog"],
-          ].map(([t, d, h]) => (
+          ].filter(([, , h]) => h !== "/profile" || on("profile")).map(([t, d, h]) => (
             <Link key={t} href={h} style={css("display:block;border-top:2px solid var(--om-cyan);padding-top:var(--space-3);")}>
               <div style={css("font-family:var(--font-heading);font-size:18px;margin-bottom:6px;")}>{t}</div>
               <div style={css("font-size:14px;line-height:1.6;opacity:0.7;")}>{d}</div>
@@ -239,15 +239,17 @@ export default async function Home() {
 
       <div className="hr" />
 
-      <section style={css("padding:var(--space-8) var(--space-6);background:var(--om-navy);color:#f1eefb;position:relative;overflow:hidden;")}>
-        <Geo variant="lattice" size={300} opacity={0.2} style={{ right: -70, top: -60 }} />
-        <div style={css("max-width:640px;position:relative;")}>
-          <div style={css("font-family:var(--font-heading);font-size:14px;font-weight:800;letter-spacing:0.08em;color:var(--om-cyan);margin-bottom:var(--space-3);")}>PROFILE{!ecosystem.profileVisible && " · IN DEVELOPMENT"}</div>
-          <h2 style={css("font-family:var(--font-heading);font-size:32px;margin:0 0 var(--space-3);color:#fff;")}>Your professional identity should be more than a CV.</h2>
-          <p style={css("font-size:16px;line-height:1.7;opacity:0.85;margin:0 0 var(--space-4);")}>Activity, verification and attribution, built into one identity you carry between opportunities.</p>
-          <Link href="/profile"><button type="button" className="btn btn-primary" style={css("border-radius:var(--radius-md);")}>{ecosystem.profileVisible ? "Explore Profile" : "Find out more"}</button></Link>
-        </div>
-      </section>
+      {on("profile") && (
+        <section style={css("padding:var(--space-8) var(--space-6);background:var(--om-navy);color:#f1eefb;position:relative;overflow:hidden;")}>
+          <Geo variant="lattice" size={300} opacity={0.2} style={{ right: -70, top: -60 }} />
+          <div style={css("max-width:640px;position:relative;")}>
+            <div style={css("font-family:var(--font-heading);font-size:14px;font-weight:800;letter-spacing:0.08em;color:var(--om-cyan);margin-bottom:var(--space-3);")}>PROFILE{!ecosystem.profileVisible && " · IN DEVELOPMENT"}</div>
+            <h2 style={css("font-family:var(--font-heading);font-size:32px;margin:0 0 var(--space-3);color:#fff;")}>Your professional identity should be more than a CV.</h2>
+            <p style={css("font-size:16px;line-height:1.7;opacity:0.85;margin:0 0 var(--space-4);")}>Activity, verification and attribution, built into one identity you carry between opportunities.</p>
+            <Link href="/profile"><button type="button" className="btn btn-primary" style={css("border-radius:var(--radius-md);")}>{ecosystem.profileVisible ? "Explore Profile" : "Find out more"}</button></Link>
+          </div>
+        </section>
+      )}
 
       <section style={css("padding:var(--space-8) var(--space-6);background:var(--om-navy);color:#f1eefb;position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,0.12);")}>
         <Geo variant="orbit" size={300} opacity={0.2} style={{ right: -70, top: -60 }} />

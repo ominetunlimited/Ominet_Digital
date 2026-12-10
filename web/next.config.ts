@@ -91,9 +91,15 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     // Lets next/image resize, re-encode and lazy-load covers/photos that
     // live in Supabase Storage instead of serving the original upload as-is.
-    remotePatterns: supabaseHostname
-      ? [{ protocol: "https", hostname: supabaseHostname, pathname: "/storage/v1/object/public/**" }]
-      : [],
+    remotePatterns: [
+      ...(supabaseHostname
+        ? [{ protocol: "https" as const, hostname: supabaseHostname, pathname: "/storage/v1/object/public/**" }]
+        : []),
+      // Partner app logos hosted on their own domains.
+      { protocol: "https" as const, hostname: "royalmancloud.com" },
+      { protocol: "https" as const, hostname: "royalinventra.com.ng" },
+      { protocol: "https" as const, hostname: "www.royalinventra.com.ng" },
+    ],
   },
 };
 
