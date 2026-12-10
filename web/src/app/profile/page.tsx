@@ -2,10 +2,11 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ComingSoon from "@/components/ComingSoon";
 import PartnersStrip from "@/components/PartnersStrip";
+import ProductDetails from "@/components/ProductDetails";
 import { css } from "@/lib/css";
 import { pageMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/site-settings";
-import { getPartnerApps } from "@/lib/data";
+import { getPartnerApps, getEcosystemProduct } from "@/lib/data";
 
 export async function generateMetadata() {
   const meta = await pageMetadata(
@@ -30,7 +31,7 @@ const steps = [
 ];
 
 export default async function ProfilePage() {
-  const [{ ecosystem }, partnerApps] = await Promise.all([getSiteSettings(), getPartnerApps()]);
+  const [{ ecosystem }, partnerApps, product] = await Promise.all([getSiteSettings(), getPartnerApps(), getEcosystemProduct("profile")]);
   if (!ecosystem.profileVisible) return <ComingSoon label="PROFILE" message={ecosystem.profileMessage} />;
   return (
     <div style={css("max-width:1440px;margin:0 auto;background:var(--color-bg);")}>
@@ -83,6 +84,7 @@ export default async function ProfilePage() {
       </section>
 
       <div className="hr" />
+      <ProductDetails product={product} />
       <PartnersStrip apps={partnerApps} />
       <Footer />
     </div>
