@@ -32,6 +32,7 @@ const steps = [
 
 export default async function ProfilePage() {
   const [{ ecosystem }, partnerApps, product] = await Promise.all([getSiteSettings(), getPartnerApps(), getEcosystemProduct("profile")]);
+  const appUrl = product?.appUrl || PROFILE_APP_URL;
   if (!ecosystem.profileVisible) return <ComingSoon label="PROFILE" message={ecosystem.profileMessage} />;
   return (
     <div style={css("max-width:1440px;margin:0 auto;background:var(--color-bg);")}>
@@ -48,13 +49,13 @@ export default async function ProfilePage() {
           <h1 style={css("font-family:var(--font-heading);font-size:clamp(36px,5vw,56px);line-height:1.05;margin:0 0 var(--space-4);")}>Your professional identity should be more than a CV.</h1>
           <p style={css("font-size:18px;line-height:1.6;opacity:0.75;max-width:56ch;margin:0 0 var(--space-6);")}>A verified record of activity, attribution and identity, carried between opportunities instead of rebuilt for each one.</p>
           <div style={css("display:flex;gap:var(--space-3);flex-wrap:wrap;")}>
-            <a href={PROFILE_APP_URL} target="_blank" rel="noopener noreferrer">
+            <a href={appUrl} target="_blank" rel="noopener noreferrer">
               <button type="button" className="btn btn-primary" style={css("background:var(--om-blue);border-color:var(--om-blue);")}>Explore Profile</button>
             </a>
-            <a href={PROFILE_APP_URL} target="_blank" rel="noopener noreferrer">
+            <a href={appUrl} target="_blank" rel="noopener noreferrer">
               <button type="button" className="btn btn-secondary" style={css("border-color:var(--om-blue);color:var(--om-blue);")}>Create Profile</button>
             </a>
-            <a href={PROFILE_APP_URL} target="_blank" rel="noopener noreferrer" style={css("align-self:center;")}>Log in</a>
+            <a href={appUrl} target="_blank" rel="noopener noreferrer" style={css("align-self:center;")}>Log in</a>
           </div>
         </div>
       </section>
@@ -78,7 +79,7 @@ export default async function ProfilePage() {
 
       <section style={css("padding:var(--space-8) var(--space-6);background:var(--om-blue);color:var(--om-mist);text-align:center;")}>
         <div style={css("font-family:var(--font-heading);font-size:28px;margin-bottom:var(--space-4);")}>PROFILE is a separate product, built by Ominet Digital.</div>
-        <a href={PROFILE_APP_URL} target="_blank" rel="noopener noreferrer">
+        <a href={appUrl} target="_blank" rel="noopener noreferrer">
           <button type="button" className="btn" style={css("background:var(--om-mist);border-color:var(--om-mist);color:var(--om-blue);")}>Visit profile.app &#8599;</button>
         </a>
       </section>
