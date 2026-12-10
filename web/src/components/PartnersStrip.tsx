@@ -18,8 +18,7 @@ export default function PartnersStrip({ apps }: { apps: PartnerApp[] }) {
           <a
             key={a.id}
             href={a.url}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
+            {...(a.internal ? {} : { target: "_blank", rel: "noopener noreferrer sponsored" })}
             style={css(
               "display:flex;align-items:center;gap:var(--space-3);border:2px solid var(--color-divider);border-radius:var(--radius-md);padding:var(--space-4);background:var(--color-surface);box-shadow:var(--shadow-sm);text-decoration:none;color:var(--color-text);"
             )}
