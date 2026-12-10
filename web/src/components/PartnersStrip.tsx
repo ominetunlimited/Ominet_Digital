@@ -40,6 +40,7 @@ export default function PartnersStrip({ apps }: { apps: PartnerApp[] }) {
             <div style={css("min-width:0;")}>
               <div style={css("font-family:var(--font-heading);font-size:16px;overflow-wrap:anywhere;")}>{a.title}</div>
               {a.description && <p style={css("font-size:12px;opacity:0.72;margin:2px 0 0;")}>{a.description}</p>}
+              {a.services.length > 0 && <p style={css("font-size:11px;opacity:0.6;margin:4px 0 0;")}>{a.services.join(" · ")}</p>}
             </div>
           </a>
         ))}
