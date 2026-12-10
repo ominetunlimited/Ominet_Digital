@@ -23,6 +23,7 @@ const CORTEXA_URL = process.env.NEXT_PUBLIC_CORTEXA_APP_URL || "https://cortexa-
 
 export default async function CortexaOfficePage() {
   const [{ ecosystem }, partnerApps, product] = await Promise.all([getSiteSettings(), getPartnerApps(), getEcosystemProduct("cortexa-office")]);
+  const appUrl = product?.appUrl || CORTEXA_URL;
   if (!ecosystem.cortexaVisible) return <ComingSoon label="CORTEXA OFFICE" message={ecosystem.cortexaMessage} />;
   return (
     <div style={css("max-width:1440px;margin:0 auto;background:var(--color-bg);position:relative;overflow:clip;")}>
@@ -36,7 +37,7 @@ export default async function CortexaOfficePage() {
         <div style={css("font-size:11px;letter-spacing:0.1em;opacity:0.68;margin-bottom:var(--space-3);")}>ECOSYSTEM &middot; OMINET DIGITAL</div>
         <h1 style={css("font-family:var(--font-heading);font-size:clamp(36px,5vw,52px);margin:0 0 var(--space-4);")}>Cortexa Office</h1>
         <p style={css("font-size:18px;line-height:1.6;opacity:0.75;max-width:56ch;margin:0 0 var(--space-6);")}>An emerging product and office within the Ominet Digital ecosystem. Details are still taking shape.</p>
-        <a href={CORTEXA_URL} target="_blank" rel="noopener noreferrer">
+        <a href={appUrl} target="_blank" rel="noopener noreferrer">
           <button type="button" className="btn btn-primary">Visit Cortexa Office &#8599;</button>
         </a>
       </section>
