@@ -98,6 +98,7 @@ const nextConfig: NextConfig = {
       // Partner app logos hosted on their own domains.
       { protocol: "https" as const, hostname: "royalmancloud.com" },
       { protocol: "https" as const, hostname: "royalinventra.com.ng" },
+      { protocol: "https" as const, hostname: "www.royalinventra.com.ng" },
     ],
   },
 };
